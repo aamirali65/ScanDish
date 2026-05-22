@@ -1,0 +1,200 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/config/app_theme.dart';
+import '../../core/services/providers.dart';
+
+class SettingsScreen extends ConsumerStatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  bool _pushNotifications = true;
+  bool _emailAlerts = false;
+  String _dietPreference = 'None';
+  final List<String> _allergies = ['Peanuts', 'Gluten', 'Dairy'];
+  final List<String> _selectedAllergies = [];
+
+  @override
+  Widget build(BuildContext context) {
+    final user = ref.watch(authServiceProvider).currentUser;
+
+    return Scaffold(
+      backgroundColor: AppTheme.backgroundLight,
+      appBar: AppBar(
+        title: const Text('Settings'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppTheme.primaryTeal),
+          onPressed: () => context.pop(),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Account info card
+            Text(
+              'Profile details',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceContainerLowest,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    backgroundImage: NetworkImage(
+                      user?.photoUrl ??
+                          'https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX',
+                    ),
+                    radius: 24,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(user?.displayName ?? 'Chef Cook', style: const TextStyle(fontWeight: FontWeight.bold)),
+                        Text(user?.email ?? 'chef.cook@cooklens.app', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 28),
+
+            // Diet preferences
+            Text(
+              'Dietary Preferences',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceContainerLowest,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  value: _dietPreference,
+                  items: ['None', 'Vegan', 'Vegetarian', 'Keto', 'Halal', 'Paleo'].map((diet) {
+                    return DropdownMenuItem(
+                      value: diet,
+                      child: Text(diet),
+                    );
+                  }).toList(),
+                  onChanged: (val) {
+                    if (val != null) {
+                      setState(() {
+                        _dietPreference = val;
+                      });
+                    }
+                  },
+                ),
+              ),
+            ),
+            const SizedBox(height: 28),
+
+            // Allergies
+            Text(
+              'Allergies / Exclusions',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 10,
+              children: _allergies.map((allergy) {
+                final isSelected = _selectedAllergies.contains(allergy);
+                return ChoiceChip(
+                  label: Text(allergy),
+                  selected: isSelected,
+                  onSelected: (selected) {
+                    setState(() {
+                      if (selected) {
+                        _selectedAllergies.add(allergy);
+                      } else {
+                        _selectedAllergies.remove(allergy);
+                      }
+                    });
+                  },
+                  selectedColor: AppTheme.primaryTeal.withOpacity(0.15),
+                  backgroundColor: AppTheme.surfaceContainerLowest,
+                  labelStyle: GoogleFonts.nunito(
+                    color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                  ),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 28),
+
+            // Notifications
+            Text(
+              'Notifications',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              decoration: BoxDecoration(
+                color: AppTheme.surfaceContainerLowest,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    title: const Text('Push Notifications', style: TextStyle(fontSize: 14)),
+                    subtitle: const Text('Updates about trending recipes', style: TextStyle(fontSize: 11)),
+                    value: _pushNotifications,
+                    activeColor: AppTheme.primaryTeal,
+                    onChanged: (val) {
+                      setState(() {
+                        _pushNotifications = val;
+                      });
+                    },
+                  ),
+                  const Divider(height: 1, indent: 16),
+                  SwitchListTile(
+                    title: const Text('Email Alerts', style: TextStyle(fontSize: 14)),
+                    subtitle: const Text('Weekly meal planning insights', style: TextStyle(fontSize: 11)),
+                    value: _emailAlerts,
+                    activeColor: AppTheme.primaryTeal,
+                    onChanged: (val) {
+                      setState(() {
+                        _emailAlerts = val;
+                      });
+                    },
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 40),
+
+            // Privacy & Save
+            ElevatedButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Preferences saved successfully!')),
+                );
+                context.pop();
+              },
+              child: const Text('Save Settings'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

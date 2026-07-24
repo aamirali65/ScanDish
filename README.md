@@ -1,17 +1,101 @@
-# recipe
+# 🍽️ ScanDish
 
-A new Flutter project.
+ScanDish is a modern Flutter recipe application that helps users discover delicious recipes, explore ingredients, and find meal inspiration through a clean and intuitive user experience.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## ✨ Features
 
-A few resources to get you started if this is your first Flutter project:
+- 🍳 Discover Recipes
+- 🔍 Search Meals
+- 🥗 Browse Categories
+- ❤️ Save Favorite Recipes
+- 📋 Ingredient Details
+- 📖 Step-by-Step Cooking Instructions
+- 🎨 Modern Material UI
+- 📱 Responsive Design
+- 🌙 Dark Mode Ready
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠 Tech Stack
+
+- Flutter
+- Dart
+- Material Design
+
+---
+
+## 📂 Project Structure
+
+```
+lib/
+├── models/
+├── screens/
+├── widgets/
+├── services/
+├── utils/
+└── main.dart
+```
+
+---
+
+## 🚀 Getting Started
+
+### Clone the repository
+
+```bash
+git clone https://github.com/aamirali65/ScanDish.git
+```
+
+### Navigate into the project
+
+```bash
+cd ScanDish
+```
+
+### Install dependencies
+
+```bash
+flutter pub get
+```
+
+### Run the application
+
+```bash
+flutter run
+```
+
+---
+
+## 📱 Supported Platforms
+
+- Android
+- iOS
+- Web
+- Windows
+- macOS
+
+---
+
+## 🎯 Roadmap
+
+- AI Recipe Recommendations
+- Barcode Food Scanner
+- Nutrition Information
+- Meal Planner
+- Grocery Shopping List
+- User Authentication
+- Cloud Synchronization
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome. Feel free to fork the repository and submit a pull request.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.

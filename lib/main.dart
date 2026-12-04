@@ -7,18 +7,18 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
     const ProviderScope(
-      child: CookLensApp(),
+      child: ScanDishApp(),
     ),
   );
 }
 
-class CookLensApp extends StatelessWidget {
-  const CookLensApp({super.key});
+class ScanDishApp extends StatelessWidget {
+  const ScanDishApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'CookLens',
+      title: 'ScanDish',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       routerConfig: AppRouter.router,

@@ -117,13 +117,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       child: ClipOval(
                         child: CustomPaint(
-                          painter: CookLensLogoPainterSmall(),
+                          painter: ScanDishLogoPainterSmall(),
                         ),
                       ),
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'CookLens',
+                      'ScanDish',
                       style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                         color: AppTheme.primaryTeal,
                         letterSpacing: -0.02,
@@ -336,7 +336,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 }
 
-class CookLensLogoPainterSmall extends CustomPainter {
+class ScanDishLogoPainterSmall extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);

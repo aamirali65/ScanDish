@@ -64,7 +64,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(user?.displayName ?? 'Chef Cook', style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(user?.email ?? 'chef.cook@cooklens.app', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                        Text(user?.email ?? 'chef.cook@scandish.app', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
                       ],
                     ),
                   ),

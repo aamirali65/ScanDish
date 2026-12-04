@@ -2,21 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:recipe/core/config/app_router.dart';
-import 'package:recipe/features/onboarding/splash_screen.dart';
-import 'package:recipe/main.dart';
+import 'package:scandish/core/config/app_router.dart';
+import 'package:scandish/features/onboarding/splash_screen.dart';
+import 'package:scandish/main.dart';
 
 void main() {
   testWidgets('app boots into the splash screen', (WidgetTester tester) async {
     await tester.pumpWidget(
       const ProviderScope(
-        child: CookLensApp(),
+        child: ScanDishApp(),
       ),
     );
 
-    expect(find.byType(CookLensApp), findsOneWidget);
+    expect(find.byType(ScanDishApp), findsOneWidget);
     expect(find.byType(SplashScreen), findsOneWidget);
-    expect(find.text('CookLens'), findsOneWidget);
+    expect(find.text('ScanDish'), findsOneWidget);
 
     // Remove the tree before the splash navigation timer fires. Disposing the
     // screen must cancel the timer, otherwise the test fails with
@@ -28,7 +28,7 @@ void main() {
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const ProviderScope(
-        child: CookLensApp(),
+        child: ScanDishApp(),
       ),
     );
     expect(find.byType(SplashScreen), findsOneWidget);

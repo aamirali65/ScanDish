@@ -36,7 +36,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         builder: (context) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
           title: const Text('Upgrade Successful!'),
-          content: const Text('Thank you! You are now a CookLens Pro Member. Enjoy unlimited AI scans and expert tips! 👑🍽️'),
+          content: const Text('Thank you! You are now a ScanDish Pro Member. Enjoy unlimited AI scans and expert tips! 👑🍽️'),
           actions: [
             ElevatedButton(
               onPressed: () {
@@ -106,7 +106,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
 
                   // Headline
                   Text(
-                    'Unlock CookLens Pro',
+                    'Unlock ScanDish Pro',
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                       fontSize: 30,
                       fontWeight: FontWeight.w800,

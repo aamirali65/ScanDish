@@ -94,10 +94,10 @@ The README's "Roadmap" is aspirational; none of those features are implemented.
 
 ```dart
 WidgetsFlutterBinding.ensureInitialized();
-runApp(const ProviderScope(child: CookLensApp()));
+runApp(const ProviderScope(child: ScanDishApp()));
 ```
 
-`CookLensApp` builds `MaterialApp.router` with:
+`ScanDishApp` builds `MaterialApp.router` with:
 - `theme: AppTheme.lightTheme`
 - `routerConfig: AppRouter.router`
 - **no `darkTheme`, no `themeMode`, no localization delegates, no global error widget**
@@ -194,17 +194,17 @@ Verified 2026-12-04 on Flutter 3.47.9:
 | Unit/widget tests | `flutter test` | **1 test, 1 failure** |
 | Android debug build | not run in Phase 0 | unknown |
 
-Failure detail:
+Failure detail (baseline, before P1-01):
 
 ```
-test/widget_test.dart: CookLens App initialization smoke test
+test/widget_test.dart: app boots into the splash screen
 Failed assertion: line 2543 pos 12: '!timersPending'
 ```
 
-Cause: `SplashScreen.initState` schedules a 2.8 s `Future.delayed`, and
-`SplashScreen` also starts a 1.8 s `AnimationController`. The smoke test pumps one
-frame and ends without settling timers. This is a test-design defect, not a runtime
-crash. It must be fixed in Phase 1 (fake-async pump or inject the navigation delay).
+Cause: `SplashScreen.initState` scheduled a 2.8 s `Future.delayed` that could not be
+cancelled, and the test ended before it fired. **Fixed in P1-01**: the delay is now a
+`Timer` cancelled in `dispose`, and the suite has three tests (splash boot, timer
+cancellation, route-table smoke test). `flutter test` passes (+3).
 
 Analyzer infos are all `deprecated_member_use` (`withOpacity`, `activeColor`) plus two
 `unnecessary_to_list_in_spreads`. None are errors. Phase 1 clears them in one isolated
@@ -261,7 +261,7 @@ commit (owner decision B1(4)).
 | G13 | Remote unlicensed image URLs | Broken/legal risk | 3 |
 | G14 | No CI/CD or release pipeline | Manual, unverifiable releases | 7 |
 | G15 | No privacy policy / store assets / data deletion | Store rejection risk | 8 |
-| G16 | Brand mismatch: ScanDish vs CookLens vs package `recipe` | Confusing identity | 1 |
+| G16 | Brand mismatch: ScanDish vs CookLens vs package `recipe` | Confusing identity | **closed in P1-02** |
 | G17 | Unused dependencies (`cached_network_image`, `shimmer`, `flutter_svg`, `cupertino_icons`) | Bloat | 1 |
 | G18 | No error/empty/offline states on most async screens | Poor resilience | 2 |
 | G19 | Hardcoded layout numbers, no responsive breakpoints beyond one `>600` check | Tablet/landscape issues | 2 |

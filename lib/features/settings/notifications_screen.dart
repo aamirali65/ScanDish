@@ -44,13 +44,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     ),
     NotificationItem(
       title: 'Chef AI Premium Discount!',
-      description: 'Get 40% OFF the annual CookLens Pro plan using code COOK40.',
+      description: 'Get 40% OFF the annual ScanDish Pro plan using code SCAN40.',
       time: '1 day ago',
       icon: Icons.workspace_premium,
       isRead: true,
     ),
     NotificationItem(
-      title: 'Welcome to CookLens!',
+      title: 'Welcome to ScanDish!',
       description: 'Ready to scan? Point your camera at any ingredients on your kitchen counter.',
       time: '3 days ago',
       icon: Icons.restaurant,

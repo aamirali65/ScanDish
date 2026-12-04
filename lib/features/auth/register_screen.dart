@@ -88,7 +88,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Join CookLens to scan items, share recipes, and learn from expert chefs.',
+                'Join ScanDish to scan items, share recipes, and learn from expert chefs.',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppTheme.textSecondary,
                 ),

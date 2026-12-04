@@ -94,7 +94,7 @@ class AuthService {
   void loginAsGuest() {
     _currentUser = UserProfile(
       uid: 'guest_456',
-      email: 'guest@cooklens.app',
+      email: 'guest@scandish.app',
       displayName: 'Guest Chef',
       photoUrl: null,
       isPremium: false,

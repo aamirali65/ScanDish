@@ -88,12 +88,12 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   ],
                 ),
                 child: CustomPaint(
-                  painter: CookLensLogoPainter(),
+                  painter: ScanDishLogoPainter(),
                 ),
               ),
               const SizedBox(height: 32),
               Text(
-                'CookLens',
+                'ScanDish',
                 style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontSize: 36,
                   color: AppTheme.primaryTeal,
@@ -119,7 +119,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
 // Custom Painter to replicate the exact SVG logo:
 // circle stroke teal (r=40), inner solid circle teal (r=15), warm orange arc stroke (FFB84D)
-class CookLensLogoPainter extends CustomPainter {
+class ScanDishLogoPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);

@@ -7,8 +7,8 @@
 Last updated: **2026-12-04**
 Current phase: **Phase 1 — Foundation & Tooling**
 Phase status: **in-progress**
-Tasks completed in this run: **8 / 40**
-Next task: **P1-01 — fix the failing widget test**
+Tasks completed in this run: **9 / 40**
+Next task: **P1-02 — rename brand and Dart package to ScanDish/`scandish`**
 
 ---
 
@@ -107,8 +107,8 @@ and ready for feature work — without production credentials.
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
-| P1-01 | Fix the failing widget test first (splash timer lifecycle) | in-progress | Required by owner decision B1(1) |
-| P1-02 | Rename brand and package: ScanDish, `package:scandish`, all UI/docs/metadata | todo | ADR-002 |
+| P1-01 | Fix the failing widget test first (splash timer lifecycle) | done | `Timer` cancelled in `dispose`; 3 tests pass (`flutter test`: +3); commit `0a1ec42` |
+| P1-02 | Rename brand and package: ScanDish, `package:scandish`, all UI/docs/metadata | done | 26 files; no `CookLens` remains in code; `flutter test` +3; analyze unchanged |
 | P1-03 | Android identity + network: `com.aamirdev.scandish`, MainActivity package, label, `INTERNET` in main manifest | todo | ADR-014; owner decision B1(2)(3) |
 | P1-04 | Config/env layer (`--dart-define`), `.env`/keystore ignore rules, example config | todo | ADR-017 |
 | P1-05 | Remove v1 auth flow; anonymous device id, session, entitlement interfaces + mocks | todo | ADR-015, ADR-016 |

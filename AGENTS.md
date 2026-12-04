@@ -8,7 +8,8 @@ Read this file, `PROGRESS.md`, and the task-relevant documents before changing c
 ## 1. Mission
 
 Ship a stable, tested, production-ready Android-first Flutter application called
-**ScanDish** (the UI currently says "CookLens"; see `DECISIONS.md` ADR-002).
+**ScanDish** (Dart package `scandish`, Android application id
+`com.aamirdev.scandish`; see `DECISIONS.md` ADR-002 and ADR-014).
 
 ScanDish turns a photo of available ingredients into recipe suggestions, using a
 bundled recipe catalogue and a Gemini-backed AI service behind a Cloudflare Worker.

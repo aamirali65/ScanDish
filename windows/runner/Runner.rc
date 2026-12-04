@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "recipe" "\0"
+            VALUE "FileDescription", "ScanDish" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "recipe" "\0"
+            VALUE "InternalName", "scandish" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "recipe.exe" "\0"
-            VALUE "ProductName", "recipe" "\0"
+            VALUE "OriginalFilename", "scandish.exe" "\0"
+            VALUE "ProductName", "ScanDish" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

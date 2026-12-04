@@ -273,7 +273,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             const SizedBox(height: 8),
             const Center(
               child: Text(
-                'Let CookLens suggest a recipe based on what you have.',
+                'Let ScanDish suggest a recipe based on what you have.',
                 style: TextStyle(
                   color: AppTheme.textSecondary,
                   fontSize: 12,
@@ -1115,7 +1115,7 @@ class ProfileView extends ConsumerWidget {
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                   ),
                   Text(
-                    user?.email ?? 'chef.cook@cooklens.app',
+                    user?.email ?? 'chef.cook@scandish.app',
                     style: const TextStyle(color: AppTheme.textSecondary, fontSize: 13),
                   ),
                   const SizedBox(height: 8),

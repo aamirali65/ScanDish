@@ -6,9 +6,10 @@
 
 Last updated: **2026-12-04**
 Current phase: **Phase 0 — Audit & Documentation**
-Phase status: **in-progress** (awaiting commit/push of P0-08)
-Tasks completed in this run: **7 / 40**
-Next task: **P0-08 — commit documentation, create `develop`, merge, push**
+Phase status: **done**
+Tasks completed in this run: **8 / 40**
+Next task: **Phase 1, P1-01 — fix the failing widget test** (blocked by B1 until the
+original roadmap is supplied or the provisional plan is approved)
 
 ---
 
@@ -33,7 +34,7 @@ Status legend: `todo` · `in-progress` · `done` · `blocked` · `deferred`.
 | B2 | Brand is unresolved: ScanDish vs CookLens vs package `recipe`. | Blocks store assets, app label, package id, legal docs. | Product owner decision (ADR-002). |
 | B3 | Authentication provider unspecified. | Blocks Phase 5 implementation. | Confirm provider (ADR-015). |
 | B4 | Cloudflare, Gemini, Firebase, RevenueCat, AdMob, Play Console accounts/credentials not available. | Blocks Phases 4–6 and release. | Provide credentials/accounts when those phases start. |
-| B5 | Git push credentials may be unavailable in the agent environment. | Phase 0 push requirement. | Verify on P0-08; if it fails, report the exact error. |
+| B5 | ~~Git push credentials may be unavailable.~~ **Resolved.** | Phase 0 push requirement. | `develop` pushed and verified at `15af30c`. |
 
 Per `AGENTS.md` §11, work stops at the first blocker that prevents a task from being
 completed correctly. B1 blocks Phase 1, not Phase 0.
@@ -81,9 +82,11 @@ the Git flow. **No application source changes, no UI redesign.**
 | P0-05 | Establish test and analysis baseline | done | 0 errors/0 warnings/68 infos; 1 failing widget test with root cause |
 | P0-06 | Write `AGENTS.md` (permanent engineering rules) | done | Created |
 | P0-07 | Write `ARCHITECTURE.md`, `DECISIONS.md`, `PRODUCT.md`, `DESIGN.md` | done | Created; 17 ADRs |
-| P0-08 | Commit docs, create `develop` + feature branch, merge, push | in-progress | See §7 for exact commands/results |
+| P0-08 | Commit docs, create `develop` + feature branch, merge, push | done | 3 commits; merge `15af30c`; `origin/develop` verified equal to local |
 
-Attempts: P0-01–P0-07 completed on the first attempt. P0-08 pending.
+Attempts: all Phase 0 tasks completed on the first attempt. P0-08 push emitted
+PowerShell `NativeCommandError` noise on the remote's stderr banner, but the push
+succeeded and was verified with `git ls-remote`.
 
 Files created in Phase 0:
 
@@ -111,11 +114,11 @@ Files intentionally **not** modified: everything under `lib/`, `test/`, `android
 - [x] Decisions and reasons recorded.
 - [x] Product requirements and open questions recorded.
 - [x] Provisional 0–8 roadmap recorded.
-- [ ] Documentation committed with Conventional Commits.
-- [ ] `develop` branch created from `main`.
-- [ ] Feature branch merged into `develop` and pushed.
+- [x] Documentation committed with Conventional Commits.
+- [x] `develop` branch created from `main`.
+- [x] Feature branch merged into `develop` and pushed.
 
-Phase 0 is **not done** until the last three boxes are checked.
+Phase 0 is **done**.
 
 ---
 
@@ -127,7 +130,7 @@ Phase 0 is **not done** until the last three boxes are checked.
 
 | Phase | Status | Theme | Exit criteria (provisional) |
 | --- | --- | --- | --- |
-| 0 | in-progress | Audit & docs | Docs committed, branches pushed, baseline recorded |
+| 0 | done | Audit & docs | Docs committed, branches pushed, baseline recorded |
 | 1 | blocked (B1) | Foundation & tooling | Green `flutter test`; secrets/env config; INTERNET permission; unused deps resolved; error/logging layer; auth state notifier; brand decision applied |
 | 2 | todo | Design system & UX polish | Tokens extracted; dark theme; shared components; loading/empty/error/offline states; accessibility fixes; Impeccable audit |
 | 3 | todo | Catalogue & persistence | Licensed bundled recipe JSON; Hive initialized; favorites/settings/chat/custom recipes persist; image assets bundled |
@@ -173,14 +176,26 @@ Branch plan: `main` → `develop` → `feature/0-project-bootstrap`.
 
 | Step | Command | Result |
 | --- | --- | --- |
-| Inspect | `git status`, `git branch -a`, `git log`, `git remote -v` | `main` only; remote present; clean history apart from working-tree changes |
-| P0-08 | pending | pending |
+| Inspect | `git status`, `git branch -a`, `git log`, `git remote -v` | `main` only; remote present; 6 pre-existing modified files |
+| Branch | `git checkout -b develop` then `git checkout -b feature/0-project-bootstrap` | Branches created from `main` |
+| Chore commit | `git commit -m "chore: refresh analyzer excludes and lockfile for Flutter 3.47"` | `bdd7956` |
+| Docs commit | `git commit -m "docs: establish ScanDish engineering and product baseline"` | `861792a` |
+| Merge | `git merge --no-ff feature/0-project-bootstrap` | `15af30c` (no conflicts) |
+| Push | `git push -u origin develop` | New branch pushed; tracking set |
+| Verify | `git ls-remote --heads origin develop` | `15af30c…` = local `develop` |
 
-Commit log will be appended here after P0-08:
+Commit log for this run:
 
 ```
-(pending)
+15af30c merge: phase 0 project bootstrap
+861792a docs: establish ScanDish engineering and product baseline
+bdd7956 chore: refresh analyzer excludes and lockfile for Flutter 3.47
+c8b93b4 Update README.md
+bc67b40 frontend done
 ```
+
+Branches: `main` (unchanged), `develop` (pushed), `feature/0-project-bootstrap`
+(local, merged). No tags. `main` was intentionally not merged or pushed.
 
 ---
 
@@ -200,7 +215,9 @@ Next: Phase N+1, task <ID>
 
 ## 9. Resume notes
 
-- Phase 0 documentation is complete in the working tree; only Git steps remain.
+- Phase 0 is complete and pushed. `develop` is the working integration branch.
+- **Do not start Phase 1** until B1 is resolved: the original nine-phase roadmap was
+  not present in this session. Approve the provisional plan in §5 or supply the text.
 - Do not modify app source until Phase 1 is approved.
 - The baseline test failure is expected and documented; do not "fix" it silently.
 - The brand and auth-provider questions are product decisions, not engineering guesses.

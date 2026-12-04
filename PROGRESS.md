@@ -120,6 +120,10 @@ Files intentionally **not** modified: everything under `lib/`, `test/`, `android
 
 Phase 0 is **done**.
 
+**Gate exception (AGENTS.md §4):** Phase 0 is documentation-only. The single
+pre-existing widget-test failure is recorded in §2 and scheduled as P1-01; no
+application source was modified. `flutter analyze` remains 0 errors / 0 warnings.
+
 ---
 
 ## 5. Provisional phase plan (Phase 1–8)

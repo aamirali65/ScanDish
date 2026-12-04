@@ -71,6 +71,11 @@ Phases run 0 → 8. A phase may only be marked `done` when:
 
 Do not merge `develop` into `main` except at an explicit release point.
 
+**Phase 0 exception:** Phase 0 is documentation-only and must not modify application
+source. It is exempt from the green-test gate, provided every pre-existing failure is
+recorded in `PROGRESS.md` and scheduled as the first task of the next phase. All other
+phases must satisfy the gate above.
+
 ---
 
 ## 5. Git rules

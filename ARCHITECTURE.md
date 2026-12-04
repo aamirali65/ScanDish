@@ -1,0 +1,299 @@
+# ARCHITECTURE.md — ScanDish (as built)
+
+> Status: Phase 0 audit — verified 2026-12-04 against commit `c8b93b4` + working tree.
+> This document describes **what exists today**, not the target architecture.
+> Target gaps are listed in §10 and tracked in `PROGRESS.md`.
+
+---
+
+## 1. Snapshot
+
+| Item | Value |
+| --- | --- |
+| Product | ScanDish (UI brand: "CookLens") |
+| Package name | `recipe` (`pubspec.yaml`) |
+| Version | `1.0.0+1` |
+| Flutter | 3.47.9 stable |
+| Dart | 3.13.7 |
+| SDK constraint | `^3.11.5` |
+| Platforms configured | Android, iOS, Web, Windows, macOS |
+| Primary target | Android (per product brief) |
+| Dart files | 23 |
+| Dart lines | ~5,950 |
+| Tests | 1 widget test (currently failing — see §8) |
+| CI | none (`.github/` absent) |
+| Backend | none in repo |
+
+---
+
+## 2. Repository layout
+
+```
+ScanDish/
+├── android/                  # Android host project
+├── ios/                      # iOS host project
+├── macos/  web/  windows/    # Desktop/web hosts (not release targets yet)
+├── lib/
+│   ├── main.dart             # ProviderScope + MaterialApp.router
+│   ├── core/
+│   │   ├── config/
+│   │   │   ├── app_router.dart   # go_router route table
+│   │   │   └── app_theme.dart    # light ThemeData + palette constants
+│   │   └── services/
+│   │       ├── ai_service.dart        # mock scan + mock chat
+│   │       ├── auth_service.dart      # mock auth
+│   │       ├── community_service.dart # mock feed
+│   │       ├── recipe_service.dart    # in-memory recipe catalogue
+│   │       ├── storage_service.dart   # mock image upload
+│   │       └── providers.dart         # Riverpod providers/notifiers
+│   └── features/
+│       ├── ai_chat/           ai_chat_screen.dart
+│       ├── auth/              login, register, forgot_password
+│       ├── home/              home_screen.dart (4 tabs, 1,220 lines)
+│       ├── onboarding/        splash, onboarding
+│       ├── premium/           premium_screen.dart
+│       ├── recipes/           recipe_details, upload_recipe
+│       ├── scanner/           scanner_screen, scan_result_screen
+│       └── settings/          settings, notifications
+├── test/widget_test.dart
+├── pubspec.yaml / pubspec.lock
+├── analysis_options.yaml
+└── README.md
+```
+
+There is no `assets/`, `docs/`, `backend/`, `integration_test/`, or `.github/` directory.
+
+---
+
+## 3. Dependency reality
+
+Direct dependencies (from `pubspec.lock`):
+
+| Package | Version | Used? | Notes |
+| --- | --- | --- | --- |
+| `flutter_riverpod` | 3.3.1 | yes | Service access, tab state, chat, ingredients |
+| `go_router` | 17.2.3 | yes | Static route table |
+| `google_fonts` | 8.1.0 | yes | Playfair Display + Nunito fetched at runtime |
+| `cached_network_image` | 3.4.1 | **no** | Declared, zero imports |
+| `shimmer` | 3.0.0 | **no** | Declared, zero imports |
+| `flutter_svg` | 2.3.0 | **no** | Declared, zero imports |
+| `cupertino_icons` | 1.0.9 | **no** | Declared, zero imports |
+
+Target-stack packages **not present**: `hive`, `hive_flutter`, `firebase_core`,
+`firebase_analytics`, `firebase_crashlytics`, `purchases_flutter` (RevenueCat),
+`google_mobile_ads`, `camera`, `image_picker`, `http`/`dio`, `flutter_secure_storage`.
+
+The README's "Roadmap" is aspirational; none of those features are implemented.
+
+---
+
+## 4. Application bootstrap and navigation
+
+`lib/main.dart`:
+
+```dart
+WidgetsFlutterBinding.ensureInitialized();
+runApp(const ProviderScope(child: CookLensApp()));
+```
+
+`CookLensApp` builds `MaterialApp.router` with:
+- `theme: AppTheme.lightTheme`
+- `routerConfig: AppRouter.router`
+- **no `darkTheme`, no `themeMode`, no localization delegates, no global error widget**
+
+`AppRouter` is a single static `GoRouter` with 14 top-level routes:
+`/`, `/onboarding`, `/login`, `/register`, `/forgot-password`, `/home`, `/scanner`,
+`/scanner/result`, `/recipe/:id`, `/upload-recipe`, `/ai-chat`, `/premium`,
+`/settings`, `/notifications`.
+
+Navigation facts:
+- No `redirect` / auth guard. Any route is reachable directly.
+- No `ShellRoute` / `StatefulShellRoute`. The bottom bar is hand-built inside
+  `HomeScreen` and switches an in-memory `currentTabProvider`.
+- `/scanner/result` takes no payload; `ScanResultScreen` re-runs the mock service.
+- `/recipe/:id` falls back to `tuscan-creamy-chicken` for a missing id.
+- The splash screen always navigates to onboarding after 2.8 s, even for returning users.
+
+---
+
+## 5. State management
+
+Riverpod 3.x is present but used thinly:
+
+| Provider | Type | Holds |
+| --- | --- | --- |
+| `authServiceProvider` | `Provider<AuthService>` | Mock auth singleton |
+| `aiServiceProvider` | `Provider<AIService>` | Mock AI |
+| `recipeServiceProvider` | `Provider<RecipeService>` | In-memory recipes |
+| `communityServiceProvider` | `Provider<CommunityService>` | In-memory posts |
+| `storageServiceProvider` | `Provider<StorageService>` | Mock upload |
+| `detectedIngredientsProvider` | `NotifierProvider<List<String>>` | Scanner chips |
+| `currentTabProvider` | `NotifierProvider<int>` | Home tab index |
+| `chatProvider` | `AsyncNotifierProvider<List<ChatMessage>>` | Chat messages |
+
+Everything else is `StatefulWidget` local state, often with a `FutureBuilder` calling
+a service on every rebuild. There are no repositories, no DTO/mapper layer, no
+domain models outside the service files, and no persistence.
+
+Known state issues:
+- `authServiceProvider` exposes a mutable singleton whose `currentUser` changes do not
+  notify Riverpod watchers; the UI only updates because the provider is re-read.
+- `FutureBuilder(future: service.call())` creates a new future on each build.
+- `Recipe.isFavorited` and `CommunityPost.isLiked` are mutable model fields.
+- The mock chat history is lost on app restart.
+
+---
+
+## 6. Data layer (current)
+
+All data is fabricated in memory:
+
+- `RecipeService` seeds 5 recipes in its constructor. `getTrendingRecipes`,
+  `getRecommendedRecipes`, `getRecipeById`, `searchRecipes` filter that list.
+  `createRecipe` inserts into the list; `toggleFavorite` mutates a field.
+- `AIService.scanIngredients()` waits 3 s and returns a fixed `ScanResult`
+  (tomato/basil/garlic, three dishes, three sauces, 450 kcal).
+- `AIService.getChefResponse()` waits 2 s and returns one of four canned replies
+  based on keywords.
+- `AuthService` accepts any email with `@` and a 6+ char password; Google and guest
+  login fabricate a profile. No tokens, no persistence.
+- `CommunityService` seeds 3 posts; likes/follows/posts mutate the list.
+- `StorageService.uploadImage()` returns a fixed remote URL.
+
+Remote images are Google-hosted `lh3.googleusercontent.com/aida-public/...` URLs
+hardcoded across screens. They are not licensed assets and will break if the URLs
+expire. `Image.network` is used without `errorBuilder` or a caching wrapper.
+
+---
+
+## 7. Theming and UI composition
+
+- One `AppTheme.lightTheme` (Material 3, `useMaterial3: true`).
+- Palette, type scale, radii, and component styling are documented in `DESIGN.md`.
+- Google Fonts (`Playfair Display`, `Nunito`) are resolved at runtime; first launch
+  and offline launches fall back to platform fonts.
+- 23 screens/widgets are mostly bespoke `Container` compositions rather than shared
+  components. Repeated patterns: recipe card, section heading, pill chip, stat tile.
+- No shared spacing/token class; magic numbers are repeated (20 px page padding,
+  28/24/20/16/12 radii).
+- `withOpacity()` is used throughout (68 analyzer infos, deprecated in current Flutter).
+- Dark mode is claimed in the README but **not implemented**.
+
+---
+
+## 8. Testing and analysis baseline
+
+Verified 2026-12-04 on Flutter 3.47.9:
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Static analysis | `flutter analyze` | **0 errors, 0 warnings, 68 infos** |
+| Unit/widget tests | `flutter test` | **1 test, 1 failure** |
+| Android debug build | not run in Phase 0 | unknown |
+
+Failure detail:
+
+```
+test/widget_test.dart: CookLens App initialization smoke test
+Failed assertion: line 2543 pos 12: '!timersPending'
+```
+
+Cause: `SplashScreen.initState` schedules a 2.8 s `Future.delayed`, and
+`SplashScreen` also starts a 1.8 s `AnimationController`. The smoke test pumps one
+frame and ends without settling timers. This is a test-design defect, not a runtime
+crash. It must be fixed in Phase 1 (fake-async pump or inject the navigation delay).
+
+Analyzer infos are all `deprecated_member_use` (`withOpacity`, `activeColor`) plus two
+`unnecessary_to_list_in_spreads`. None are errors. Phase 2/7 should clear them.
+
+---
+
+## 9. Platform configuration
+
+### Android
+- `namespace` and `applicationId`: `com.example.recipe` (placeholder, not shippable).
+- App label: `recipe` (should be ScanDish).
+- `compileSdk`, `minSdk`, `targetSdk`, `ndkVersion` inherit Flutter defaults.
+- Java/Kotlin target: 17.
+- Release build signs with the **debug keystore** (`signingConfig = debug`).
+- `android/app/src/main/AndroidManifest.xml` has **no `INTERNET` permission**.
+  Only the debug manifest declares it. Release builds will fail to load remote images
+  and call any API.
+- No camera, storage, notification, or billing permissions declared.
+- No `key.properties`, no ProGuard/R8 rules, no AAB configuration.
+
+### iOS
+- Display name `Recipe`, bundle name `recipe`.
+- No privacy usage descriptions (camera, photo library) yet.
+- Not a release target for the current roadmap.
+
+### Web / Windows / macOS
+- Generated host projects only. Not release targets. `analysis_options.yaml` excludes
+  these directories from analysis.
+
+### Secrets
+- No secrets are committed today. No `.env` pattern in `.gitignore`, so one could be
+  committed accidentally. Add ignore rules before introducing configuration.
+
+---
+
+## 10. Technical gaps (prioritized)
+
+| # | Gap | Impact | Target phase |
+| --- | --- | --- | --- |
+| G1 | Failing widget test (pending timers) | CI cannot gate merges | 1 |
+| G2 | No persistence (Hive absent) | Favorites, settings, chat, scans lost on restart | 3 |
+| G3 | All services are mocks | No real product value | 4–5 |
+| G4 | No camera / image picker | Core scan flow cannot work | 4 |
+| G5 | No Cloudflare Worker / Gemini proxy | AI unavailable; key security unresolved | 4 |
+| G6 | No auth guard or real auth | Routes open; premium state trivially spoofed | 5 |
+| G7 | No billing / RevenueCat | No revenue; premium is a local boolean | 5 |
+| G8 | No AdMob, Analytics, Crashlytics | No monetization or observability | 6 |
+| G9 | Android release manifest lacks INTERNET | Release build cannot reach network | 1 |
+| G10 | Placeholder applicationId, label, debug signing | Cannot publish | 7 |
+| G11 | Light theme only | Dark-mode requirement unmet | 2 |
+| G12 | 68 analyzer infos / deprecated APIs | Debt, future breakage | 2, 7 |
+| G13 | Remote unlicensed image URLs | Broken/legal risk | 3 |
+| G14 | No CI/CD or release pipeline | Manual, unverifiable releases | 7 |
+| G15 | No privacy policy / store assets / data deletion | Store rejection risk | 8 |
+| G16 | Brand mismatch: ScanDish vs CookLens vs package `recipe` | Confusing identity | 1–2 (ADR) |
+| G17 | Unused dependencies (`cached_network_image`, `shimmer`, `flutter_svg`, `cupertino_icons`) | Bloat | 1 |
+| G18 | No error/empty/offline states on most async screens | Poor resilience | 2 |
+| G19 | Hardcoded layout numbers, no responsive breakpoints beyond one `>600` check | Tablet/landscape issues | 2 |
+| G20 | No localization setup | English-only | post-MVP |
+
+---
+
+## 11. Architectural direction (target, not yet built)
+
+```
+UI (features/)  →  Riverpod notifiers  →  repositories  →  data sources
+                                                   ├── Hive (local cache, favorites, settings)
+                                                   ├── bundled assets/recipes.json (catalogue)
+                                                   ├── Cloudflare Worker → Gemini Flash (scan, chat)
+                                                   ├── Cloudflare KV (daily scan quota)
+                                                   ├── RevenueCat / Play Billing (entitlement)
+                                                   └── Firebase Analytics / Crashlytics
+```
+
+Rules for the migration:
+- Keep the approved visual identity and route names.
+- Introduce one feature at a time behind the existing screen contracts.
+- Never call Gemini directly from Flutter.
+- Make every new service injectable and fakeable for tests.
+- Delete a mock only when its replacement is wired and tested end-to-end.
+
+---
+
+## 12. How to run
+
+```bash
+flutter pub get
+flutter run                     # requires a connected device/emulator
+flutter analyze
+flutter test
+flutter build apk --debug
+```
+
+The app currently needs network access for fonts and images; first launch offline
+shows fallback fonts and broken image placeholders.

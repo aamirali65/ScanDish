@@ -191,12 +191,16 @@ Branch plan: `main` → `develop` → `feature/0-project-bootstrap`.
 Commit log for this run:
 
 ```
+e88ed9c docs: clarify phase 0 test-gate exception
+57ff81b docs: record phase 0 completion and git evidence
 15af30c merge: phase 0 project bootstrap
 861792a docs: establish ScanDish engineering and product baseline
 bdd7956 chore: refresh analyzer excludes and lockfile for Flutter 3.47
 c8b93b4 Update README.md
 bc67b40 frontend done
 ```
+
+(Tracker-only commits made after this log are not listed; `git log` is authoritative.)
 
 Branches: `main` (unchanged), `develop` (pushed), `feature/0-project-bootstrap`
 (local, merged). No tags. `main` was intentionally not merged or pushed.

@@ -10,8 +10,9 @@
 
 | Item | Value |
 | --- | --- |
-| Product | ScanDish (UI brand: "CookLens") |
-| Package name | `recipe` (`pubspec.yaml`) |
+| Product | ScanDish — "ScanDish: Fridge Recipe Scanner" |
+| Dart package | `scandish` (rename from `recipe` lands in Phase 1) |
+| Android application id | `com.aamirdev.scandish` (Phase 1) |
 | Version | `1.0.0+1` |
 | Flutter | 3.47.9 stable |
 | Dart | 3.13.7 |
@@ -156,7 +157,9 @@ All data is fabricated in memory:
 - `AIService.getChefResponse()` waits 2 s and returns one of four canned replies
   based on keywords.
 - `AuthService` accepts any email with `@` and a 6+ char password; Google and guest
-  login fabricate a profile. No tokens, no persistence.
+  login fabricate a profile. No tokens, no persistence. **Phase 1 removes this**:
+  v1 is anonymous-only (ADR-015), using a locally generated device id and RevenueCat's
+  anonymous customer.
 - `CommunityService` seeds 3 posts; likes/follows/posts mutate the list.
 - `StorageService.uploadImage()` returns a fixed remote URL.
 
@@ -204,26 +207,28 @@ frame and ends without settling timers. This is a test-design defect, not a runt
 crash. It must be fixed in Phase 1 (fake-async pump or inject the navigation delay).
 
 Analyzer infos are all `deprecated_member_use` (`withOpacity`, `activeColor`) plus two
-`unnecessary_to_list_in_spreads`. None are errors. Phase 2/7 should clear them.
+`unnecessary_to_list_in_spreads`. None are errors. Phase 1 clears them in one isolated
+commit (owner decision B1(4)).
 
 ---
 
 ## 9. Platform configuration
 
 ### Android
-- `namespace` and `applicationId`: `com.example.recipe` (placeholder, not shippable).
-- App label: `recipe` (should be ScanDish).
+- `namespace` and `applicationId`: `com.aamirdev.scandish` (Phase 1; was
+  `com.example.recipe`).
+- App label: `ScanDish` (Phase 1; was `recipe`).
 - `compileSdk`, `minSdk`, `targetSdk`, `ndkVersion` inherit Flutter defaults.
 - Java/Kotlin target: 17.
-- Release build signs with the **debug keystore** (`signingConfig = debug`).
-- `android/app/src/main/AndroidManifest.xml` has **no `INTERNET` permission**.
-  Only the debug manifest declares it. Release builds will fail to load remote images
-  and call any API.
-- No camera, storage, notification, or billing permissions declared.
+- Release build signs with the **debug keystore** (`signingConfig = debug`) until a
+  release keystore is supplied in Phase 7/8.
+- `android/app/src/main/AndroidManifest.xml` gains `INTERNET` in Phase 1. Currently
+  only the debug manifest declares it, so release builds cannot use the network.
+- No camera, storage, notification, or billing permissions declared yet.
 - No `key.properties`, no ProGuard/R8 rules, no AAB configuration.
 
 ### iOS
-- Display name `Recipe`, bundle name `recipe`.
+- Display name will be `ScanDish` and bundle id `com.aamirdev.scandish` (Phase 1).
 - No privacy usage descriptions (camera, photo library) yet.
 - Not a release target for the current roadmap.
 
@@ -243,20 +248,20 @@ Analyzer infos are all `deprecated_member_use` (`withOpacity`, `activeColor`) pl
 | --- | --- | --- | --- |
 | G1 | Failing widget test (pending timers) | CI cannot gate merges | 1 |
 | G2 | No persistence (Hive absent) | Favorites, settings, chat, scans lost on restart | 3 |
-| G3 | All services are mocks | No real product value | 4–5 |
+| G3 | All services are mocks | No real product value | 4–6 (interfaces), 8 (live) |
 | G4 | No camera / image picker | Core scan flow cannot work | 4 |
-| G5 | No Cloudflare Worker / Gemini proxy | AI unavailable; key security unresolved | 4 |
-| G6 | No auth guard or real auth | Routes open; premium state trivially spoofed | 5 |
-| G7 | No billing / RevenueCat | No revenue; premium is a local boolean | 5 |
-| G8 | No AdMob, Analytics, Crashlytics | No monetization or observability | 6 |
+| G5 | No Cloudflare Worker / Gemini proxy | AI unavailable; key security unresolved | 5 (build), 8 (deploy) |
+| G6 | No account system | Intentional: v1 is anonymous-only (ADR-015) | resolved by design |
+| G7 | No billing / RevenueCat | No revenue; premium is a local boolean | 6 (adapter), 8 (live) |
+| G8 | No AdMob, Analytics, Crashlytics | No monetization or observability | 6 (adapters), 8 (live) |
 | G9 | Android release manifest lacks INTERNET | Release build cannot reach network | 1 |
-| G10 | Placeholder applicationId, label, debug signing | Cannot publish | 7 |
+| G10 | Placeholder applicationId/label; debug signing | Cannot publish | 1 (id/label), 7–8 (signing) |
 | G11 | Light theme only | Dark-mode requirement unmet | 2 |
-| G12 | 68 analyzer infos / deprecated APIs | Debt, future breakage | 2, 7 |
+| G12 | 68 analyzer infos / deprecated APIs | Debt, future breakage | 1 (isolated commit) |
 | G13 | Remote unlicensed image URLs | Broken/legal risk | 3 |
 | G14 | No CI/CD or release pipeline | Manual, unverifiable releases | 7 |
 | G15 | No privacy policy / store assets / data deletion | Store rejection risk | 8 |
-| G16 | Brand mismatch: ScanDish vs CookLens vs package `recipe` | Confusing identity | 1–2 (ADR) |
+| G16 | Brand mismatch: ScanDish vs CookLens vs package `recipe` | Confusing identity | 1 |
 | G17 | Unused dependencies (`cached_network_image`, `shimmer`, `flutter_svg`, `cupertino_icons`) | Bloat | 1 |
 | G18 | No error/empty/offline states on most async screens | Poor resilience | 2 |
 | G19 | Hardcoded layout numbers, no responsive breakpoints beyond one `>600` check | Tablet/landscape issues | 2 |
@@ -268,13 +273,17 @@ Analyzer infos are all `deprecated_member_use` (`withOpacity`, `activeColor`) pl
 
 ```
 UI (features/)  →  Riverpod notifiers  →  repositories  →  data sources
-                                                   ├── Hive (local cache, favorites, settings)
+                                                   ├── Hive (local cache, favorites, settings, device id)
                                                    ├── bundled assets/recipes.json (catalogue)
                                                    ├── Cloudflare Worker → Gemini Flash (scan, chat)
-                                                   ├── Cloudflare KV (daily scan quota)
-                                                   ├── RevenueCat / Play Billing (entitlement)
-                                                   └── Firebase Analytics / Crashlytics
+                                                   ├── Cloudflare KV (anonymous device daily quota)
+                                                   ├── RevenueCat / Play Billing (anonymous entitlement)
+                                                   └── Telemetry adapter (console → Firebase in Phase 8)
 ```
+
+Identity: no accounts in v1. A generated device id identifies the install for quota
+purposes; RevenueCat uses its own anonymous app user id. There is no login screen,
+session token, or account-deletion flow in v1 (ADR-015).
 
 Rules for the migration:
 - Keep the approved visual identity and route names.

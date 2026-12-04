@@ -5,11 +5,10 @@
 > marked `done`.
 
 Last updated: **2026-12-04**
-Current phase: **Phase 0 — Audit & Documentation**
-Phase status: **done**
+Current phase: **Phase 1 — Foundation & Tooling**
+Phase status: **in-progress**
 Tasks completed in this run: **8 / 40**
-Next task: **Phase 1, P1-01 — fix the failing widget test** (blocked by B1 until the
-original roadmap is supplied or the provisional plan is approved)
+Next task: **P1-01 — fix the failing widget test**
 
 ---
 
@@ -26,18 +25,29 @@ Status legend: `todo` · `in-progress` · `done` · `blocked` · `deferred`.
 
 ---
 
-## 1. Active blockers
+## 1. Active decisions and blockers
 
-| ID | Blocker | Impact | Action required |
+### Resolved by product owner (2026-12-04)
+
+| ID | Decision | ADR |
+| --- | --- | --- |
+| B1 | Provisional 0–8 plan approved with revised ordering; credential work last | ADR-010 |
+| B2 | Brand is **ScanDish**; rename CookLens and `recipe` everywhere | ADR-002 |
+| B3 | No authentication in v1; anonymous device id + RevenueCat anonymous user | ADR-015 |
+| B4 | Do not block on credentials; build against interfaces/mocks until Phase 8 | ADR-016 |
+| B5 | Git push verified | — |
+
+### Still open
+
+| ID | Item | Impact | Handling |
 | --- | --- | --- | --- |
-| B1 | The detailed nine-phase roadmap referenced by the brief is **not present in this session**. Only the stack, goals, and Phase 0–8 count were supplied. | Phase 1 scope cannot be confirmed without inventing acceptance criteria. | Supply the original roadmap text, or approve the provisional structure in §5. |
-| B2 | Brand is unresolved: ScanDish vs CookLens vs package `recipe`. | Blocks store assets, app label, package id, legal docs. | Product owner decision (ADR-002). |
-| B3 | Authentication provider unspecified. | Blocks Phase 5 implementation. | Confirm provider (ADR-015). |
-| B4 | Cloudflare, Gemini, Firebase, RevenueCat, AdMob, Play Console accounts/credentials not available. | Blocks Phases 4–6 and release. | Provide credentials/accounts when those phases start. |
-| B5 | ~~Git push credentials may be unavailable.~~ **Resolved.** | Phase 0 push requirement. | `develop` pushed and verified at `15af30c`. |
+| O1 | Release keystore and Play Console access | Blocks signed AAB and upload | Phase 8; stop and request exact files when needed |
+| O2 | Cloudflare account, Gemini key, KV namespace | Blocks real AI deploy | Phase 8; Worker is built and locally tested in Phase 5 |
+| O3 | RevenueCat / AdMob / Firebase project ids | Blocks live billing, ads, telemetry | Phase 8; adapters are built against interfaces in Phase 6 |
+| O4 | Final pricing, free-tier limits, licensing sources | Affects paywall/catalogue | Resolve before Phase 3 (catalogue) and Phase 6 (paywall) |
 
-Per `AGENTS.md` §11, work stops at the first blocker that prevents a task from being
-completed correctly. B1 blocks Phase 1, not Phase 0.
+Per `AGENTS.md` §11, stop only when a task genuinely cannot proceed. None of the open
+items block Phase 1.
 
 ---
 
@@ -59,8 +69,9 @@ Commands and actual results (2026-12-04):
 | `flutter test` | **1 test, 1 failure** — `!timersPending` from SplashScreen |
 | `flutter build apk` | not run in Phase 0 (no native changes) |
 
-Analyzer infos: 66 × `deprecated_member_use` (`withOpacity`, `activeColor`),
-2 × `unnecessary_to_list_in_spreads`. No errors or warnings.
+Analyzer infos: 60 × `withOpacity`, 2 × `activeColor`, 2 ×
+`unnecessary_to_list_in_spreads`, plus 4 related deprecation reports. No errors or
+warnings.
 
 Pre-existing working-tree changes found before Phase 0 (preserved, ADR-012):
 `analysis_options.yaml`, `pubspec.lock`, and generated Windows/macOS plugin
@@ -68,129 +79,130 @@ registrant files.
 
 ---
 
-## 3. Phase 0 — Audit & Documentation
+## 3. Phase 0 — Audit & Documentation — done
 
 Goal: understand the repository, document the as-built system and the target, establish
 the Git flow. **No application source changes, no UI redesign.**
 
 | ID | Task | Status | Evidence / notes |
 | --- | --- | --- | --- |
-| P0-01 | Inspect repository, Git history, branches, remote, working tree | done | 23 Dart files, ~5,950 lines; `main` only; remote present; 6 pre-existing modified files |
-| P0-02 | Verify Flutter/Dart toolchain and direct/transitive dependencies | done | Flutter 3.47.9, Dart 3.13.7; versions recorded in `ARCHITECTURE.md` §3 |
-| P0-03 | Audit architecture, navigation, state, services, data sources | done | `ARCHITECTURE.md` §§2–6; all services are mocks; 14 routes; no auth guard |
-| P0-04 | Audit theme, typography, components, screens, accessibility | done | `DESIGN.md`; light theme only; palette/type/radii documented |
-| P0-05 | Establish test and analysis baseline | done | 0 errors/0 warnings/68 infos; 1 failing widget test with root cause |
-| P0-06 | Write `AGENTS.md` (permanent engineering rules) | done | Created |
-| P0-07 | Write `ARCHITECTURE.md`, `DECISIONS.md`, `PRODUCT.md`, `DESIGN.md` | done | Created; 17 ADRs |
-| P0-08 | Commit docs, create `develop` + feature branch, merge, push | done | 3 commits; merge `15af30c`; `origin/develop` verified equal to local |
+| P0-01 | Inspect repository, Git history, branches, remote, working tree | done | 23 Dart files, ~5,950 lines; `main` only; remote present |
+| P0-02 | Verify Flutter/Dart toolchain and dependencies | done | Flutter 3.47.9, Dart 3.13.7; versions in `ARCHITECTURE.md` §3 |
+| P0-03 | Audit architecture, navigation, state, services, data | done | `ARCHITECTURE.md` §§2–6; all services mock; 14 routes |
+| P0-04 | Audit theme, typography, components, accessibility | done | `DESIGN.md`; light theme only |
+| P0-05 | Establish test and analysis baseline | done | 0 errors / 0 warnings / 68 infos; 1 failing test with root cause |
+| P0-06 | Write `AGENTS.md` | done | Created |
+| P0-07 | Write `ARCHITECTURE.md`, `DECISIONS.md`, `PRODUCT.md`, `DESIGN.md` | done | Created; 19 ADRs after the v1 decisions |
+| P0-08 | Commit docs, create `develop`, merge, push | done | `origin/develop` verified at `ec565de` |
 
-Attempts: all Phase 0 tasks completed on the first attempt. P0-08 push emitted
-PowerShell `NativeCommandError` noise on the remote's stderr banner, but the push
-succeeded and was verified with `git ls-remote`.
-
-Files created in Phase 0:
-
-- `AGENTS.md`
-- `PROGRESS.md`
-- `ARCHITECTURE.md`
-- `DECISIONS.md`
-- `PRODUCT.md`
-- `DESIGN.md`
-- `CHANGELOG.md`
-
-Files intentionally **not** modified: everything under `lib/`, `test/`, `android/`,
-`ios/`, `web/`, `windows/`, `macos/`, and `pubspec.yaml`.
+Gate exception (AGENTS.md §4): Phase 0 is documentation-only; the pre-existing test
+failure was recorded and scheduled as P1-01. No application source was modified.
 
 ---
 
-## 4. Phase 0 exit checklist
+## 4. Phase 1 — Foundation & Tooling — in-progress
 
-- [x] Repository inspected end to end.
-- [x] Toolchain and dependency versions verified from `pubspec.lock`.
-- [x] Existing architecture, navigation, state, and data documented.
-- [x] Existing design system documented without redesign.
-- [x] Baseline test/analyze results recorded, including the failure.
-- [x] Permanent agent instructions written.
-- [x] Decisions and reasons recorded.
-- [x] Product requirements and open questions recorded.
-- [x] Provisional 0–8 roadmap recorded.
-- [x] Documentation committed with Conventional Commits.
-- [x] `develop` branch created from `main`.
-- [x] Feature branch merged into `develop` and pushed.
+Goal: make the project buildable, testable, correctly branded, correctly identified,
+and ready for feature work — without production credentials.
 
-Phase 0 is **done**.
-
-**Gate exception (AGENTS.md §4):** Phase 0 is documentation-only. The single
-pre-existing widget-test failure is recorded in §2 and scheduled as P1-01; no
-application source was modified. `flutter analyze` remains 0 errors / 0 warnings.
-
----
-
-## 5. Provisional phase plan (Phase 1–8)
-
-> **Provisional.** The original nine-phase specification was not included in this
-> session (B1). This plan is derived from the supplied stack and requirements. Do not
-> start Phase 1 until it is confirmed or the original roadmap is supplied.
-
-| Phase | Status | Theme | Exit criteria (provisional) |
+| ID | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 0 | done | Audit & docs | Docs committed, branches pushed, baseline recorded |
-| 1 | blocked (B1) | Foundation & tooling | Green `flutter test`; secrets/env config; INTERNET permission; unused deps resolved; error/logging layer; auth state notifier; brand decision applied |
-| 2 | todo | Design system & UX polish | Tokens extracted; dark theme; shared components; loading/empty/error/offline states; accessibility fixes; Impeccable audit |
-| 3 | todo | Catalogue & persistence | Licensed bundled recipe JSON; Hive initialized; favorites/settings/chat/custom recipes persist; image assets bundled |
-| 4 | todo | Scan & AI backend | Camera/gallery; Cloudflare Worker + Gemini Flash; KV daily quota; real scan results; Worker tests |
-| 5 | todo | Auth & premium | Real auth + session (provider TBD); RevenueCat + Play Billing; entitlement gates; restore purchases |
-| 6 | todo | Monetization & observability | AdMob for free users; Analytics events; Crashlytics; consent |
-| 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing; AAB; versioning; 0 analyzer issues |
-| 8 | todo | Store readiness & launch | Store listing; privacy policy; data safety; account deletion; staged rollout |
+| P1-01 | Fix the failing widget test first (splash timer lifecycle) | in-progress | Required by owner decision B1(1) |
+| P1-02 | Rename brand and package: ScanDish, `package:scandish`, all UI/docs/metadata | todo | ADR-002 |
+| P1-03 | Android identity + network: `com.aamirdev.scandish`, MainActivity package, label, `INTERNET` in main manifest | todo | ADR-014; owner decision B1(2)(3) |
+| P1-04 | Config/env layer (`--dart-define`), `.env`/keystore ignore rules, example config | todo | ADR-017 |
+| P1-05 | Remove v1 auth flow; anonymous device id, session, entitlement interfaces + mocks | todo | ADR-015, ADR-016 |
+| P1-06 | Logging abstraction + global error handling (no PII, no `print`) | todo | Foundation for Phase 6 telemetry |
+| P1-07 | Dependency hygiene: remove `flutter_svg`/`cupertino_icons`; justify kept deps | todo | Or record why kept |
+| P1-08 | Deprecation cleanup: `withOpacity` → `withValues`, `activeColor` → `activeThumbColor` in one isolated commit | todo | Owner decision B1(4) |
+| P1-09 | Verify analyze/test/APK build, update docs/changelog, merge and push | todo | Phase gate |
 
-### Provisional Phase 1 task list (do not start until B1 clears)
+Exit criteria: green `flutter test`; 0 analyzer errors/warnings; Android debug APK
+builds; app opens as ScanDish with no login; docs updated; `develop` pushed.
 
-| ID | Task | Status |
-| --- | --- | --- |
-| P1-01 | Fix the failing widget test (settle/inject the splash timer) and add a router smoke test | todo |
-| P1-02 | Add `.env`/keystore ignore rules and a typed app-config layer; add `INTERNET` permission to the main manifest | todo |
-| P1-03 | Remove or justify unused dependencies (`cached_network_image`, `shimmer`, `flutter_svg`, `cupertino_icons`) | todo |
-| P1-04 | Add a logging/error-reporting abstraction and a global error widget | todo |
-| P1-05 | Replace mutable `AuthService` singleton reads with a Riverpod `Notifier`/`AsyncNotifier` auth state | todo |
-| P1-06 | Add route-guard scaffolding and persisted onboarding/session flags | todo |
-| P1-07 | Apply the brand decision (app label, iOS display name, copy) | blocked (B2) |
-| P1-08 | Set a real Android application id and remove debug signing from release | blocked (B2/B4) |
+---
+
+## 5. Phase plan (approved 2026-12-04)
+
+Credential-dependent activation is deliberately last. Phases 1–7 must be completable
+with interfaces, fakes, and local tooling.
+
+| Phase | Status | Theme | Exit criteria |
+| --- | --- | --- | --- |
+| 0 | done | Audit & docs | Documentation committed, branches pushed, baseline recorded |
+| 1 | in-progress | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
+| 2 | todo | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; Impeccable audit |
+| 3 | todo | Catalogue & persistence | Licensed bundled recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
+| 4 | todo | Core product with mocks | Camera/gallery capture; scan → match → recipe flow; chat with scan context; all against fake AI |
+| 5 | todo | AI Worker (local) | Worker code, validation, quota logic, mocked Gemini, `wrangler dev` tests; no deploy |
+| 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
+| 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
+| 8 | todo | Credentialed integration & launch | Deploy Worker, activate RevenueCat/AdMob/Firebase, store listing, privacy, staged rollout |
+
+### Phase 2 preview
+
+- Extract design tokens/components from repeated patterns (recipe card, section
+  header, pill chip, stat tile).
+- Add `darkTheme` + `themeMode` with tested contrast.
+- Add missing loading/empty/error/offline states.
+- Accessibility: semantic labels, 48 dp targets, 12 px metadata floor, large text.
+- Load the Impeccable skill and run its audit on rendered screens.
+
+### Phase 3 preview
+
+- Bundle `assets/recipes/recipes.json` + licensed images with attribution.
+- Add Hive and persist favorites, settings, custom recipes, chat, onboarding flag,
+  and the anonymous device id.
+- Replace hardcoded remote image URLs.
+
+### Phase 4 preview
+
+- Add camera/gallery capture behind a `CaptureService` interface.
+- Complete scan → edit ingredients → results → recipe with the fake AI.
+- Add offline/error/retry states; make the loop demoable without network.
+
+### Phase 5 preview
+
+- Build `backend/` Cloudflare Worker: request validation, auth-free device quota,
+  KV daily limit, Gemini binding, JSON schema validation, tests.
+- Local `wrangler dev` only; no deploy or real key.
+
+### Phase 6 preview
+
+- `EntitlementService` (mock free/pro), paywall gating, restore flow.
+- `AdService` (no-op + AdMob test ids), `Telemetry` (no-op/console).
+- No RevenueCat/Firebase/AdMob accounts required yet.
+
+### Phase 7 preview
+
+- Unit/widget/integration tests for the core loop; golden tests for key screens.
+- GitHub Actions: format, analyze, test, build debug APK.
+- Release signing via CI secrets (documented, never committed); AAB dry run.
+
+### Phase 8 preview
+
+- Stop and request: Cloudflare account + KV namespace, Gemini API key, RevenueCat
+  project + Play service account, AdMob app/unit ids, Firebase project files,
+  keystore + Play Console access, final pricing/limits.
+- Deploy, activate, verify sandbox purchases, store listing, staged rollout.
 
 ---
 
 ## 6. Technical debt register
 
-Tracked in `ARCHITECTURE.md` §10 (G1–G20). Highest priority:
-
-1. G1 failing test → Phase 1.
-2. G9 missing INTERNET permission → Phase 1.
-3. G2 no persistence → Phase 3.
-4. G3/G4/G5 mock AI and no camera/Worker → Phase 4.
-5. G6/G7 no real auth or billing → Phase 5.
-6. G10 placeholder Android identity/signing → Phase 7.
-7. G11/G12/G18 dark mode, deprecations, state coverage → Phase 2.
-8. G13 unlicensed remote images → Phase 3.
+Tracked in `ARCHITECTURE.md` §10. Phase 1 closes: G1 (test), G9 (INTERNET),
+G10 (application id/label), G12 (deprecations), G16 (brand), G17 (unused deps).
+Phase 2 closes: G11 (dark mode), G18 (states), G19 (responsive). Phase 3 closes:
+G2 (persistence), G13 (images). Phase 4–6 close: G3–G8, G14. Phase 8 closes: G15.
 
 ---
 
-## 7. Git log for this run
+## 7. Git log
 
-Branch plan: `main` → `develop` → `feature/0-project-bootstrap`.
-
-| Step | Command | Result |
-| --- | --- | --- |
-| Inspect | `git status`, `git branch -a`, `git log`, `git remote -v` | `main` only; remote present; 6 pre-existing modified files |
-| Branch | `git checkout -b develop` then `git checkout -b feature/0-project-bootstrap` | Branches created from `main` |
-| Chore commit | `git commit -m "chore: refresh analyzer excludes and lockfile for Flutter 3.47"` | `bdd7956` |
-| Docs commit | `git commit -m "docs: establish ScanDish engineering and product baseline"` | `861792a` |
-| Merge | `git merge --no-ff feature/0-project-bootstrap` | `15af30c` (no conflicts) |
-| Push | `git push -u origin develop` | New branch pushed; tracking set |
-| Verify | `git ls-remote --heads origin develop` | `15af30c…` = local `develop` |
-
-Commit log for this run:
+Branch plan: `main` → `develop` → `feature/1-foundation`.
 
 ```
+ec565de docs: sync phase 0 commit log
 e88ed9c docs: clarify phase 0 test-gate exception
 57ff81b docs: record phase 0 completion and git evidence
 15af30c merge: phase 0 project bootstrap
@@ -200,10 +212,7 @@ c8b93b4 Update README.md
 bc67b40 frontend done
 ```
 
-(Tracker-only commits made after this log are not listed; `git log` is authoritative.)
-
-Branches: `main` (unchanged), `develop` (pushed), `feature/0-project-bootstrap`
-(local, merged). No tags. `main` was intentionally not merged or pushed.
+`main` remains untouched since `c8b93b4`. No tags.
 
 ---
 
@@ -223,9 +232,8 @@ Next: Phase N+1, task <ID>
 
 ## 9. Resume notes
 
-- Phase 0 is complete and pushed. `develop` is the working integration branch.
-- **Do not start Phase 1** until B1 is resolved: the original nine-phase roadmap was
-  not present in this session. Approve the provisional plan in §5 or supply the text.
-- Do not modify app source until Phase 1 is approved.
-- The baseline test failure is expected and documented; do not "fix" it silently.
-- The brand and auth-provider questions are product decisions, not engineering guesses.
+- Phase 1 is in progress. Start at the first task not marked `done` in §4.
+- Brand is ScanDish; package id is `com.aamirdev.scandish`; no auth in v1.
+- Build against interfaces/mocks. Do not request credentials before Phase 8.
+- The baseline test failure is P1-01; fix it before any other source change.
+- The approved frontend design is preserved; dark mode is Phase 2.

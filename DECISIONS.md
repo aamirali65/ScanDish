@@ -22,20 +22,21 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 
 ---
 
-## ADR-002 — Do not rename the brand during Phase 0
+## ADR-002 — Brand is ScanDish; rename all CookLens and `recipe` references
 
-- **Date:** 2026-12-04
-- **Status:** proposed (needs product owner decision)
+- **Date:** 2026-12-04 (decided); supersedes the earlier "hold" proposal
+- **Status:** accepted
 - **Context:** The repository and brief say **ScanDish**; the UI, splash, copy, and
-  package name say **CookLens** / `recipe`; the Android label is `recipe`.
-- **Decision:** Phase 0 preserves the current UI strings and identifiers. No rename
-  is performed until the product owner confirms the final brand. Record the mismatch
-  in `ARCHITECTURE.md` (G16) and `PRODUCT.md` §1.
-- **Consequences:** Store assets, package id, and legal docs are blocked until this
-  is resolved. A later rename touches app label, iOS display name, package id,
-  splash, auth copy, premium copy, community copy, and tests.
-- **Recommendation:** Ship as **ScanDish** (matches repo, brief, and domain intent);
-  keep "CookLens" only if it is the registered trademark.
+  package name said **CookLens** / `recipe`; the Android label was `recipe`.
+- **Decision:** The product brand is **ScanDish**. The Play Store name is
+  **"ScanDish: Fridge Recipe Scanner"**; the launcher label is **ScanDish**. Rename
+  the Dart package to `scandish`, update all imports, UI strings, app titles, iOS and
+  web metadata, and documentation. Android application id is
+  `com.aamirdev.scandish`.
+- **Consequences:** Package imports change from `package:recipe/` to
+  `package:scandish/`. Any external integration keyed to the old package id must be
+  recreated. No user data exists yet, so there is no migration cost.
+- **Alternatives rejected:** Keeping CookLens (conflicts with the brief and repo).
 
 ---
 
@@ -140,20 +141,22 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 
 ---
 
-## ADR-010 — Treat the missing nine-phase specification as a blocker after Phase 0
+## ADR-010 — Provisional roadmap approved with revised ordering
 
-- **Date:** 2026-12-04
+- **Date:** 2026-12-04 (approved); supersedes the earlier blocker
 - **Status:** accepted
-- **Context:** The brief instructs the agent to use "the complete phase roadmap
-  already supplied in this conversation". No such roadmap text exists in the session;
-  only the stack, goals, and the Phase 0–8 count were supplied.
-- **Decision:** Complete Phase 0 fully. Record a provisional 0–8 phase structure
-  derived from the supplied stack (in `PRODUCT.md` §12 and `PROGRESS.md`), clearly
-  labelled provisional. **Do not start Phase 1** until the original roadmap text or
-  explicit approval of the provisional structure is received.
-- **Consequences:** Avoids inventing acceptance criteria or doing the wrong work.
-  Phase 1 is blocked on product input, not on engineering.
-- **Supersedes:** none.
+- **Context:** The original nine-phase specification was not present in the session.
+  The product owner has approved the provisional 0–8 structure with changes.
+- **Decision:** Adopt the revised plan in `PROGRESS.md` §5 and `PRODUCT.md` §12:
+  1. P1-01 test fix first.
+  2. Android `INTERNET` permission in the release manifest in Phase 1.
+  3. Real application id `com.aamirdev.scandish` in Phase 1.
+  4. `withOpacity`/`activeColor` deprecations fixed in one isolated commit.
+  5. Dark mode implemented in the UI phase (Phase 2).
+  6. Credential-dependent work (Worker deploy, RevenueCat activation, AdMob,
+     Firebase) is last. Everything before it is built against interfaces and mocks.
+- **Consequences:** Phases 1–7 must be completable without production credentials.
+  Phase 8 is the credentialed integration and launch phase.
 
 ---
 
@@ -195,32 +198,83 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 
 ---
 
-## ADR-014 — Keep Flutter default Android SDK levels until product decides
+## ADR-014 — Android identity: `com.aamirdev.scandish`
 
 - **Date:** 2026-12-04
-- **Status:** proposed
-- **Context:** `minSdk`/`targetSdk` inherit Flutter defaults; no supported-OS
-  requirement was supplied.
-- **Decision:** Do not pin SDK levels in Phase 0. Decide `minSdk` with the product
-  owner before Phase 7, based on camera/billing/analytics requirements.
-- **Consequences:** Store compatibility and device coverage remain open questions.
+- **Status:** accepted
+- **Context:** The app used the placeholder `com.example.recipe` and label `recipe`.
+  The product owner supplied the production identity.
+- **Decision:** Use application id and namespace `com.aamirdev.scandish`; move
+  `MainActivity` to the matching Kotlin package. Launcher label `ScanDish`. Keep the
+  Flutter default `minSdk`/`targetSdk` until Phase 7, when store requirements and
+  plugin minimums are known.
+- **Consequences:** The id is permanent once published. Release signing remains a
+  Phase 7/8 concern; debug signing is used until a keystore is supplied.
 
 ---
 
-## ADR-015 — Authentication provider is not assumed
+## ADR-015 — No authentication in v1
 
-- **Date:** 2026-12-04
-- **Status:** proposed
-- **Context:** The brief names Firebase only for Analytics and Crashlytics. It does
-  not name an auth provider.
-- **Decision:** Do not add Firebase Auth, Supabase, or any auth SDK until the provider
-  is confirmed. Phase 5 is blocked on this decision.
-- **Consequences:** The mock auth remains in place. Adding an auth SDK later is a
-  stack addition requiring this ADR to be superseded.
+- **Date:** 2026-12-04 (decided); supersedes the "provider TBD" proposal
+- **Status:** accepted
+- **Context:** The brief did not specify an auth provider, and v1 does not need
+  accounts to deliver the core scan-to-recipe loop.
+- **Decision:** Ship v1 with **no login, registration, or password reset**. Use an
+  anonymous device identity for scan limits and RevenueCat's anonymous app user id.
+  Remove the mock login/register/forgot-password screens and `AuthService` from the
+  v1 flow. The app opens directly into onboarding, then home.
+- **Consequences:**
+  - Scan quota is keyed by a stable anonymous device id, generated once and persisted
+    locally (Hive in Phase 3; in-memory mock until then).
+  - Premium entitlement is read from RevenueCat's anonymous customer info; no account
+    linking or cross-device restore in v1.
+  - Settings/profile show a local anonymous profile, not an email.
+  - Adding accounts later is a new ADR and a migration.
+- **Alternatives rejected:** Firebase Auth / Supabase (unnecessary scope, adds
+  credentials and account-deletion obligations for v1).
 
 ---
 
-## ADR-016 — Use the Impeccable skill for UI work only
+## ADR-016 — Credential-independent delivery; credentials only in Phase 8
+
+- **Date:** 2026-12-04
+- **Status:** accepted
+- **Context:** Cloudflare, Gemini, Firebase, RevenueCat, AdMob, and Play Console
+  accounts are not available to the agent. The product owner directed the team not to
+  block on them.
+- **Decision:** Build and test Phases 1–7 against interfaces, fakes, and local
+  emulators:
+  - AI: `AiService` interface + deterministic fake; Worker code tested with
+    `wrangler dev` and a mocked Gemini binding.
+  - Billing: `EntitlementService` interface + mock free/pro implementation;
+    RevenueCat adapter behind it.
+  - Ads: `AdService` interface + no-op test implementation; AdMob test ids only.
+  - Analytics/Crashlytics: `Telemetry` interface + console/no-op implementation.
+  - Config: compile-time `--dart-define` values with safe empty defaults.
+  Phase 8 is the only phase that requires real credentials, deployment, and store
+  activation. At that point, stop and state exactly what to create and where to put it.
+- **Consequences:** The full product is demoable and testable before any paid account
+  exists. No secret is ever committed. A missing credential cannot break Phases 1–7.
+
+---
+
+## ADR-017 — Configuration via `--dart-define`, never secrets in source
+
+- **Date:** 2026-12-04
+- **Status:** accepted
+- **Context:** The app needs environment-specific endpoints (Worker URL, ad unit ids,
+  RevenueCat public SDK key) without committing secrets.
+- **Decision:** Read configuration through a typed `AppConfig` built from
+  `String.fromEnvironment`, supplied at build time via `--dart-define` or a local
+  `.env`-style script that is git-ignored. Public client keys (RevenueCat SDK key,
+  AdMob unit ids) may be compiled in; server secrets (Gemini key, Worker signing
+  secret) never enter the Flutter build.
+- **Consequences:** Builds without defines use safe mock/no-op defaults and show a
+  clear "not configured" state for networked features.
+
+---
+
+## ADR-018 — Use the Impeccable skill for UI work only
 
 - **Date:** 2026-12-04
 - **Status:** accepted
@@ -233,7 +287,7 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 
 ---
 
-## ADR-017 — Documentation is part of the definition of done
+## ADR-019 — Documentation is part of the definition of done
 
 - **Date:** 2026-12-04
 - **Status:** accepted

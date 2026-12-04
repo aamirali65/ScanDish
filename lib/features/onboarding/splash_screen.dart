@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
@@ -14,6 +16,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _fadeAnimation;
+  Timer? _navigationTimer;
 
   @override
   void initState() {
@@ -33,8 +36,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     _controller.forward();
 
-    // Auto navigate to Onboarding after 2.5 seconds
-    Future.delayed(const Duration(milliseconds: 2800), () {
+    // Auto navigate to Onboarding after 2.8 seconds.
+    // A cancellable Timer is used instead of Future.delayed so the pending
+    // navigation is released when the screen is disposed (and in widget tests).
+    _navigationTimer = Timer(const Duration(milliseconds: 2800), () {
       if (mounted) {
         context.go(AppRouter.onboarding);
       }
@@ -43,6 +48,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   void dispose() {
+    _navigationTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }

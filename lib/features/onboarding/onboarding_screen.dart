@@ -56,7 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.go(AppRouter.login);
+      context.go(AppRouter.home);
     }
   }
 
@@ -95,7 +95,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             right: 20,
             child: SafeArea(
               child: TextButton(
-                onPressed: () => context.go(AppRouter.login),
+                onPressed: () => context.go(AppRouter.home),
                 child: Text(
                   'Skip',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(

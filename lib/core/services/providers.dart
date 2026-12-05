@@ -1,16 +1,39 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'auth_service.dart';
+import 'session_service.dart';
+import 'device_id_source.dart';
 import 'ai_service.dart';
 import 'recipe_service.dart';
 import 'community_service.dart';
 import 'storage_service.dart';
 
 // Service Providers
-final authServiceProvider = Provider<AuthService>((ref) {
-  final service = AuthService();
+final deviceIdSourceProvider = Provider<DeviceIdSource>((ref) {
+  return MemoryDeviceIdSource();
+});
+
+final sessionServiceProvider = Provider<SessionService>((ref) {
+  final service = SessionService(deviceIds: ref.watch(deviceIdSourceProvider));
   ref.onDispose(() => service.dispose());
   return service;
 });
+
+/// Reactive anonymous profile. Replaces the removed mock `AuthService` reads.
+class SessionNotifier extends Notifier<UserProfile?> {
+  @override
+  UserProfile? build() {
+    final service = ref.watch(sessionServiceProvider);
+    final subscription = service.sessionChanges.listen((user) => state = user);
+    ref.onDispose(subscription.cancel);
+    unawaited(service.startAnonymousSession().then((user) => state = user));
+    return service.currentUser;
+  }
+}
+
+final currentUserProvider = NotifierProvider<SessionNotifier, UserProfile?>(
+  SessionNotifier.new,
+);
 
 final aiServiceProvider = Provider<AIService>((ref) {
   return AIService();

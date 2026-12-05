@@ -1,9 +1,6 @@
 import 'package:go_router/go_router.dart';
 import '../../features/onboarding/splash_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
-import '../../features/auth/login_screen.dart';
-import '../../features/auth/register_screen.dart';
-import '../../features/auth/forgot_password_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/scanner/scanner_screen.dart';
 import '../../features/scanner/scan_result_screen.dart';
@@ -44,17 +41,19 @@ class AppRouter {
         path: onboarding,
         builder: (context, state) => const OnboardingScreen(),
       ),
+      // Auth routes removed in v1 (ADR-015: anonymous-only).
+      // Keeping placeholders for backwards compatibility if deep-linked.
       GoRoute(
         path: login,
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
         path: register,
-        builder: (context, state) => const RegisterScreen(),
+        builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
         path: forgotPassword,
-        builder: (context, state) => const ForgotPasswordScreen(),
+        builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
         path: home,

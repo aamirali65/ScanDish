@@ -24,7 +24,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     // Simulate in-app payment process
     await Future.delayed(const Duration(seconds: 2));
 
-    ref.read(authServiceProvider).setPremium(true);
+    await ref.read(sessionServiceProvider).setPremium(true);
 
     if (mounted) {
       setState(() {

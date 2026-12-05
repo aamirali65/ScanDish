@@ -201,7 +201,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
   @override
   Widget build(BuildContext context) {
     final recipeService = ref.watch(recipeServiceProvider);
-    final user = ref.watch(authServiceProvider).currentUser;
+    final user = ref.watch(currentUserProvider);
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
@@ -1055,7 +1055,7 @@ class ProfileView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authServiceProvider).currentUser;
+    final user = ref.watch(currentUserProvider);
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
@@ -1115,7 +1115,7 @@ class ProfileView extends ConsumerWidget {
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                   ),
                   Text(
-                    user?.email ?? 'chef.cook@scandish.app',
+                    user?.anonymousLabel ?? 'Anonymous chef',
                     style: const TextStyle(color: AppTheme.textSecondary, fontSize: 13),
                   ),
                   const SizedBox(height: 8),
@@ -1175,13 +1175,17 @@ class ProfileView extends ConsumerWidget {
                   ),
                   const Divider(height: 1, indent: 56),
                   ListTile(
-                    leading: const Icon(Icons.logout, color: AppTheme.softRed),
-                    title: const Text('Log Out'),
-                    onTap: () async {
-                      await ref.read(authServiceProvider).logout();
-                      if (context.mounted) {
-                        context.go(AppRouter.login);
-                      }
+                    leading: const Icon(Icons.info_outline, color: AppTheme.primaryTeal),
+                    title: const Text('About ScanDish'),
+                    subtitle: const Text('Version 1.0.0 • Anonymous install', style: TextStyle(fontSize: 12)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      showAboutDialog(
+                        context: context,
+                        applicationName: 'ScanDish',
+                        applicationVersion: '1.0.0+1',
+                        applicationLegalese: 'ScanDish: Fridge Recipe Scanner',
+                      );
                     },
                   ),
                 ],

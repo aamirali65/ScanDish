@@ -109,9 +109,9 @@ and ready for feature work — without production credentials.
 | --- | --- | --- | --- |
 | P1-01 | Fix the failing widget test first (splash timer lifecycle) | done | `Timer` cancelled in `dispose`; 3 tests pass (`flutter test`: +3); commit `0a1ec42` |
 | P1-02 | Rename brand and package: ScanDish, `package:scandish`, all UI/docs/metadata | done | 26 files; no `CookLens` remains in code; `flutter test` +3; analyze unchanged |
-| P1-03 | Android identity + network: `com.aamirdev.scandish`, MainActivity package, label, `INTERNET` in main manifest | todo | ADR-014; owner decision B1(2)(3) |
-| P1-04 | Config/env layer (`--dart-define`), `.env`/keystore ignore rules, example config | todo | ADR-017 |
-| P1-05 | Remove v1 auth flow; anonymous device id, session, entitlement interfaces + mocks | todo | ADR-015, ADR-016 |
+| P1-03 | Android identity + network: `com.aamirdev.scandish`, MainActivity package, label, `INTERNET` in main manifest | done | `flutter build apk --debug` → `√ Built app-debug.apk` (159 MB); commit `387f3e6` |
+| P1-04 | Config/env layer (`--dart-define`), `.env`/keystore ignore rules, example config | done | `lib/core/config/app_config.dart`, `.env.example`, `.gitignore`; commit `257328e` + `1dce956` |
+| P1-05 | Remove v1 auth flow; anonymous device id, session, entitlement interfaces + mocks | in-progress | `SessionService`, `DeviceIdSource`, auth screens removed |
 | P1-06 | Logging abstraction + global error handling (no PII, no `print`) | todo | Foundation for Phase 6 telemetry |
 | P1-07 | Dependency hygiene: remove `flutter_svg`/`cupertino_icons`; justify kept deps | todo | Or record why kept |
 | P1-08 | Deprecation cleanup: `withOpacity` → `withValues`, `activeColor` → `activeThumbColor` in one isolated commit | todo | Owner decision B1(4) |

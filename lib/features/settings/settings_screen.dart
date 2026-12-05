@@ -21,7 +21,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final user = ref.watch(authServiceProvider).currentUser;
+    final user = ref.watch(currentUserProvider);
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
@@ -63,8 +63,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(user?.displayName ?? 'Chef Cook', style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(user?.email ?? 'chef.cook@scandish.app', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                        Text(user?.displayName ?? 'Chef', style: const TextStyle(fontWeight: FontWeight.bold)),
+                        Text(user?.anonymousLabel ?? 'Anonymous device', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
                       ],
                     ),
                   ),

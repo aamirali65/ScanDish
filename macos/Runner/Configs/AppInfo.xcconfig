@@ -8,7 +8,7 @@
 PRODUCT_NAME = ScanDish
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.recipe
+PRODUCT_BUNDLE_IDENTIFIER = com.aamirdev.scandish
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.

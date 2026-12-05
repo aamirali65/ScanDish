@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/foundation.dart';
 
 import 'app_logger.dart';
@@ -63,9 +61,6 @@ class NoOpCrashReporter extends CrashReporter {
 class CrashReporting {
   CrashReporting._();
 
-  static CrashReporter _reporter =
+  static CrashReporter instance =
       kDebugMode ? const LoggingCrashReporter() : const NoOpCrashReporter();
-
-  static CrashReporter get instance => _reporter;
-  static set instance(CrashReporter value) => _reporter = value;
 }

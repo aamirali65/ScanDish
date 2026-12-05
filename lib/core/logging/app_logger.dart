@@ -41,18 +41,15 @@ class NoOpLogSink implements LogSink {
 class AppLogger {
   AppLogger._();
 
-  static LogSink _sink = kDebugMode ? ConsoleLogSink() : NoOpLogSink();
-
   /// Tests and Phase 8 telemetry can swap the sink without touching call sites.
-  static set sink(LogSink value) => _sink = value;
-  static LogSink get sink => _sink;
+  static LogSink sink = kDebugMode ? ConsoleLogSink() : NoOpLogSink();
 
   static void d(String tag, String message) =>
-      _sink.write(LogLevel.debug, tag, message);
+      sink.write(LogLevel.debug, tag, message);
   static void i(String tag, String message) =>
-      _sink.write(LogLevel.info, tag, message);
+      sink.write(LogLevel.info, tag, message);
   static void w(String tag, String message, [Object? error]) =>
-      _sink.write(LogLevel.warning, tag, message, error);
+      sink.write(LogLevel.warning, tag, message, error);
   static void e(String tag, String message, [Object? error, StackTrace? stack]) =>
-      _sink.write(LogLevel.error, tag, message, error, stack);
+      sink.write(LogLevel.error, tag, message, error, stack);
 }

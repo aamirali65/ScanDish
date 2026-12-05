@@ -33,6 +33,17 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Environment and secrets
+.env
+.env.*
+!.env.example
+key.properties
+*.jks
+*.keystore
+*.p12
+google-services.json
+GoogleService-Info.plist
+
 # Symbolication related
 app.*.symbols
 
@@ -43,3 +54,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Gradle/Kotlin build caches
+/android/.kotlin/
+/android/.gradle/

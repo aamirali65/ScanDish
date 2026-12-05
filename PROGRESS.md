@@ -4,11 +4,11 @@
 > after every completed task. Never restart from the beginning; never repeat a task
 > marked `done`.
 
-Last updated: **2026-12-04**
+Last updated: **2026-12-05**
 Current phase: **Phase 1 — Foundation & Tooling**
-Phase status: **in-progress**
-Tasks completed in this run: **9 / 40**
-Next task: **P1-02 — rename brand and Dart package to ScanDish/`scandish`**
+Phase status: **done**
+Tasks completed in this run: **17 / 40**
+Next task: **Phase 2 — UI system & dark mode (first task P2-01)**
 
 ---
 
@@ -111,14 +111,29 @@ and ready for feature work — without production credentials.
 | P1-02 | Rename brand and package: ScanDish, `package:scandish`, all UI/docs/metadata | done | 26 files; no `CookLens` remains in code; `flutter test` +3; analyze unchanged |
 | P1-03 | Android identity + network: `com.aamirdev.scandish`, MainActivity package, label, `INTERNET` in main manifest | done | `flutter build apk --debug` → `√ Built app-debug.apk` (159 MB); commit `387f3e6` |
 | P1-04 | Config/env layer (`--dart-define`), `.env`/keystore ignore rules, example config | done | `lib/core/config/app_config.dart`, `.env.example`, `.gitignore`; commit `257328e` + `1dce956` |
-| P1-05 | Remove v1 auth flow; anonymous device id, session, entitlement interfaces + mocks | in-progress | `SessionService`, `DeviceIdSource`, auth screens removed |
-| P1-06 | Logging abstraction + global error handling (no PII, no `print`) | todo | Foundation for Phase 6 telemetry |
-| P1-07 | Dependency hygiene: remove `flutter_svg`/`cupertino_icons`; justify kept deps | todo | Or record why kept |
-| P1-08 | Deprecation cleanup: `withOpacity` → `withValues`, `activeColor` → `activeThumbColor` in one isolated commit | todo | Owner decision B1(4) |
-| P1-09 | Verify analyze/test/APK build, update docs/changelog, merge and push | todo | Phase gate |
+| P1-05 | Remove v1 auth flow; anonymous device id, session, entitlement interfaces + mocks | done | `SessionService`, `DeviceIdSource`, `EntitlementSource` + mocks; auth screens/routes removed; onboarding → home; 4 unit tests; commit `7819785` |
+| P1-06 | Logging abstraction + global error handling (no PII, no `print`) | done | `AppLogger`, `CrashReporter`, `ErrorWidget.builder` wired in `main`; 2 tests; commits `ff2722e` + `cfd1cfe` |
+| P1-07 | Dependency hygiene: remove `flutter_svg`/`cupertino_icons`; justify kept deps | done | Removed both (zero imports); `cached_network_image`/`shimmer` kept with recorded justification; commit `18409bb` |
+| P1-08 | Deprecation cleanup: `withOpacity` → `withValues`, `activeColor` → `activeThumbColor` in one isolated commit | done | 54 replacements + ColorScheme fixes + 2 `toList`; analyzer now **0 issues**; commit `deab0af` |
+| P1-09 | Verify analyze/test/APK build, update docs/changelog, merge and push | done | See "Phase 1 gate evidence" below |
 
 Exit criteria: green `flutter test`; 0 analyzer errors/warnings; Android debug APK
 builds; app opens as ScanDish with no login; docs updated; `develop` pushed.
+
+### Phase 1 gate evidence (2026-12-05, Flutter 3.47.9)
+
+| Command | Result |
+| --- | --- |
+| `flutter analyze` | **No issues found** (was 68 infos at baseline) |
+| `flutter test` | **9 tests, all pass** (3 widget + 4 session + 2 logger) |
+| `flutter build apk --debug` | **`√ Built build/app/outputs/flutter-apk/app-debug.apk`** (93 s, cached Gradle) |
+
+- App flow is now splash → onboarding → home; no login/register/forgot screens.
+- Brand: `scandish` package, `com.aamirdev.scandish` Android id, "ScanDish" label
+  everywhere; zero `CookLens`/`com.example.recipe` references remain.
+- Phase 1 commits on `feature/1-foundation`: `0a1ec42` (P1-01), `3f13959` (P1-02),
+  `387f3e6` (P1-03), `1dce956` + `257328e` (P1-04), `7819785` (P1-05), `ff2722e`
+  (P1-06), `18409bb` (P1-07), `cfd1cfe` + `deab0af` (P1-08), plus this docs commit.
 
 ---
 
@@ -130,7 +145,7 @@ with interfaces, fakes, and local tooling.
 | Phase | Status | Theme | Exit criteria |
 | --- | --- | --- | --- |
 | 0 | done | Audit & docs | Documentation committed, branches pushed, baseline recorded |
-| 1 | in-progress | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
+| 1 | done | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
 | 2 | todo | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; Impeccable audit |
 | 3 | todo | Catalogue & persistence | Licensed bundled recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | todo | Core product with mocks | Camera/gallery capture; scan → match → recipe flow; chat with scan context; all against fake AI |
@@ -202,17 +217,22 @@ G2 (persistence), G13 (images). Phase 4–6 close: G3–G8, G14. Phase 8 closes:
 Branch plan: `main` → `develop` → `feature/1-foundation`.
 
 ```
+deab0af refactor: replace deprecated withOpacity/activeColor and clean analyzer infos
+cfd1cfe refactor: resolve lints in logging abstraction
+18409bb chore: remove unused flutter_svg and cupertino_icons dependencies
+ff2722e feat: add logging abstraction and global error handling
+7819785 feat: replace mock auth with anonymous device-id session and entitlement interface
+387f3e6 build: set ScanDish Android identity, add INTERNET permission, update bundle ids
+257328e feat: add app config layer and environment example
+1dce956 chore: ignore env, keystore and credential files
+3f13959 refactor: rename brand and package to ScanDish/scandish
+0a1ec42 fix: cancel splash navigation timer on dispose and add route-table test
+<phase 0 baseline>
 ec565de docs: sync phase 0 commit log
-e88ed9c docs: clarify phase 0 test-gate exception
-57ff81b docs: record phase 0 completion and git evidence
-15af30c merge: phase 0 project bootstrap
-861792a docs: establish ScanDish engineering and product baseline
-bdd7956 chore: refresh analyzer excludes and lockfile for Flutter 3.47
-c8b93b4 Update README.md
-bc67b40 frontend done
 ```
 
-`main` remains untouched since `c8b93b4`. No tags.
+`main` remains untouched since `c8b93b4`. No tags. `develop` is updated by the
+phase-1 merge.
 
 ---
 
@@ -232,8 +252,8 @@ Next: Phase N+1, task <ID>
 
 ## 9. Resume notes
 
-- Phase 1 is in progress. Start at the first task not marked `done` in §4.
+- Phase 1 is complete. Start at the first task not marked `done` in the Phase 2 table.
 - Brand is ScanDish; package id is `com.aamirdev.scandish`; no auth in v1.
 - Build against interfaces/mocks. Do not request credentials before Phase 8.
-- The baseline test failure is P1-01; fix it before any other source change.
 - The approved frontend design is preserved; dark mode is Phase 2.
+- P1-09 gate evidence is recorded in §4: analyze clean, 9 tests green, APK builds.

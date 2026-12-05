@@ -224,9 +224,9 @@ ff2722e feat: add logging abstraction and global error handling
 7819785 feat: replace mock auth with anonymous device-id session and entitlement interface
 387f3e6 build: set ScanDish Android identity, add INTERNET permission, update bundle ids
 257328e feat: add app config layer and environment example
-1dce956 chore: ignore env, keystore and credential files
+1dce956 chore: update gitignore for environment secrets and gradle caches
 3f13959 refactor: rename brand and package to ScanDish/scandish
-0a1ec42 fix: cancel splash navigation timer on dispose and add route-table test
+0a1ec42 fix: cancel splash navigation timer and repair widget test
 <phase 0 baseline>
 ec565de docs: sync phase 0 commit log
 ```

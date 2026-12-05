@@ -129,7 +129,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       }
                     });
                   },
-                  selectedColor: AppTheme.primaryTeal.withOpacity(0.15),
+                  selectedColor: AppTheme.primaryTeal.withValues(alpha: 0.15),
                   backgroundColor: AppTheme.surfaceContainerLowest,
                   labelStyle: GoogleFonts.nunito(
                     color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
@@ -158,7 +158,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     title: const Text('Push Notifications', style: TextStyle(fontSize: 14)),
                     subtitle: const Text('Updates about trending recipes', style: TextStyle(fontSize: 11)),
                     value: _pushNotifications,
-                    activeColor: AppTheme.primaryTeal,
+                    activeThumbColor: AppTheme.primaryTeal,
                     onChanged: (val) {
                       setState(() {
                         _pushNotifications = val;
@@ -170,7 +170,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     title: const Text('Email Alerts', style: TextStyle(fontSize: 14)),
                     subtitle: const Text('Weekly meal planning insights', style: TextStyle(fontSize: 11)),
                     value: _emailAlerts,
-                    activeColor: AppTheme.primaryTeal,
+                    activeThumbColor: AppTheme.primaryTeal,
                     onChanged: (val) {
                       setState(() {
                         _emailAlerts = val;

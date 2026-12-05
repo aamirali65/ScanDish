@@ -114,10 +114,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   margin: const EdgeInsets.only(bottom: 12.0),
                   padding: const EdgeInsets.all(16.0),
                   decoration: BoxDecoration(
-                    color: item.isRead ? AppTheme.surfaceContainerLowest : AppTheme.primaryTeal.withOpacity(0.04),
+                    color: item.isRead ? AppTheme.surfaceContainerLowest : AppTheme.primaryTeal.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: item.isRead ? Colors.transparent : AppTheme.primaryTeal.withOpacity(0.1),
+                      color: item.isRead ? Colors.transparent : AppTheme.primaryTeal.withValues(alpha: 0.1),
                     ),
                   ),
                   child: Row(
@@ -126,7 +126,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: item.isRead ? AppTheme.surfaceContainerLow : AppTheme.primaryTeal.withOpacity(0.1),
+                          color: item.isRead ? AppTheme.surfaceContainerLow : AppTheme.primaryTeal.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(

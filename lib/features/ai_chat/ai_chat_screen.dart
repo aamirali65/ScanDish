@@ -144,7 +144,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                               bottomRight: msg.isUser ? Radius.zero : const Radius.circular(16),
                             ),
                             boxShadow: [
-                              BoxShadow(color: Colors.black.withOpacity(0.01), blurRadius: 10)
+                              BoxShadow(color: Colors.black.withValues(alpha: 0.01), blurRadius: 10)
                             ],
                           ),
                           child: Text(
@@ -217,7 +217,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                         fontWeight: FontWeight.w600,
                         color: AppTheme.primaryTeal,
                       ),
-                      side: BorderSide(color: AppTheme.primaryTeal.withOpacity(0.2)),
+                      side: BorderSide(color: AppTheme.primaryTeal.withValues(alpha: 0.2)),
                     ),
                   );
                 },

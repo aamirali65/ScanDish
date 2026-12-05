@@ -36,7 +36,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           color: AppTheme.surfaceContainerLowest,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 24,
               offset: const Offset(0, -4),
             )
@@ -81,7 +81,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.primaryTeal.withOpacity(0.3),
+                              color: AppTheme.primaryTeal.withValues(alpha: 0.3),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             )
@@ -144,7 +144,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         duration: const Duration(milliseconds: 250),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isActive ? AppTheme.primaryTeal.withOpacity(0.08) : Colors.transparent,
+          color: isActive ? AppTheme.primaryTeal.withValues(alpha: 0.08) : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -264,7 +264,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
               onPressed: () => context.push(AppRouter.scanner),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primaryTeal,
-                shadowColor: Colors.black.withOpacity(0.04),
+                shadowColor: Colors.black.withValues(alpha: 0.04),
                 elevation: 4,
               ),
               icon: const Icon(Icons.photo_camera, color: Colors.white),
@@ -306,12 +306,12 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                         fontWeight: FontWeight.w600,
                         color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
                       ),
-                      selectedColor: AppTheme.primaryTeal.withOpacity(0.1),
+                      selectedColor: AppTheme.primaryTeal.withValues(alpha: 0.1),
                       backgroundColor: AppTheme.surfaceContainerLow,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(999),
                         side: BorderSide(
-                          color: isSelected ? AppTheme.primaryTeal.withOpacity(0.2) : Colors.transparent,
+                          color: isSelected ? AppTheme.primaryTeal.withValues(alpha: 0.2) : Colors.transparent,
                         ),
                       ),
                       showCheckmark: false,
@@ -368,7 +368,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                           borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.04),
+                              color: Colors.black.withValues(alpha: 0.04),
                               blurRadius: 20,
                               offset: const Offset(0, 4),
                             )
@@ -397,7 +397,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                         top: 16,
                                         right: 16,
                                         child: CircleAvatar(
-                                          backgroundColor: Colors.white.withOpacity(0.9),
+                                          backgroundColor: Colors.white.withValues(alpha: 0.9),
                                           radius: 18,
                                           child: IconButton(
                                             padding: EdgeInsets.zero,
@@ -426,7 +426,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                               decoration: BoxDecoration(
-                                                color: AppTheme.accentOrange.withOpacity(0.2),
+                                                color: AppTheme.accentOrange.withValues(alpha: 0.2),
                                                 borderRadius: BorderRadius.circular(999),
                                               ),
                                               child: Text(
@@ -506,7 +506,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                         borderRadius: BorderRadius.circular(24.0),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.03),
+                            color: Colors.black.withValues(alpha: 0.03),
                             blurRadius: 20,
                             offset: const Offset(0, 4),
                           )
@@ -678,7 +678,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                           _selectedFilter = filter;
                         });
                       },
-                      selectedColor: AppTheme.primaryTeal.withOpacity(0.15),
+                      selectedColor: AppTheme.primaryTeal.withValues(alpha: 0.15),
                       backgroundColor: AppTheme.surfaceContainerLowest,
                       labelStyle: GoogleFonts.nunito(
                         color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
@@ -744,7 +744,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                         borderRadius: BorderRadius.circular(24.0),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.03),
+                            color: Colors.black.withValues(alpha: 0.03),
                             blurRadius: 15,
                             offset: const Offset(0, 4),
                           )
@@ -768,7 +768,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                                     top: 10,
                                     right: 10,
                                     child: CircleAvatar(
-                                      backgroundColor: Colors.white.withOpacity(0.9),
+                                      backgroundColor: Colors.white.withValues(alpha: 0.9),
                                       radius: 16,
                                       child: Icon(Icons.favorite, color: recipe.isFavorited ? AppTheme.softRed : AppTheme.outlineVariant, size: 16),
                                     ),
@@ -1080,7 +1080,7 @@ class ProfileView extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.03),
+                    color: Colors.black.withValues(alpha: 0.03),
                     blurRadius: 20,
                     offset: const Offset(0, 4),
                   )
@@ -1123,7 +1123,7 @@ class ProfileView extends ConsumerWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentOrange.withOpacity(0.2),
+                        color: AppTheme.accentOrange.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Text(

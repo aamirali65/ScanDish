@@ -85,7 +85,7 @@ flutter run
 - Nutrition Information
 - Meal Planner
 - Grocery Shopping List
-- User Authentication
+- Anonymous device profile (no account)
 - Cloud Synchronization
 
 ---

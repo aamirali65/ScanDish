@@ -197,7 +197,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                             margin: const EdgeInsets.only(right: 8),
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppTheme.primaryTeal.withOpacity(0.85),
+                              color: AppTheme.primaryTeal.withValues(alpha: 0.85),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -246,9 +246,9 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: AppTheme.accentOrange.withOpacity(0.08),
+                      color: AppTheme.accentOrange.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppTheme.accentOrange.withOpacity(0.3), width: 1.5),
+                      border: Border.all(color: AppTheme.accentOrange.withValues(alpha: 0.3), width: 1.5),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

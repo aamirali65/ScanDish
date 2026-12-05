@@ -56,7 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.go(AppRouter.login);
+      context.go(AppRouter.home);
     }
   }
 
@@ -95,7 +95,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             right: 20,
             child: SafeArea(
               child: TextButton(
-                onPressed: () => context.go(AppRouter.login),
+                onPressed: () => context.go(AppRouter.home),
                 child: Text(
                   'Skip',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -133,7 +133,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.04),
+                              color: Colors.black.withValues(alpha: 0.04),
                               blurRadius: 40,
                               offset: const Offset(0, 20),
                             )
@@ -176,7 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color: Colors.black.withValues(alpha: 0.04),
                     blurRadius: 40,
                     offset: const Offset(0, -20),
                   )
@@ -239,7 +239,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       onPressed: _onNext,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.primaryTeal,
-                        shadowColor: AppTheme.primaryTeal.withOpacity(0.25),
+                        shadowColor: AppTheme.primaryTeal.withValues(alpha: 0.25),
                         elevation: 10,
                       ),
                       child: Text(_currentIndex == _pages.length - 1 ? 'Get Started' : 'Next'),

@@ -24,7 +24,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     // Simulate in-app payment process
     await Future.delayed(const Duration(seconds: 2));
 
-    ref.read(authServiceProvider).setPremium(true);
+    await ref.read(sessionServiceProvider).setPremium(true);
 
     if (mounted) {
       setState(() {
@@ -36,7 +36,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         builder: (context) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
           title: const Text('Upgrade Successful!'),
-          content: const Text('Thank you! You are now a CookLens Pro Member. Enjoy unlimited AI scans and expert tips! 👑🍽️'),
+          content: const Text('Thank you! You are now a ScanDish Pro Member. Enjoy unlimited AI scans and expert tips! 👑🍽️'),
           actions: [
             ElevatedButton(
               onPressed: () {
@@ -63,7 +63,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             right: -100,
             child: CircleAvatar(
               radius: 180,
-              backgroundColor: AppTheme.primaryTeal.withOpacity(0.08),
+              backgroundColor: AppTheme.primaryTeal.withValues(alpha: 0.08),
             ),
           ),
           Positioned(
@@ -71,7 +71,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             left: -100,
             child: CircleAvatar(
               radius: 200,
-              backgroundColor: AppTheme.accentOrange.withOpacity(0.06),
+              backgroundColor: AppTheme.accentOrange.withValues(alpha: 0.06),
             ),
           ),
 
@@ -97,7 +97,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: AppTheme.accentOrange.withOpacity(0.2),
+                      color: AppTheme.accentOrange.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.workspace_premium, color: AppTheme.accentOrange, size: 40),
@@ -106,7 +106,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
 
                   // Headline
                   Text(
-                    'Unlock CookLens Pro',
+                    'Unlock ScanDish Pro',
                     style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                       fontSize: 30,
                       fontWeight: FontWeight.w800,
@@ -127,9 +127,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppTheme.surfaceContainerLowest.withOpacity(0.7),
+                      color: AppTheme.surfaceContainerLowest.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                      border: Border.all(color: Colors.white.withOpacity(0.5)),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
                     ),
                     child: Column(
                       children: [
@@ -184,7 +184,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     onPressed: _isProcessing ? null : _handleUpgrade,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primaryTeal,
-                      shadowColor: AppTheme.primaryTeal.withOpacity(0.3),
+                      shadowColor: AppTheme.primaryTeal.withValues(alpha: 0.3),
                       elevation: 8,
                     ),
                     child: _isProcessing
@@ -228,7 +228,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppTheme.primaryTeal.withOpacity(0.08),
+            color: AppTheme.primaryTeal.withValues(alpha: 0.08),
             shape: BoxShape.circle,
           ),
           child: Icon(icon, color: AppTheme.primaryTeal, size: 20),
@@ -271,10 +271,10 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.surfaceContainerLowest : AppTheme.surfaceContainerLowest.withOpacity(0.5),
+          color: isSelected ? AppTheme.surfaceContainerLowest : AppTheme.surfaceContainerLowest.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppTheme.primaryTeal : AppTheme.outlineVariant.withOpacity(0.5),
+            color: isSelected ? AppTheme.primaryTeal : AppTheme.outlineVariant.withValues(alpha: 0.5),
             width: isSelected ? 2.0 : 1.0,
           ),
         ),
@@ -300,7 +300,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: AppTheme.accentOrange.withOpacity(0.15),
+                            color: AppTheme.accentOrange.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(99),
                           ),
                           child: const Text(

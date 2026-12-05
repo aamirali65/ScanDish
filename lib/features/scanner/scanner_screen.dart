@@ -232,9 +232,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.4),
+                    color: Colors.black.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: Colors.white.withOpacity(0.2)),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -277,7 +277,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -309,7 +309,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -342,9 +342,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withOpacity(0.2)),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
                       ),
                       child: Icon(
                         _flashOn ? Icons.flash_on : Icons.flash_off,
@@ -383,9 +383,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                       width: 48,
                       height: 48,
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withOpacity(0.2)),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
                       ),
                       child: const Icon(
                         Icons.photo_library,
@@ -460,9 +460,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                             margin: const EdgeInsets.only(right: 10.0),
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
-                              color: AppTheme.primaryTeal.withOpacity(0.1),
+                              color: AppTheme.primaryTeal.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: AppTheme.primaryTeal.withOpacity(0.2)),
+                              border: Border.all(color: AppTheme.primaryTeal.withValues(alpha: 0.2)),
                             ),
                             child: Row(
                               children: [
@@ -479,7 +479,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                               ],
                             ),
                           );
-                        }).toList(),
+                        }),
 
                         // Add Manual Item Button Chip
                         GestureDetector(
@@ -528,7 +528,7 @@ class ScannerFocusBracketPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.8)
+      ..color = Colors.white.withValues(alpha: 0.8)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.0;
 

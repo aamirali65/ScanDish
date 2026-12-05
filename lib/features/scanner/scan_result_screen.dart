@@ -106,7 +106,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.primaryTeal.withOpacity(0.08),
+                                  color: AppTheme.primaryTeal.withValues(alpha: 0.08),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
@@ -146,7 +146,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                       decoration: BoxDecoration(
                         color: AppTheme.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppTheme.primaryTeal.withOpacity(0.1)),
+                        border: Border.all(color: AppTheme.primaryTeal.withValues(alpha: 0.1)),
                       ),
                       child: InkWell(
                         onTap: () {
@@ -162,7 +162,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                                 width: 48,
                                 height: 48,
                                 decoration: BoxDecoration(
-                                  color: AppTheme.primaryTeal.withOpacity(0.1),
+                                  color: AppTheme.primaryTeal.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Icon(Icons.restaurant, color: AppTheme.primaryTeal),
@@ -193,7 +193,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                         ),
                       ),
                     );
-                  }).toList(),
+                  }),
                   const SizedBox(height: 28),
 
                   // 3. Recommended Sauces & Dressing
@@ -217,7 +217,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                             color: AppTheme.surfaceContainerLowest,
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
-                              BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 10)
+                              BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 10)
                             ],
                           ),
                           child: Row(
@@ -258,7 +258,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                     decoration: BoxDecoration(
                       color: AppTheme.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                      border: Border.all(color: AppTheme.outlineVariant.withOpacity(0.5)),
+                      border: Border.all(color: AppTheme.outlineVariant.withValues(alpha: 0.5)),
                     ),
                     child: Column(
                       children: _result!.missingIngredients.map((missing) {

@@ -113,7 +113,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
         builder: (context) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
           title: const Text('Recipe Shared!'),
-          content: const Text('Your culinary masterpiece has been successfully uploaded to your CookLens book and shared! 🌟🍲'),
+          content: const Text('Your culinary masterpiece has been successfully uploaded to your ScanDish book and shared! 🌟🍲'),
           actions: [
             ElevatedButton(
               onPressed: () {

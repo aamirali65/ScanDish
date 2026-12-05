@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required for the Cloudflare Worker API and for loading recipe imagery. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="recipe"
+        android:label="ScanDish"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

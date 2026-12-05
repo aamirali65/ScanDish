@@ -14,9 +14,10 @@ provides step-by-step recipes with chef guidance.
 
 One-line pitch: *Point your camera at your kitchen. Get dinner.*
 
-The current UI brands the product as **CookLens**. The repository, brief, and release
-identity use **ScanDish**. This mismatch must be resolved by an explicit decision
-(see `DECISIONS.md` ADR-002) before store assets are produced.
+The product brand is **ScanDish**; the Play Store listing name is **"ScanDish: Fridge
+Recipe Scanner"** and the launcher label is **ScanDish**. The Dart package is
+`scandish` and the Android application id is `com.aamirdev.scandish`. The former
+"CookLens" name was removed in P1-02 (see `DECISIONS.md` ADR-002).
 
 ---
 
@@ -245,7 +246,7 @@ original roadmap text is supplied; see `PROGRESS.md` §"Input gap".
 
 ## 13. Open product questions
 
-1. Final brand: ScanDish or CookLens? (blocking store assets)
+1. ~~Final brand: ScanDish or CookLens?~~ **Resolved:** ScanDish.
 2. Which authentication provider? (blocking Phase 5)
 3. Free-tier scan and chat limits?
 4. Final subscription pricing and trial?

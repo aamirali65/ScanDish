@@ -11,19 +11,44 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `DECISIONS.md`, `PRODUCT.md`, and `DESIGN.md`.
 - Documented as-built architecture, design system, technical debt register, and
   provisional Phase 0–8 roadmap.
+- **Phase 1 foundation:**
+  - Anonymous device-id session (no accounts in v1, ADR-015). The app now opens
+    straight into onboarding → home; the profile shows an anonymous device label.
+  - `AppConfig` compile-time configuration layer (`--dart-define`) with safe mock
+    defaults; no secrets in source (ADR-017).
+  - `AppLogger` / `CrashReporter` abstractions with global error handling wired at
+    app start; no-op release sinks ready for Firebase in Phase 8.
+  - Android identity: application id `com.aamirdev.scandish`, `INTERNET` permission
+    in the release manifest (ADR-014).
 
 ### Changed
+- **Rebranded to ScanDish** (ADR-002): Dart package `recipe` → `scandish`, app
+  label and store name "ScanDish", all UI copy, and platform metadata updated.
+- Replaced the mock login/register/forgot-password flow with the anonymous session.
+  The login/register/forgot routes now render the home screen for deep-link safety.
+- Replaced deprecated `Color.withOpacity` with `Color.withValues` and
+  `SwitchListTile.activeColor` with `activeThumbColor`; analyzer reports zero
+  issues.
+- Fixed the failing widget test: the splash navigation timer is now cancellable and
+  the suite has three widget tests plus a route-table smoke test.
+- Removed unused dependencies `flutter_svg` and `cupertino_icons`; kept
+  `cached_network_image` and `shimmer` for the upcoming image and skeleton work.
 - Added analyzer excludes for generated/platform directories and refreshed the
   lockfile for the current Flutter SDK.
 
 ### Fixed
-- Nothing yet. Known baseline issues are recorded in `PROGRESS.md` and
-  `ARCHITECTURE.md` §10 (failing splash-timer widget test, missing Android
-  `INTERNET` permission, no persistence, mock-only services).
+- Widget test no longer fails on the splash screen's pending timer.
+- Android release builds can now use the network (manifest permission added).
+- Known baseline issues are recorded in `PROGRESS.md` and `ARCHITECTURE.md` §10
+  (no persistence, mock-only services, remote image URLs, no CI).
+
+### Removed
+- Mock authentication screens and service (v1 is anonymous-only, ADR-015).
 
 ### Security
 - Documented the secret-handling policy: no API keys in Flutter source; Gemini is
   accessed only through a Cloudflare Worker.
+- Added `.gitignore` rules for `.env`, keystores, and platform credential files.
 
 ## [1.0.0] - 2026-11-xx
 

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/state_views.dart';
 import '../../core/ui/pill_chip.dart';
 import '../../core/config/app_router.dart';
 import '../../core/services/providers.dart';
@@ -102,8 +103,8 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
           Positioned.fill(
             child: Opacity(
               opacity: 0.8,
-              child: Image.network(
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuA1l6gDfymUjjx-p_jyGwuLFgWoYbekb_7AcxCJ7kOGBZQjCBTvwY-8pJ7TbbEbrrfQ1GymcLJlYrNhlhXHs4IJaPPPC-0T6joE9ydHl66uSAoVvKa82daGobIQOWVvepOAezlmPZn0EY-rg76FAHRFKtkfSArmlFiwnEOCQ9CEosF4pe_hxlb-cnAMxWpDtMwyT1wQd3H-dlKhJ0CaPP1dwQ2LiyIrMdRH8b0cRQwbTOIc1yZZray25SL3rC1nW8XOv_eFla1AX54M',
+              child: AppImage(
+                url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1l6gDfymUjjx-p_jyGwuLFgWoYbekb_7AcxCJ7kOGBZQjCBTvwY-8pJ7TbbEbrrfQ1GymcLJlYrNhlhXHs4IJaPPPC-0T6joE9ydHl66uSAoVvKa82daGobIQOWVvepOAezlmPZn0EY-rg76FAHRFKtkfSArmlFiwnEOCQ9CEosF4pe_hxlb-cnAMxWpDtMwyT1wQd3H-dlKhJ0CaPP1dwQ2LiyIrMdRH8b0cRQwbTOIc1yZZray25SL3rC1nW8XOv_eFla1AX54M',
                 fit: BoxFit.cover,
               ),
             ),
@@ -199,6 +200,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   CircleAvatar(
                     backgroundColor: Colors.black26,
                     child: IconButton(
+                      tooltip: 'Go back',
                       icon: const Icon(Icons.arrow_back, color: Colors.white),
                       onPressed: () => context.pop(),
                     ),
@@ -214,6 +216,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   CircleAvatar(
                     backgroundColor: Colors.black26,
                     child: IconButton(
+                      tooltip: 'How scanning works',
                       icon: const Icon(Icons.help_outline, color: Colors.white),
                       onPressed: () {},
                     ),
@@ -333,64 +336,76 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   // Flash Toggle
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _flashOn = !_flashOn;
-                      });
-                    },
-                    child: Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-                      ),
-                      child: Icon(
-                        _flashOn ? Icons.flash_on : Icons.flash_off,
-                        color: Colors.white,
+                  Semantics(
+                    button: true,
+                    label: _flashOn ? 'Turn flash off' : 'Turn flash on',
+                    child: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _flashOn = !_flashOn;
+                        });
+                      },
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.4),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                        ),
+                        child: Icon(
+                          _flashOn ? Icons.flash_on : Icons.flash_off,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
 
                   // Shutter Button
-                  GestureDetector(
-                    onTap: () {
-                      context.push(AppRouter.scanResult);
-                    },
-                    child: Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 4),
-                      ),
-                      child: const Center(
-                        child: CircleAvatar(
-                          radius: 28,
-                          backgroundColor: Colors.white,
+                  Semantics(
+                    button: true,
+                    label: 'Take photo of ingredients',
+                    child: GestureDetector(
+                      onTap: () {
+                        context.push(AppRouter.scanResult);
+                      },
+                      child: Container(
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 4),
+                        ),
+                        child: const Center(
+                          child: CircleAvatar(
+                            radius: 28,
+                            backgroundColor: Colors.white,
+                          ),
                         ),
                       ),
                     ),
                   ),
 
                   // Gallery Library
-                  GestureDetector(
-                    onTap: () {
-                      context.push(AppRouter.scanResult);
-                    },
-                    child: Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-                      ),
-                      child: const Icon(
-                        Icons.photo_library,
-                        color: Colors.white,
+                  Semantics(
+                    button: true,
+                    label: 'Choose photo from gallery',
+                    child: GestureDetector(
+                      onTap: () {
+                        context.push(AppRouter.scanResult);
+                      },
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.4),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                        ),
+                        child: const Icon(
+                          Icons.photo_library,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),

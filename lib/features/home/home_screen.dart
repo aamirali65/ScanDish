@@ -9,6 +9,7 @@ import '../../core/services/recipe_service.dart';
 import '../../core/services/community_service.dart';
 import '../../core/ui/section_header.dart';
 import '../../core/ui/pill_chip.dart';
+import '../../core/ui/state_views.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -98,7 +99,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Text(
                         'Scan',
                         style: GoogleFonts.nunito(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: context.appColors.textSecondary,
                         ),
@@ -138,35 +139,42 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     required int currentTab,
   }) {
     final isActive = index == currentTab;
-    return GestureDetector(
-      onTap: () {
-        ref.read(currentTabProvider.notifier).setTab(index);
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: isActive ? context.appColors.primaryTeal.withValues(alpha: 0.08) : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isActive ? filledIcon : icon,
-              color: isActive ? context.appColors.primaryTeal : context.appColors.textSecondary,
-              size: 24,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.nunito(
-                fontSize: 11,
-                fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+    return Semantics(
+      button: true,
+      selected: isActive,
+      label: '$label tab',
+      onTap: () => ref.read(currentTabProvider.notifier).setTab(index),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          ref.read(currentTabProvider.notifier).setTab(index);
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: isActive ? context.appColors.primaryTeal.withValues(alpha: 0.08) : Colors.transparent,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isActive ? filledIcon : icon,
                 color: isActive ? context.appColors.primaryTeal : context.appColors.textSecondary,
+                size: 24,
               ),
-            ),
-          ],
+              const SizedBox(height: 4),
+              Text(
+                label,
+                style: GoogleFonts.nunito(
+                  fontSize: 12,
+                  fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+                  color: isActive ? context.appColors.primaryTeal : context.appColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -244,12 +252,14 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
         ),
         actions: [
           IconButton(
+            tooltip: 'Search recipes',
             onPressed: () {
               ref.read(currentTabProvider.notifier).setTab(1); // Go to Discover/Search tab
             },
             icon: Icon(Icons.search, color: context.appColors.primaryTeal, size: 28),
           ),
           IconButton(
+            tooltip: 'Notifications',
             onPressed: () => context.push(AppRouter.notifications),
             icon: Icon(Icons.notifications_none_outlined, color: context.appColors.primaryTeal, size: 26),
           ),
@@ -319,13 +329,25 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             FutureBuilder<List<Recipe>>(
               future: recipeService.getTrendingRecipes(),
               builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return SizedBox(
-                    height: 260,
-                    child: Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal)),
+                if (snapshot.hasError) {
+                  return ErrorState(
+                    height: 220,
+                    message: 'Trending recipes could not load. Check your connection.',
+                    onRetry: () => setState(() {}),
                   );
                 }
+                if (!snapshot.hasData) {
+                  return const LoadingState(height: 260);
+                }
                 final trending = snapshot.data!;
+                if (trending.isEmpty) {
+                  return const EmptyState(
+                    height: 220,
+                    icon: Icons.restaurant_menu,
+                    title: 'No trending recipes yet',
+                    message: 'Pull new recipes from Discover to fill this list.',
+                  );
+                }
                 final screenHeight = MediaQuery.of(context).size.height;
                 return SizedBox(
                   height: screenHeight * 0.38,
@@ -365,16 +387,18 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                       SizedBox(
                                         height: 180,
                                         width: double.infinity,
-                                        child: Image.network(recipe.imageUrl, fit: BoxFit.cover),
+                                        child: AppImage(url: recipe.imageUrl, fit: BoxFit.cover),
                                       ),
                                       Positioned(
                                         top: 16,
                                         right: 16,
                                         child: CircleAvatar(
                                           backgroundColor: Colors.white.withValues(alpha: 0.9),
-                                          radius: 18,
+                                          radius: 24,
                                           child: IconButton(
+                                            tooltip: recipe.isFavorited ? 'Remove from favourites' : 'Save recipe',
                                             padding: EdgeInsets.zero,
+                                            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
                                             icon: Icon(
                                               recipe.isFavorited ? Icons.favorite : Icons.favorite_border,
                                               color: context.appColors.softRed,
@@ -406,7 +430,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                               child: Text(
                                                 recipe.tags.first,
                                                 style: GoogleFonts.nunito(
-                                                  fontSize: 10,
+                                                  fontSize: 12,
                                                   fontWeight: FontWeight.w700,
                                                   color: Colors.brown[800],
                                                 ),
@@ -456,10 +480,25 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             FutureBuilder<List<Recipe>>(
               future: recipeService.getRecommendedRecipes(),
               builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return ErrorState(
+                    height: 200,
+                    message: 'Recommendations could not load. Check your connection.',
+                    onRetry: () => setState(() {}),
+                  );
+                }
                 if (!snapshot.hasData) {
-                  return Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal));
+                  return const LoadingState(height: 200);
                 }
                 final recs = snapshot.data!;
+                if (recs.isEmpty) {
+                  return const EmptyState(
+                    height: 200,
+                    icon: Icons.local_dining_outlined,
+                    title: 'No recommendations yet',
+                    message: 'Scan your ingredients to get suggestions that fit your kitchen.',
+                  );
+                }
                 return ListView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -486,8 +525,8 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(16),
-                              child: Image.network(
-                                recipe.imageUrl,
+                              child: AppImage(
+                                url: recipe.imageUrl,
                                 width: 96,
                                 height: 96,
                                 fit: BoxFit.cover,
@@ -614,6 +653,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                 prefixIcon: Icon(Icons.search, color: context.appColors.textSecondary),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
+                        tooltip: 'Clear search',
                         icon: const Icon(Icons.clear),
                         onPressed: () {
                           _searchController.clear();
@@ -667,31 +707,33 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
             child: FutureBuilder<List<Recipe>>(
               future: recipeService.searchRecipes(_searchQuery),
               builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal));
+                if (snapshot.hasError) {
+                  return ErrorState(
+                    message: 'Recipes could not load. Check your connection.',
+                    onRetry: () => setState(() {}),
+                  );
                 }
-                
+                if (!snapshot.hasData) {
+                  return const LoadingState();
+                }
+
                 var list = snapshot.data!;
                 if (_selectedFilter != 'All') {
                   list = list.where((r) => r.tags.contains(_selectedFilter)).toList();
                 }
 
                 if (list.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.restaurant, size: 64, color: context.appColors.outlineVariant),
-                        const SizedBox(height: 16),
-                        Text(
-                          'No recipes found',
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            color: context.appColors.textSecondary,
-                            fontSize: 18,
-                          ),
-                        ),
-                      ],
-                    ),
+                  return EmptyState(
+                    icon: Icons.restaurant,
+                    title: _searchQuery.isEmpty ? 'No recipes found' : 'No matches for "$_searchQuery"',
+                    message: 'Try a different search or clear the filters.',
+                    actionLabel: (_searchQuery.isNotEmpty || _selectedFilter != 'All') ? 'Clear filters' : null,
+                    onAction: () {
+                      setState(() {
+                        _searchQuery = '';
+                        _selectedFilter = 'All';
+                      });
+                    },
                   );
                 }
 
@@ -730,14 +772,14 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                                   SizedBox(
                                     width: double.infinity,
                                     height: double.infinity,
-                                    child: Image.network(recipe.imageUrl, fit: BoxFit.cover),
+                                    child: AppImage(url: recipe.imageUrl, fit: BoxFit.cover),
                                   ),
                                   Positioned(
                                     top: 10,
                                     right: 10,
                                     child: CircleAvatar(
                                       backgroundColor: Colors.white.withValues(alpha: 0.9),
-                                      radius: 16,
+                                      radius: 24,
                                       child: Icon(Icons.favorite, color: recipe.isFavorited ? context.appColors.softRed : context.appColors.outlineVariant, size: 16),
                                     ),
                                   ),
@@ -764,7 +806,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                                     children: [
                                       Text(
                                         recipe.time,
-                                        style: TextStyle(fontSize: 11, color: context.appColors.textSecondary),
+                                        style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
                                       ),
                                       Row(
                                         children: [
@@ -772,7 +814,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                                           const SizedBox(width: 2),
                                           Text(
                                             recipe.rating.toString(),
-                                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                                           )
                                         ],
                                       )
@@ -875,6 +917,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           IconButton(
+                            tooltip: 'Add photo',
                             icon: Icon(Icons.image_outlined, color: context.appColors.primaryTeal),
                             onPressed: () {},
                           ),
@@ -904,10 +947,23 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
             child: FutureBuilder<List<CommunityPost>>(
               future: communityService.getFeedPosts(),
               builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return ErrorState(
+                    message: 'The community feed could not load. Check your connection.',
+                    onRetry: () => setState(() {}),
+                  );
+                }
                 if (!snapshot.hasData) {
-                  return Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal));
+                  return const LoadingState();
                 }
                 final posts = snapshot.data!;
+                if (posts.isEmpty) {
+                  return const EmptyState(
+                    icon: Icons.people_outline,
+                    title: 'The feed is quiet',
+                    message: 'Follow other cooks or share your first recipe to start the conversation.',
+                  );
+                }
                 return ListView.builder(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   itemCount: posts.length,
@@ -933,7 +989,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(post.creatorName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                      Text(post.creatorTitle, style: TextStyle(color: context.appColors.textSecondary, fontSize: 11)),
+                                      Text(post.creatorTitle, style: TextStyle(color: context.appColors.textSecondary, fontSize: 12)),
                                     ],
                                   ),
                                 ),
@@ -951,7 +1007,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                                   child: Text(
                                     post.isFollowingCreator ? 'Following' : 'Follow',
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 12,
                                       color: post.isFollowingCreator ? context.appColors.textSecondary : context.appColors.primaryTeal,
                                     ),
                                   ),
@@ -968,8 +1024,8 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                             if (post.postImage != null) ...[
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(16),
-                                child: Image.network(
-                                  post.postImage!,
+                                child: AppImage(
+                                  url: post.postImage!,
                                   width: double.infinity,
                                   height: 200,
                                   fit: BoxFit.cover,
@@ -982,6 +1038,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                             Row(
                               children: [
                                 IconButton(
+                                  tooltip: post.isLiked ? 'Unlike post' : 'Like post',
                                   icon: Icon(
                                     post.isLiked ? Icons.favorite : Icons.favorite_border,
                                     color: post.isLiked ? context.appColors.softRed : context.appColors.textSecondary,
@@ -997,7 +1054,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                                 const SizedBox(width: 8),
                                 Text('${post.comments} comments', style: TextStyle(fontSize: 12, color: context.appColors.textSecondary)),
                                 const Spacer(),
-                                Text(post.timeAgo, style: TextStyle(fontSize: 11, color: context.appColors.textSecondary)),
+                                Text(post.timeAgo, style: TextStyle(fontSize: 12, color: context.appColors.textSecondary)),
                               ],
                             ),
                           ],
@@ -1031,6 +1088,7 @@ class ProfileView extends ConsumerWidget {
         title: const Text('My Profile'),
         actions: [
           IconButton(
+            tooltip: 'Settings',
             icon: Icon(Icons.settings, color: context.appColors.primaryTeal),
             onPressed: () => context.push(AppRouter.settings),
           ),
@@ -1098,7 +1156,7 @@ class ProfileView extends ConsumerWidget {
                         'PRO MEMBER',
                         style: TextStyle(
                           color: Colors.deepOrange,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

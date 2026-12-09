@@ -30,6 +30,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       appBar: AppBar(
         title: const Text('Settings'),
         leading: IconButton(
+          tooltip: 'Go back',
           icon: Icon(Icons.arrow_back, color: context.appColors.primaryTeal),
           onPressed: () => context.pop(),
         ),
@@ -153,7 +154,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 children: [
                   SwitchListTile(
                     title: const Text('Push Notifications', style: TextStyle(fontSize: 14)),
-                    subtitle: const Text('Updates about trending recipes', style: TextStyle(fontSize: 11)),
+                    subtitle: const Text('Updates about trending recipes', style: TextStyle(fontSize: 12)),
                     value: _pushNotifications,
                     activeThumbColor: context.appColors.primaryTeal,
                     onChanged: (val) {
@@ -165,7 +166,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   const Divider(height: 1, indent: 16),
                   SwitchListTile(
                     title: const Text('Email Alerts', style: TextStyle(fontSize: 14)),
-                    subtitle: const Text('Weekly meal planning insights', style: TextStyle(fontSize: 11)),
+                    subtitle: const Text('Weekly meal planning insights', style: TextStyle(fontSize: 12)),
                     value: _emailAlerts,
                     activeThumbColor: context.appColors.primaryTeal,
                     onChanged: (val) {

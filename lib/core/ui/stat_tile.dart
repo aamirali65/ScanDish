@@ -46,7 +46,7 @@ class StatTile extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            style: TextStyle(fontSize: 10, color: context.appColors.textSecondary),
+            style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
             textAlign: TextAlign.center,
           ),
         ],

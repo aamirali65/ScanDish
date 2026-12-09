@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
 import '../../core/ui/section_header.dart';
+import '../../core/ui/state_views.dart';
 import '../../core/services/providers.dart';
 import '../../core/services/ai_service.dart';
 
@@ -17,6 +18,7 @@ class ScanResultScreen extends ConsumerStatefulWidget {
 class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
   bool _isLoading = true;
   ScanResult? _result;
+  bool _hasError = false;
 
   @override
   void initState() {
@@ -25,14 +27,25 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
   }
 
   Future<void> _loadResults() async {
-    final aiService = ref.read(aiServiceProvider);
-    
-    // Scan mock images (roma tomatoes, basil, garlic)
-    final res = await aiService.scanIngredients('mock_camera_scan');
-    
-    if (mounted) {
+    setState(() {
+      _isLoading = true;
+      _hasError = false;
+    });
+    try {
+      final aiService = ref.read(aiServiceProvider);
+
+      // Scan mock images (roma tomatoes, basil, garlic)
+      final res = await aiService.scanIngredients('mock_camera_scan');
+
+      if (!mounted) return;
       setState(() {
         _result = res;
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _hasError = true;
         _isLoading = false;
       });
     }
@@ -46,28 +59,19 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
         title: const Text('Scan Results'),
         scrolledUnderElevation: 0,
         leading: IconButton(
+          tooltip: 'Go back',
           icon: Icon(Icons.arrow_back, color: context.appColors.primaryTeal),
           onPressed: () => context.pop(),
         ),
       ),
       body: _isLoading
-          ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(color: context.appColors.primaryTeal),
-                  const SizedBox(height: 20),
-                  Text(
-                    'Generating culinary matches...',
-                    style: GoogleFonts.nunito(
-                      color: context.appColors.textSecondary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  )
-                ],
-              ),
-            )
-          : SingleChildScrollView(
+          ? const LoadingState(message: 'Generating culinary matches...')
+          : _hasError || _result == null
+              ? ErrorState(
+                  message: 'We could not read this scan. Check your connection and try again.',
+                  onRetry: _loadResults,
+                )
+              : SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

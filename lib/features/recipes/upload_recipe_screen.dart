@@ -139,6 +139,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
       appBar: AppBar(
         title: const Text('Upload Recipe'),
         leading: IconButton(
+          tooltip: 'Go back',
           icon: Icon(Icons.arrow_back, color: context.appColors.primaryTeal),
           onPressed: () => context.pop(),
         ),
@@ -372,6 +373,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                   CircleAvatar(
                     backgroundColor: context.appColors.primaryTeal,
                     child: IconButton(
+                      tooltip: 'Add ingredient',
                       icon: const Icon(Icons.add, color: Colors.white),
                       onPressed: _addIngredient,
                     ),
@@ -393,6 +395,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                         leading: Icon(Icons.check, color: context.appColors.primaryTeal, size: 18),
                         title: Text(ing, style: const TextStyle(fontSize: 14)),
                         trailing: IconButton(
+                          tooltip: 'Remove item',
                           icon: Icon(Icons.delete_outline, color: context.appColors.softRed),
                           onPressed: () {
                             setState(() {
@@ -454,11 +457,12 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                         leading: CircleAvatar(
                           radius: 12,
                           backgroundColor: context.appColors.primaryTeal,
-                          child: Text(step.number.toString(), style: const TextStyle(color: Colors.white, fontSize: 10)),
+                          child: Text(step.number.toString(), style: const TextStyle(color: Colors.white, fontSize: 12)),
                         ),
                         title: Text(step.title, style: const TextStyle(fontWeight: FontWeight.bold)),
                         subtitle: Text(step.description, maxLines: 2, overflow: TextOverflow.ellipsis),
                         trailing: IconButton(
+                          tooltip: 'Remove item',
                           icon: Icon(Icons.delete_outline, color: context.appColors.softRed),
                           onPressed: () {
                             setState(() {

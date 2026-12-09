@@ -154,6 +154,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ),
                             );
                           },
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              color: context.appColors.surfaceContainerLow,
+                              child: Center(
+                                child: Icon(
+                                  Icons.photo_outlined,
+                                  color: context.appColors.outlineVariant,
+                                  size: 40,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ),

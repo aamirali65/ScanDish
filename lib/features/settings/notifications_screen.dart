@@ -65,6 +65,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       appBar: AppBar(
         title: const Text('Notifications'),
         leading: IconButton(
+          tooltip: 'Go back',
           icon: Icon(Icons.arrow_back, color: context.appColors.primaryTeal),
           onPressed: () => context.pop(),
         ),
@@ -155,7 +156,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 ),
                                 Text(
                                   item.time,
-                                  style: TextStyle(fontSize: 10, color: context.appColors.textSecondary),
+                                  style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
                                 ),
                               ],
                             ),

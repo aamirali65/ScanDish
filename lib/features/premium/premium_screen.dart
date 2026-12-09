@@ -86,6 +86,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: IconButton(
+                      tooltip: 'Close',
                       icon: Icon(Icons.close, color: context.appColors.textPrimary, size: 28),
                       onPressed: () => context.pop(),
                     ),
@@ -203,12 +204,12 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     children: [
                       TextButton(
                         onPressed: () {},
-                        child: Text('Restore Purchases', style: TextStyle(color: context.appColors.textSecondary, fontSize: 11)),
+                        child: Text('Restore Purchases', style: TextStyle(color: context.appColors.textSecondary, fontSize: 12)),
                       ),
                       Text('|', style: TextStyle(color: context.appColors.outlineVariant)),
                       TextButton(
                         onPressed: () {},
-                        child: Text('Terms of Service', style: TextStyle(color: context.appColors.textSecondary, fontSize: 11)),
+                        child: Text('Terms of Service', style: TextStyle(color: context.appColors.textSecondary, fontSize: 12)),
                       ),
                     ],
                   ),
@@ -312,7 +313,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text(subtext, style: TextStyle(fontSize: 11, color: context.appColors.textSecondary)),
+                  Text(subtext, style: TextStyle(fontSize: 12, color: context.appColors.textSecondary)),
                 ],
               ),
             ),

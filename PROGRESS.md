@@ -4,11 +4,11 @@
 > after every completed task. Never restart from the beginning; never repeat a task
 > marked `done`.
 
-Last updated: **2026-12-05**
+Last updated: **2026-12-09**
 Current phase: **Phase 2 — UI System & Dark Mode**
 Phase status: **in-progress**
-Tasks completed in this run: **17 / 40**
-Next task: **P2-01 — shared UI components from repeated patterns**
+Tasks completed in this run: **21 / 40**
+Next task: **P2-05 — Impeccable/design audit on rendered screens**
 
 ---
 
@@ -144,11 +144,11 @@ accessibility states, without changing the approved visual identity.
 
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
-| P2-01 | Branch + shared components: extract repeated patterns (recipe card, section header, pill chip, stat tile) into `lib/core/ui/` | todo | Appearance must stay identical |
-| P2-02 | Dark theme: `AppTheme.darkTheme`, `themeMode` provider, settings toggle, contrast checks | todo | DESIGN.md § |
-| P2-03 | Loading / empty / error / offline states on all async screens | todo | recipes list, scan result, AI chat |
-| P2-04 | Accessibility: semantic labels on icon-only controls, 48 dp targets, 12 px metadata floor, textScaler | todo | AGENTS.md §9 |
-| P2-05 | Impeccable skill audit on rendered screens; fix findings | todo | |
+| P2-01 | Branch + shared components: extract repeated patterns (section header, pill chip, stat tile) into `lib/core/ui/` | done | `SectionHeader`, `PillChip`, `StatTile`; home/scan/settings/recipe screens refactored; analyze clean, 9 tests pass; commit `1ce4a94` |
+| P2-02 | Dark theme: `AppTheme.darkTheme`, `themeMode` provider, settings toggle, contrast checks | done | `AppColors` ThemeExtension (light + warm charcoal dark); `context.appColors` used in all screens; `themeModeProvider` + Settings → Appearance segmented control; `test/dark_theme_test.dart` (5 tests) checks ≥4.5:1; analyze clean, 14 tests pass; commit `4442192` |
+| P2-03 | Loading / empty / error / offline states on all async screens | done | `lib/core/ui/state_views.dart` (`LoadingState`, `EmptyState`, `ErrorState`, `AppImage`); wired into home trending/recommended/discover/community, scan result (try/catch + retry), AI chat; image fallbacks cover offline; analyze clean, 14 tests pass |
+| P2-04 | Accessibility: semantic labels on icon-only controls, 48 dp targets, 12 px metadata floor, textScaler | done (textScaler partial) | 12 px metadata floor applied (21 sites); 19 tooltips on icon-only buttons; `Semantics` on bottom nav + scanner flash/shutter/gallery; 48 dp favourite targets; textScaler on scanner still uses absolute positions (recorded risk) |
+| P2-05 | Impeccable skill audit on rendered screens; fix findings | in-progress | Impeccable skill is **not installed** in this workspace (checked `.claude/`, `.agents/`, `.freebuff/`); using rendered widget screenshots + `DESIGN.md` rules instead |
 | P2-06 | Phase gate: analyze/test/APK, docs, merge `feature/2-ui-system` → `develop`, push | todo | |
 
 ---

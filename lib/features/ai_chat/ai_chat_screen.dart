@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/state_views.dart';
 import '../../core/services/providers.dart';
 
 class AIChatScreen extends ConsumerStatefulWidget {
@@ -92,7 +93,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                 ),
                 Text(
                   'Culinary Expert',
-                  style: GoogleFonts.nunito(fontSize: 10, color: context.appColors.textSecondary),
+                  style: GoogleFonts.nunito(fontSize: 12, color: context.appColors.textSecondary),
                 ),
               ],
             ),
@@ -113,7 +114,18 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
         children: [
           // 1. Messages Timeline list
           Expanded(
-            child: ListView.builder(
+            child: messagesAsync.hasError
+                ? ErrorState(
+                    message: 'The chef could not answer right now. Check your connection and try again.',
+                    onRetry: () => ref.invalidate(chatProvider),
+                  )
+                : messages.isEmpty
+                    ? const EmptyState(
+                        icon: Icons.chat_bubble_outline,
+                        title: 'Ask the chef anything',
+                        message: 'Try a question about substitutions, timing or technique.',
+                      )
+                    : ListView.builder(
               controller: _scrollController,
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
               itemCount: messages.length,
@@ -213,7 +225,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                       backgroundColor: context.appColors.surfaceContainerLowest,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       labelStyle: GoogleFonts.nunito(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: context.appColors.primaryTeal,
                       ),
@@ -250,6 +262,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                   backgroundColor: context.appColors.primaryTeal,
                   radius: 24,
                   child: IconButton(
+                    tooltip: 'Send message',
                     icon: const Icon(Icons.send, color: Colors.white, size: 20),
                     onPressed: () => _sendMessage(_msgController.text),
                   ),

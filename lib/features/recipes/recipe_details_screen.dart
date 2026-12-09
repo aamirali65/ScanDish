@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/state_views.dart';
 import '../../core/ui/stat_tile.dart';
 import '../../core/services/recipe_service.dart';
 import '../../core/services/providers.dart';
@@ -134,8 +135,8 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                 SizedBox(
                   height: 320,
                   width: double.infinity,
-                  child: Image.network(
-                    recipe.imageUrl,
+                  child: AppImage(
+                    url: recipe.imageUrl,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -162,6 +163,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                       CircleAvatar(
                         backgroundColor: Colors.black26,
                         child: IconButton(
+                          tooltip: 'Go back',
                           icon: const Icon(Icons.arrow_back, color: Colors.white),
                           onPressed: () => context.pop(),
                         ),
@@ -169,6 +171,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                       CircleAvatar(
                         backgroundColor: Colors.black26,
                         child: IconButton(
+                          tooltip: recipe.isFavorited ? 'Remove from favourites' : 'Save recipe',
                           icon: Icon(
                             recipe.isFavorited ? Icons.favorite : Icons.favorite_border,
                             color: recipe.isFavorited ? context.appColors.softRed : Colors.white,
@@ -204,7 +207,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                             child: Text(
                               tag,
                               style: GoogleFonts.nunito(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
                               ),
@@ -300,7 +303,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                         return Chip(
                           label: Text(tool),
                           backgroundColor: context.appColors.surfaceContainerLow,
-                          labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                          labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           side: BorderSide.none,
                         );
@@ -436,10 +439,12 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                                     ),
                                     const Spacer(),
                                     IconButton(
+                                      tooltip: _isTimerRunning ? 'Pause timer' : 'Start timer',
                                       icon: Icon(_isTimerRunning ? Icons.pause_circle : Icons.play_circle, color: context.appColors.primaryTeal, size: 28),
                                       onPressed: _toggleTimer,
                                     ),
                                     IconButton(
+                                      tooltip: 'Reset timer',
                                       icon: Icon(Icons.replay, color: context.appColors.textSecondary, size: 24),
                                       onPressed: _resetTimer,
                                     ),

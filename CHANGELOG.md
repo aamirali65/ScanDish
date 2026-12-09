@@ -20,8 +20,23 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     app start; no-op release sinks ready for Firebase in Phase 8.
   - Android identity: application id `com.aamirdev.scandish`, `INTERNET` permission
     in the release manifest (ADR-014).
+- **Phase 2 UI system:**
+  - Dark theme with a warm charcoal palette, wired through an `AppColors` theme
+    extension, plus a Settings → Appearance control (System / Light / Dark).
+  - Shared components: `SectionHeader`, `PillChip`, `StatTile`.
+  - Shared async states: `LoadingState`, `EmptyState`, `ErrorState` (with retry) and
+    `AppImage` (placeholder while loading, neutral fallback on failure).
+  - Empty, error and retry states on home, discover, community, scan results and the
+    AI chat.
+  - Accessibility: 12 px metadata floor, tooltips and semantic labels on icon-only
+    controls, button roles for bottom navigation and scanner controls, 48 dp
+    favourite targets.
 
 ### Changed
+- Home, discover, community, scan results and chat now render explicit loading,
+  empty and error states instead of a spinner that never ends.
+- Trending card height and content padding were tightened so cards no longer carry
+  empty space and the chat button does not cover the last list row.
 - **Rebranded to ScanDish** (ADR-002): Dart package `recipe` → `scandish`, app
   label and store name "ScanDish", all UI copy, and platform metadata updated.
 - Replaced the mock login/register/forgot-password flow with the anonymous session.

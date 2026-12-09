@@ -6,6 +6,10 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>ScanDish uses the camera to photograph the ingredients you want to cook with.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ScanDish reads a photo from your library so it can suggest recipes for those ingredients.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Recipe</string>
 	<key>CFBundleExecutable</key>

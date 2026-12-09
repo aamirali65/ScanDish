@@ -33,9 +33,9 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
     });
     try {
       final aiService = ref.read(aiServiceProvider);
+      final capture = ref.read(capturedScanProvider);
 
-      // Scan mock images (roma tomatoes, basil, garlic)
-      final res = await aiService.scanIngredients('mock_camera_scan');
+      final res = await aiService.scanIngredients(capture?.label ?? 'demo-scan');
 
       if (!mounted) return;
       setState(() {
@@ -49,6 +49,14 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
         _isLoading = false;
       });
     }
+  }
+
+  Future<void> _openDish(String dish) async {
+    final recipeId = _result?.dishRecipeIds[dish] ?? 'tuscan-creamy-chicken';
+    final recipe = await ref.read(recipeServiceProvider).getRecipeById(recipeId);
+    if (!mounted) return;
+    final id = recipe?.id ?? 'tuscan-creamy-chicken';
+    context.push('/recipe/$id');
   }
 
   @override
@@ -76,6 +84,40 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // 0. The photo that was analysed
+                  if (ref.watch(capturedScanProvider) != null) ...[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(20),
+                      child: Stack(
+                        children: [
+                          Image.memory(
+                            ref.watch(capturedScanProvider)!.bytes,
+                            width: double.infinity,
+                            height: 140,
+                            fit: BoxFit.cover,
+                            gaplessPlayback: true,
+                          ),
+                          Positioned(
+                            left: 12,
+                            bottom: 12,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.55),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                'Your photo',
+                                style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                  ],
+
                   // 1. Detected Ingredients list with Match percentages
                   Text(
                     'Detected Ingredients',
@@ -146,10 +188,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                         border: Border.all(color: context.appColors.primaryTeal.withValues(alpha: 0.1)),
                       ),
                       child: InkWell(
-                        onTap: () {
-                          // Open recipe details for this match
-                          context.push('/recipe/tuscan-creamy-chicken');
-                        },
+                        onTap: () => _openDish(dish),
                         borderRadius: BorderRadius.circular(20),
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),

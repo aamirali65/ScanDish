@@ -7,6 +7,7 @@ import '../../core/config/app_theme.dart';
 import '../../core/ui/state_views.dart';
 import '../../core/ui/pill_chip.dart';
 import '../../core/config/app_router.dart';
+import '../../core/services/capture_service.dart';
 import '../../core/services/providers.dart';
 
 class ScannerScreen extends ConsumerStatefulWidget {
@@ -22,6 +23,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
   
   bool _isAnalyzing = true;
   bool _flashOn = false;
+  bool _isCapturing = false;
 
   @override
   void initState() {
@@ -91,9 +93,81 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
     );
   }
 
+  Future<void> _capture(CaptureSource source) async {
+    if (_isCapturing) return;
+    setState(() => _isCapturing = true);
+    final result = await ref.read(captureServiceProvider).capture(source);
+    if (!mounted) return;
+    setState(() => _isCapturing = false);
+
+    switch (result.status) {
+      case CaptureStatus.success:
+        ref.read(capturedScanProvider.notifier).set(
+              CapturedScan(
+                bytes: result.bytes!,
+                label: result.label ?? 'captured.jpg',
+                source: source,
+              ),
+            );
+        context.push(AppRouter.scanResult);
+      case CaptureStatus.cancelled:
+        _showMessage('No photo selected.');
+      case CaptureStatus.permissionDenied:
+        await _showCaptureProblem(
+          title: 'Camera or photo access is off',
+          message: 'Turn on camera and photo access for ScanDish in your device settings, then try again.',
+          retry: () => _capture(source),
+        );
+      case CaptureStatus.unavailable:
+        await _showCaptureProblem(
+          title: 'Capture is not available',
+          message: result.message ?? 'This device cannot open the camera or gallery.',
+        );
+      case CaptureStatus.failed:
+        _showMessage(result.message ?? 'The photo could not be taken. Please try again.');
+    }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _showCaptureProblem({
+    required String title,
+    required String message,
+    VoidCallback? retry,
+  }) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
+          title: Text(title),
+          content: Text(message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Close'),
+            ),
+            if (retry != null)
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                  retry();
+                },
+                style: ElevatedButton.styleFrom(minimumSize: const Size(96, 48)),
+                child: const Text('Try again'),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final detected = ref.watch(detectedIngredientsProvider);
+    final capture = ref.watch(capturedScanProvider);
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -103,11 +177,18 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
           Positioned.fill(
             child: Opacity(
               opacity: 0.8,
-              // Stand-in for the camera feed until real capture lands (Phase 4).
-              child: AppImage(
-                url: 'assets/images/scanner/fridge-ingredients.jpg',
-                fit: BoxFit.cover,
-              ),
+              // Shows the latest capture, or a bundled stand-in before the first
+              // photo so the screen is never empty.
+              child: capture == null
+                  ? AppImage(
+                      url: 'assets/images/scanner/fridge-ingredients.jpg',
+                      fit: BoxFit.cover,
+                    )
+                  : Image.memory(
+                      capture.bytes,
+                      fit: BoxFit.cover,
+                      gaplessPlayback: true,
+                    ),
             ),
           ),
 
@@ -206,12 +287,14 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                       onPressed: () => context.pop(),
                     ),
                   ),
+                  // White on the top scrim: teal over food photos did not keep
+                  // enough contrast.
                   Text(
                     'Scanner',
                     style: GoogleFonts.nunito(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: context.appColors.primaryTealContainer,
+                      color: Colors.white,
                     ),
                   ),
                   CircleAvatar(
@@ -367,9 +450,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     button: true,
                     label: 'Take photo of ingredients',
                     child: GestureDetector(
-                      onTap: () {
-                        context.push(AppRouter.scanResult);
-                      },
+                      onTap: () => _capture(CaptureSource.camera),
                       child: Container(
                         width: 72,
                         height: 72,
@@ -392,9 +473,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     button: true,
                     label: 'Choose photo from gallery',
                     child: GestureDetector(
-                      onTap: () {
-                        context.push(AppRouter.scanResult);
-                      },
+                      onTap: () => _capture(CaptureSource.gallery),
                       child: Container(
                         width: 48,
                         height: 48,
@@ -523,6 +602,25 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
               ),
             ),
           ),
+          if (_isCapturing)
+            Positioned.fill(
+              child: ColoredBox(
+                color: Colors.black54,
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const CircularProgressIndicator(color: Colors.white),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Opening capture...',
+                        style: TextStyle(color: Colors.white, fontSize: 14),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

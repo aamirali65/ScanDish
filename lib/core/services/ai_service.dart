@@ -16,6 +16,10 @@ class ScanResult {
   final int calories;
   final List<String> missingIngredients;
 
+  /// Dish name to catalogue recipe id. A dish with no mapping opens the
+  /// fallback recipe.
+  final Map<String, String> dishRecipeIds;
+
   ScanResult({
     required this.ingredients,
     required this.suggestedDishes,
@@ -23,6 +27,7 @@ class ScanResult {
     required this.cookingTime,
     required this.calories,
     required this.missingIngredients,
+    this.dishRecipeIds = const {},
   });
 }
 
@@ -54,8 +59,20 @@ class ChatMessage {
   }
 }
 
-class AIService {
+/// AI boundary. Phase 5 replaces [FakeAiService] with a Cloudflare Worker call;
+/// the UI only depends on this interface (ADR-016).
+abstract class AiService {
+  Future<ScanResult> scanIngredients(String imageRef);
+
+  List<String> getSuggestionChips();
+
+  Future<String> getChefResponse(String userMessage);
+}
+
+/// Deterministic local implementation, so the whole loop works without network.
+class FakeAiService implements AiService {
   // Simulate AI camera recognition
+  @override
   Future<ScanResult> scanIngredients(String imagePathOrUrl) async {
     await Future.delayed(const Duration(seconds: 3)); // Mock scanning latency
 
@@ -68,9 +85,14 @@ class AIService {
       ],
       suggestedDishes: [
         'Tuscan Creamy Chicken',
-        'Tomato Basil Bruschetta',
-        'Caprese Pasta Salad'
+        'Roasted Tomato Basil Soup',
+        'Creamy Basil Pasta',
       ],
+      dishRecipeIds: const {
+        'Tuscan Creamy Chicken': 'tuscan-creamy-chicken',
+        'Roasted Tomato Basil Soup': 'tomato-basil-soup',
+        'Creamy Basil Pasta': 'creamy-basil-pasta',
+      },
       sauces: ['Garlic Herb Butter', 'Creamy Marinara', 'Classic Pesto'],
       cookingTime: '30 min',
       calories: 450,
@@ -79,6 +101,7 @@ class AIService {
   }
 
   // Suggest quick starting questions for Chef AI
+  @override
   List<String> getSuggestionChips() {
     return [
       'What can I cook with tomatoes and basil?',
@@ -89,21 +112,22 @@ class AIService {
   }
 
   // Chef chatbot response logic
+  @override
   Future<String> getChefResponse(String userMessage) async {
     await Future.delayed(const Duration(seconds: 2)); // Mock thinking latency
 
     final msg = userMessage.toLowerCase();
     
     if (msg.contains('tomato') || msg.contains('basil')) {
-      return "Ah, a classic combination! 🍅 With fresh tomatoes and basil, you are just steps away from a delicious Tuscan Creamy Chicken, a vibrant Caprese Salad, or a fresh Bruschetta. If you have chicken, I highly recommend my Tuscan Creamy Chicken recipe! Shall I walk you through the steps?";
+      return "Tomato and basil is a classic pair. With them you can make Tuscan Creamy Chicken, a tomato basil soup, or a fresh bruschetta. If you have chicken, start with Tuscan Creamy Chicken. Shall I walk you through the steps?";
     } else if (msg.contains('15-minute') || msg.contains('quick') || msg.contains('fast')) {
-      return "For a lightning-fast gourmet dinner, try a Fresh Creamy Basil Pasta! Boil any pasta you have, toss it with a quick pan-sauce of olive oil, garlic, chopped tomatoes, and fold in fresh spinach & basil at the very end. Finish with grated Parmesan. Ready in just 12 minutes! 🍝";
+      return "For a fast dinner, try Creamy Basil Pasta. Boil any pasta you have and toss it with olive oil, garlic and chopped tomato. Fold in spinach and basil at the end, then finish with parmesan. It is ready in about 12 minutes.";
     } else if (msg.contains('calorie') || msg.contains('healthy')) {
-      return "Looking for healthy options? 🥗 An Avocado Power Bowl is your best bet! Combine ripe sliced avocado, baby spinach, quinoa, cherry tomatoes, and top it with a perfectly poached egg. It's packed with clean proteins, fiber, and healthy monounsaturated fats to keep you energized!";
+      return "An Avocado Power Bowl is a good choice. Add sliced avocado, baby spinach, quinoa and cherry tomatoes, then top it with a poached egg. It has protein and healthy fats. Nutrition values are estimates.";
     } else {
       final randomResponses = [
-        "That sounds like an exciting culinary quest! 🍳 To give you the best recipe, could you tell me what main protein or vegetable you'd like to use?",
-        "Cooking is all about expression! 🌟 I can help you turn that idea into a masterpiece. Do you have any dietary restrictions (like Gluten-Free or Vegan) that we should keep in mind?",
+        "Tell me the main protein or vegetable you want to use, and I will suggest a recipe.",
+        "Do you have any dietary restrictions, such as gluten-free or vegan? I will keep them in mind.",
         "Excellent question! A great chef's trick is to always taste as you go. For that request, I suggest creating a simple pan sauce using garlic, butter, and whatever fresh herbs you have on hand. What ingredients do you currently have in your pantry?",
       ];
       return randomResponses[Random().nextInt(randomResponses.length)];

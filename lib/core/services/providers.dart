@@ -9,6 +9,7 @@ import 'ai_service.dart';
 import 'recipe_service.dart';
 import 'community_service.dart';
 import 'storage_service.dart';
+import 'capture_service.dart';
 import '../storage/hive_store.dart';
 import '../storage/hive_keys.dart';
 
@@ -42,8 +43,12 @@ final currentUserProvider = NotifierProvider<SessionNotifier, UserProfile?>(
   SessionNotifier.new,
 );
 
-final aiServiceProvider = Provider<AIService>((ref) {
-  return AIService();
+final aiServiceProvider = Provider<AiService>((ref) {
+  return FakeAiService();
+});
+
+final captureServiceProvider = Provider<CaptureService>((ref) {
+  return ImagePickerCaptureService();
 });
 
 final recipeServiceProvider = Provider<RecipeService>((ref) {
@@ -88,6 +93,25 @@ class DetectedIngredientsNotifier extends Notifier<List<String>> {
 final detectedIngredientsProvider = NotifierProvider<DetectedIngredientsNotifier, List<String>>(() {
   return DetectedIngredientsNotifier();
 });
+
+/// The photo waiting for analysis. Scanner writes it; the result screen reads it
+/// and passes the label to the AI service.
+class CapturedScanNotifier extends Notifier<CapturedScan?> {
+  @override
+  CapturedScan? build() => null;
+
+  void set(CapturedScan scan) {
+    state = scan;
+  }
+
+  void clear() {
+    state = null;
+  }
+}
+
+final capturedScanProvider = NotifierProvider<CapturedScanNotifier, CapturedScan?>(
+  CapturedScanNotifier.new,
+);
 
 class CurrentTabNotifier extends Notifier<int> {
   @override
@@ -140,7 +164,7 @@ final onboardingCompleteProvider = NotifierProvider<OnboardingNotifier, bool>(()
 
 // Chat State Provider using AsyncNotifier
 class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
-  late final AIService _aiService;
+  late final AiService _aiService;
   late final HiveStore _store;
 
   ChatMessage get _greeting => ChatMessage(

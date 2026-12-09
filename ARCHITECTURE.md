@@ -81,7 +81,8 @@ Direct dependencies (from `pubspec.lock`):
 | `cupertino_icons` | 1.0.9 | **no** | Declared, zero imports |
 
 Phase 3 added `hive` 2.2.3 and `hive_flutter` 1.1.0 (local persistence, no adapters:
-only primitives, string lists and JSON strings are stored).
+only primitives, string lists and JSON strings are stored). Phase 4 added
+`image_picker` 1.2.4, wrapped by `CaptureService` so the UI never imports it.
 
 Target-stack packages **not present**: `firebase_core`,
 `firebase_analytics`, `firebase_crashlytics`, `purchases_flutter` (RevenueCat),
@@ -257,8 +258,8 @@ commit (owner decision B1(4)).
 | --- | --- | --- | --- |
 | G1 | Failing widget test (pending timers) | CI cannot gate merges | 1 |
 | G2 | ~~No persistence~~ | Closed in P3-02: Hive stores favourites, custom recipes, settings, chat, theme, onboarding flag, device id | 3 |
-| G3 | All services are mocks | No real product value | 4–6 (interfaces), 8 (live) |
-| G4 | No camera / image picker | Core scan flow cannot work | 4 |
+| G3 | Services are mocks behind interfaces | `AiService` + `FakeAiService` done (P4-01); Worker in Phase 5 | 5–6 (interfaces), 8 (live) |
+| G4 | ~~No camera / image picker~~ | Closed in P4-01: `CaptureService` with permission states | 4 |
 | G5 | No Cloudflare Worker / Gemini proxy | AI unavailable; key security unresolved | 5 (build), 8 (deploy) |
 | G6 | No account system | Intentional: v1 is anonymous-only (ADR-015) | resolved by design |
 | G7 | No billing / RevenueCat | No revenue; premium is a local boolean | 6 (adapter), 8 (live) |

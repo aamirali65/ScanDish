@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/pill_chip.dart';
 import '../../core/config/app_router.dart';
 import '../../core/services/providers.dart';
 
@@ -456,27 +457,16 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                       scrollDirection: Axis.horizontal,
                       children: [
                         ...detected.map((item) {
-                          return Container(
-                            margin: const EdgeInsets.only(right: 10.0),
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: AppTheme.primaryTeal.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: AppTheme.primaryTeal.withValues(alpha: 0.2)),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(Icons.check_circle, color: AppTheme.primaryTeal, size: 16),
-                                const SizedBox(width: 6),
-                                Text(
-                                  item,
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppTheme.primaryTeal,
-                                  ),
-                                ),
-                              ],
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 10.0),
+                            child: PillChip(
+                              label: item,
+                              isSelected: true,
+                              leading: const Icon(
+                                Icons.check_circle,
+                                color: AppTheme.primaryTeal,
+                                size: 16,
+                              ),
                             ),
                           );
                         }),

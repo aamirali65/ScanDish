@@ -5,10 +5,10 @@
 > marked `done`.
 
 Last updated: **2026-12-05**
-Current phase: **Phase 1 — Foundation & Tooling**
-Phase status: **done**
+Current phase: **Phase 2 — UI System & Dark Mode**
+Phase status: **in-progress**
 Tasks completed in this run: **17 / 40**
-Next task: **Phase 2 — UI system & dark mode (first task P2-01)**
+Next task: **P2-01 — shared UI components from repeated patterns**
 
 ---
 
@@ -137,6 +137,22 @@ builds; app opens as ScanDish with no login; docs updated; `develop` pushed.
 
 ---
 
+## 4b. Phase 2 — UI System & Dark Mode — in progress
+
+Goal: extract the design system, add dark mode, complete async and
+accessibility states, without changing the approved visual identity.
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P2-01 | Branch + shared components: extract repeated patterns (recipe card, section header, pill chip, stat tile) into `lib/core/ui/` | todo | Appearance must stay identical |
+| P2-02 | Dark theme: `AppTheme.darkTheme`, `themeMode` provider, settings toggle, contrast checks | todo | DESIGN.md § |
+| P2-03 | Loading / empty / error / offline states on all async screens | todo | recipes list, scan result, AI chat |
+| P2-04 | Accessibility: semantic labels on icon-only controls, 48 dp targets, 12 px metadata floor, textScaler | todo | AGENTS.md §9 |
+| P2-05 | Impeccable skill audit on rendered screens; fix findings | todo | |
+| P2-06 | Phase gate: analyze/test/APK, docs, merge `feature/2-ui-system` → `develop`, push | todo | |
+
+---
+
 ## 5. Phase plan (approved 2026-12-04)
 
 Credential-dependent activation is deliberately last. Phases 1–7 must be completable
@@ -146,7 +162,7 @@ with interfaces, fakes, and local tooling.
 | --- | --- | --- | --- |
 | 0 | done | Audit & docs | Documentation committed, branches pushed, baseline recorded |
 | 1 | done | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
-| 2 | todo | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; Impeccable audit |
+| 2 | in-progress | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; Impeccable audit |
 | 3 | todo | Catalogue & persistence | Licensed bundled recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | todo | Core product with mocks | Camera/gallery capture; scan → match → recipe flow; chat with scan context; all against fake AI |
 | 5 | todo | AI Worker (local) | Worker code, validation, quota logic, mocked Gemini, `wrangler dev` tests; no deploy |

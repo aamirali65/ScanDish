@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/stat_tile.dart';
 import '../../core/services/recipe_service.dart';
 import '../../core/services/providers.dart';
 
@@ -462,34 +463,11 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
   }
 
   Widget _buildStatTile(IconData icon, String value, String label) {
-    return Container(
+    return StatTile(
+      icon: icon,
+      value: value,
+      label: label,
       width: (MediaQuery.of(context).size.width - 64) / 3,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        children: [
-          Icon(icon, color: AppTheme.primaryTeal, size: 22),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: GoogleFonts.nunito(
-              fontWeight: FontWeight.w700,
-              fontSize: 12,
-              color: AppTheme.textPrimary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/section_header.dart';
 import '../../core/services/providers.dart';
 import '../../core/services/ai_service.dart';
 
@@ -127,17 +128,9 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                   const SizedBox(height: 28),
 
                   // 2. Suggested Dishes (Tap card to open recipe detail)
-                  Text(
-                    'Recommended Dishes',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 20,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Choose a dish to start cooking instantly.',
-                    style: Theme.of(context).textTheme.labelSmall,
+                  SectionHeader(
+                    title: 'Recommended Dishes',
+                    subtitle: 'Choose a dish to start cooking instantly.',
                   ),
                   const SizedBox(height: 12),
                   ..._result!.suggestedDishes.map((dish) {
@@ -197,12 +190,8 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                   const SizedBox(height: 28),
 
                   // 3. Recommended Sauces & Dressing
-                  Text(
-                    'Suggested Dressing & Sauces',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 20,
-                    ),
+                  SectionHeader(
+                    title: 'Suggested Dressing & Sauces',
                   ),
                   const SizedBox(height: 12),
                   SizedBox(

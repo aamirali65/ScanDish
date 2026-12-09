@@ -7,6 +7,8 @@ import '../../core/config/app_router.dart';
 import '../../core/services/providers.dart';
 import '../../core/services/recipe_service.dart';
 import '../../core/services/community_service.dart';
+import '../../core/ui/section_header.dart';
+import '../../core/ui/pill_chip.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -291,30 +293,14 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                   final isSelected = category.label == _selectedCategory;
                   return Padding(
                     padding: const EdgeInsets.only(right: 12.0),
-                    child: ChoiceChip(
-                      label: Text(category.label),
-                      selected: isSelected,
-                      onSelected: (selected) {
-                        if (selected) {
-                          setState(() {
-                            _selectedCategory = category.label;
-                          });
-                        }
+                    child: PillChip(
+                      label: category.label,
+                      isSelected: isSelected,
+                      onTap: () {
+                        setState(() {
+                          _selectedCategory = category.label;
+                        });
                       },
-                      labelStyle: GoogleFonts.nunito(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
-                      ),
-                      selectedColor: AppTheme.primaryTeal.withValues(alpha: 0.1),
-                      backgroundColor: AppTheme.surfaceContainerLow,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(999),
-                        side: BorderSide(
-                          color: isSelected ? AppTheme.primaryTeal.withValues(alpha: 0.2) : Colors.transparent,
-                        ),
-                      ),
-                      showCheckmark: false,
                     ),
                   );
                 }).toList(),
@@ -323,23 +309,11 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             const SizedBox(height: 32),
 
             // Trending Recipes Carousel
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Trending Recipes',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 22,
-                  ),
-                ),
-                TextButton(
-                  onPressed: () {
-                    ref.read(currentTabProvider.notifier).setTab(1); // Go to Discover tab
-                  },
-                  child: const Text('See all', style: TextStyle(color: AppTheme.primaryTeal, fontSize: 12)),
-                )
-              ],
+            SectionHeader(
+              title: 'Trending Recipes',
+              onSeeAll: () {
+                ref.read(currentTabProvider.notifier).setTab(1); // Go to Discover tab
+              },
             ),
             const SizedBox(height: 12),
             FutureBuilder<List<Recipe>>(
@@ -477,13 +451,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             const SizedBox(height: 32),
 
             // Recommended section
-            Text(
-              'Recommended for you',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                fontSize: 22,
-              ),
-            ),
+            const SectionHeader(title: 'Recommended for you'),
             const SizedBox(height: 16),
             FutureBuilder<List<Recipe>>(
               future: recipeService.getRecommendedRecipes(),

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
+// Remove this
+// import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/pill_chip.dart';
 import '../../core/services/providers.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -117,25 +119,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               spacing: 10,
               children: _allergies.map((allergy) {
                 final isSelected = _selectedAllergies.contains(allergy);
-                return ChoiceChip(
-                  label: Text(allergy),
-                  selected: isSelected,
-                  onSelected: (selected) {
+                return PillChip(
+                  label: allergy,
+                  isSelected: isSelected,
+                  unselectedColor: AppTheme.surfaceContainerLowest,
+                  selectedFill: AppTheme.primaryTeal.withValues(alpha: 0.15),
+                  onTap: () {
                     setState(() {
-                      if (selected) {
-                        _selectedAllergies.add(allergy);
-                      } else {
+                      if (isSelected) {
                         _selectedAllergies.remove(allergy);
+                      } else {
+                        _selectedAllergies.add(allergy);
                       }
                     });
                   },
-                  selectedColor: AppTheme.primaryTeal.withValues(alpha: 0.15),
-                  backgroundColor: AppTheme.surfaceContainerLowest,
-                  labelStyle: GoogleFonts.nunito(
-                    color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
-                  ),
                 );
               }).toList(),
             ),

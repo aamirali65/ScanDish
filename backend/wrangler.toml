@@ -13,6 +13,10 @@ workers_dev = false
 # Free-tier scans per device per UTC day. Final value is an open product question.
 DAILY_SCAN_LIMIT = "5"
 
+# Local default: deterministic stub model, so the full loop works without a key.
+# Phase 8 sets this to "live" together with the GEMINI binding.
+AI_MODE = "mock"
+
 # Placeholder namespace id so `wrangler dev --local` can start without an account.
 # Replace with the real id in Phase 8; local KV is stored under .wrangler/.
 [[kv_namespaces]]

@@ -354,7 +354,9 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
     Limits: 6 MB body, 4 MB image, 30 ingredients, 1000-character chat message.
   - The per-device daily quota lives in KV (`quota:<device>:<UTC day>`, 5 calls per
     day by default, `DAILY_SCAN_LIMIT` variable). Validation failures cost nothing;
-    a failed model call is refunded.
+    a failed model call is refunded. Scan and chat share the same daily budget, so
+    5 total AI calls is the free allowance. Ask the product owner before changing
+    that split.
   - Model output is untrusted: the Worker validates and normalises it, and answers
     `502 AI_INVALID_OUTPUT` instead of passing partial data to the app.
   - Every error uses `{error:{code,message}}`, so the client switches on `code`.

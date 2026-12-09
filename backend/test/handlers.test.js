@@ -92,7 +92,9 @@ test('a valid scan returns the result and the remaining quota', async () => {
 
   assert.equal(response.status, 200);
   assert.equal(body.result.ingredients.length, 2);
-  assert.deepEqual(body.quota, { limit: 5, remaining: 4 });
+  assert.equal(body.quota.limit, 5);
+  assert.equal(body.quota.remaining, 4);
+  assert.match(body.quota.resetsAt, /T00:00:00\.000Z$/);
   assert.equal(calls[0].kind, 'scan');
   assert.equal(calls[0].mimeType, 'image/jpeg');
 });
@@ -184,7 +186,8 @@ test('chat passes the ingredients to the model and returns the reply', async () 
 
   assert.equal(response.status, 200);
   assert.equal(body.reply, 'Add salt.');
-  assert.deepEqual(body.quota, { limit: 5, remaining: 4 });
+  assert.equal(body.quota.limit, 5);
+  assert.equal(body.quota.remaining, 4);
   assert.deepEqual(calls[0], {
     kind: 'chat',
     message: 'What can I cook?',

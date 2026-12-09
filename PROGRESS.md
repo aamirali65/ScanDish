@@ -7,8 +7,8 @@
 Last updated: **2026-12-09**
 Current phase: **Phase 5 — AI Worker (local)**
 Phase status: **in-progress**
-Tasks completed in this run: **32 / 40**
-Next task: **P5-02 — mock the Gemini binding and build the prompt and output schema**
+Tasks completed in this run: **33 / 40**
+Next task: **P5-03 — quota hardening**
 
 ---
 
@@ -222,10 +222,22 @@ No deploy, no account and no key until Phase 8.
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
 | P5-01 | Worker skeleton with request validation | done | `backend/` Worker, `/health` + `/v1/scan` + `/v1/chat`, device header, body/image/type checks, model-output validation, error shape, 18 tests, ADR-022 |
-| P5-02 | Mocked Gemini binding, prompt and exact output schema | todo | Deterministic stub model that reads the request and returns contract-shaped JSON |
+| P5-02 | Mocked Gemini binding, prompt and exact output schema | done | `src/prompt.js` (system instruction, scan/chat prompt, JSON response schemas), `src/mock_gemini.js` (deterministic stub, same text as the app fake), `AI_MODE=mock` default in `wrangler.toml`, health reports `aiMode`; 11 new tests; live local scan/chat return 200 and spend quota |
 | P5-03 | Quota hardening | todo | Day rollover, device isolation, KV TTL, refund on failure across both routes |
 | P5-04 | `wrangler dev --local` end-to-end smoke with the stub model | todo | Real HTTP calls through the Worker, no key |
 | P5-05 | Phase gate: tests, dry-run, docs, merge, push | todo | |
+
+### P5-02 evidence (2026-12-09, Node 24.19.0, wrangler 4.172.1)
+
+| Command | Result |
+| --- | --- |
+| `cd backend && npm test` | **29 tests, all pass** (11 new prompt/mock tests) |
+| `npx wrangler dev --local` | `AI_MODE ("mock")` loaded; `/health` → `aiConfigured:true, aiMode:"mock"` |
+| live `POST /v1/scan` ×2 | `200`, same 3 ingredients, quota `remaining` 4 then 3 |
+| live `POST /v1/chat` | `200`, reply names "Roma Tomato, Garlic" and says the values are estimates, quota `remaining` 2 |
+
+- The live run shows the full loop without a key: stub model → validation → quota.
+- Scan and chat share one daily budget; this is now written in ADR-022 and the README.
 
 ### P5-01 evidence (2026-12-09, Node 24.19.0, wrangler 4.172.1)
 
@@ -305,7 +317,7 @@ with interfaces, fakes, and local tooling.
 | 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
 | 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | done | Core product with mocks | Capture, permission states, scan → match → recipe, chat with scan context, retry and empty states |
-| 5 | in-progress | AI Worker (local) | Worker skeleton and validation done; next: mocked Gemini, prompt and output schema, quota hardening, `wrangler dev` smoke |
+| 5 | in-progress | AI Worker (local) | Skeleton, validation, prompt/schema and stub model done; next: quota hardening and the local smoke matrix |
 | 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
 | 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
 | 8 | todo | Credentialed integration & launch | Deploy Worker, activate RevenueCat/AdMob/Firebase, store listing, privacy, staged rollout |

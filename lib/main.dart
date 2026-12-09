@@ -5,10 +5,21 @@ import 'core/config/app_router.dart';
 import 'core/logging/app_logger.dart';
 import 'core/logging/crash_reporter.dart';
 import 'core/services/providers.dart';
+import 'core/storage/hive_store.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   CrashReporting.instance.installGlobalHandlers();
+
+  // Persistence is optional: if Hive cannot open (for example a read-only
+  // profile), the app still starts with session-only values.
+  HiveStore store;
+  try {
+    store = await HiveStore.open();
+  } catch (error, stack) {
+    AppLogger.e('storage', 'Hive failed to open; using memory store', error, stack);
+    store = HiveStore.memory();
+  }
 
   // Global error widget: any unhandled build error renders a neutral fallback
   // instead of the red-and-yellow debug box.
@@ -24,8 +35,9 @@ void main() {
 
   AppLogger.i('app', 'ScanDish starting');
   runApp(
-    const ProviderScope(
-      child: ScanDishApp(),
+    ProviderScope(
+      overrides: [hiveStoreProvider.overrideWithValue(store)],
+      child: const ScanDishApp(),
     ),
   );
 }

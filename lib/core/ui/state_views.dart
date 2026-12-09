@@ -159,8 +159,10 @@ class ErrorState extends StatelessWidget {
   }
 }
 
-/// Network image with a neutral placeholder while loading and on failure, so a
-/// slow or offline connection never leaves a broken-image glyph on screen.
+/// Image widget for bundled assets and network URLs. Bundled assets (paths that
+/// start with `assets/`) are preferred in Phase 3; the network path keeps legacy
+/// URLs working with a neutral placeholder while loading and a fallback on
+/// failure, so a slow or offline connection never leaves a broken-image glyph.
 class AppImage extends StatelessWidget {
   final String url;
   final double? width;
@@ -175,8 +177,31 @@ class AppImage extends StatelessWidget {
     this.fit = BoxFit.cover,
   });
 
+  Widget _fallback(BuildContext context) {
+    return Container(
+      width: width,
+      height: height,
+      color: context.appColors.surfaceContainerLow,
+      alignment: Alignment.center,
+      child: Icon(
+        Icons.photo_outlined,
+        color: context.appColors.outlineVariant,
+        size: 24,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (url.startsWith('assets/')) {
+      return Image.asset(
+        url,
+        width: width,
+        height: height,
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) => _fallback(context),
+      );
+    }
     return Image.network(
       url,
       width: width,
@@ -199,19 +224,7 @@ class AppImage extends StatelessWidget {
           ),
         );
       },
-      errorBuilder: (context, error, stackTrace) {
-        return Container(
-          width: width,
-          height: height,
-          color: context.appColors.surfaceContainerLow,
-          alignment: Alignment.center,
-          child: Icon(
-            Icons.photo_outlined,
-            color: context.appColors.outlineVariant,
-            size: 24,
-          ),
-        );
-      },
+      errorBuilder: (context, error, stackTrace) => _fallback(context),
     );
   }
 }

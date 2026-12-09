@@ -5,10 +5,10 @@
 > marked `done`.
 
 Last updated: **2026-12-09**
-Current phase: **Phase 2 — UI System & Dark Mode**
-Phase status: **in-progress**
-Tasks completed in this run: **24 / 40**
-Next task: **Phase 3, P3-01 — bundle licensed recipe catalogue**
+Current phase: **Phase 4 — Core product with mocks**
+Phase status: **todo**
+Tasks completed in this run: **27 / 40**
+Next task: **P4-01 — capture service interface (camera/gallery) with permission states**
 
 ---
 
@@ -151,6 +151,39 @@ accessibility states, without changing the approved visual identity.
 | P2-05 | Impeccable skill audit on rendered screens; fix findings | done | Impeccable skill is **not installed** in this workspace (checked `.claude/`, `.agents/`, `.freebuff/`); audit done against `DESIGN.md` on rendered web screens at 412×915. Findings fixed: dark filled-button text/icon used `onPrimary` (was white on light teal), amber tag switched to `accentOrange` in dark, trending card height reduced, scroll padding added so the chat button does not cover the last row, `errorBuilder` on onboarding image. Home verified in light and dark; onboarding verified in light |
 | P2-06 | Phase gate: analyze/test/APK, docs, merge `feature/2-ui-system` → `develop`, push | done | See "Phase 2 gate evidence" below |
 
+---
+
+## 4c. Phase 3 — Catalogue & Persistence — done
+
+Goal: replace hardcoded, unlicensed content and lost-on-restart state with bundled
+project-owned content and local storage.
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P3-01 | Bundle recipe catalogue JSON + project-owned images | done | `assets/recipes/recipes.json` (6 recipes), `assets/images/recipes/*.jpg` plus scanner/placeholder images; `Recipe` gains `fromJson`/`toJson`/`copyWith`; `RecipeRepository` reads the bundle; ADR-020 records ownership. `test/recipe_service_test.dart` (5 tests) checks data, bundled images, search, favourites and custom recipes |
+| P3-02 | Hive persistence: favourites, custom recipes, settings, theme, chat, onboarding flag, device id | done | `lib/core/storage/hive_store.dart` + `hive_keys.dart`; `StoredDeviceIdSource`; providers rebuild services from the store; `main` opens Hive with an in-memory fallback; `flutter pub add hive hive_flutter` (2.2.3 / 1.1.0). `test/persistence_test.dart` (3 tests) |
+| P3-03 | Remove every unlicensed remote image URL | done | Recipe cards, recipe detail, onboarding, scanner stand-in, community post images, avatars and the upload cover now use bundled assets or local icons; `AppImage` serves asset and network paths; `grep` for `lh3.googleusercontent` returns nothing in `lib/` |
+| P3-04 | Phase gate: analyze/test/APK, docs, merge `feature/3-catalogue-persistence` → `develop`, push | done | See "Phase 3 gate evidence" below |
+
+### Phase 3 gate evidence (2026-12-09, Flutter 3.47.9)
+
+| Command | Result |
+| --- | --- |
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **22 tests, all pass** (5 catalogue, 3 persistence, 5 theme, 3 widget, 4 session, 2 logger) |
+| `flutter build apk --debug` | **built `app-debug.apk`** |
+| `flutter build web --release` | **√ Built build/web** (used for the rendered check) |
+
+- Rendered check at 412×915: onboarding shows the bundled fridge image; home shows
+  the bundled avocado, ramen and Tuscan chicken photos; the icon avatar and the
+  tooltip on the notifications button are visible.
+- Not verified on a device: first-run onboarding flag across a real app restart
+  (Hive boxes did open on web, and the memory store is covered by tests).
+- Known issue: the chat button floats over the last row of the home list; content
+  scrolls under it.
+
+---
+
 ### Phase 2 gate evidence (2026-12-09, Flutter 3.47.9)
 
 | Command | Result |
@@ -181,7 +214,7 @@ with interfaces, fakes, and local tooling.
 | 0 | done | Audit & docs | Documentation committed, branches pushed, baseline recorded |
 | 1 | done | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
 | 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
-| 3 | todo | Catalogue & persistence | Licensed bundled recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
+| 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | todo | Core product with mocks | Camera/gallery capture; scan → match → recipe flow; chat with scan context; all against fake AI |
 | 5 | todo | AI Worker (local) | Worker code, validation, quota logic, mocked Gemini, `wrangler dev` tests; no deploy |
 | 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
@@ -243,8 +276,8 @@ Tracked in `ARCHITECTURE.md` §10. Phase 1 closes: G1 (test), G9 (INTERNET),
 G10 (application id/label), G12 (deprecations), G16 (brand), G17 (unused deps).
 Phase 2 closes: G11 (dark mode), G18 (states). G19 (responsive) is **partly closed**:
 image fallbacks, cards and lists adapt, but the scanner still uses absolute positions.
-Phase 3 closes: G2 (persistence), G13 (images), the rest of G19. Phase 4–6 close:
-G3–G8, G14. Phase 8 closes: G15.
+Phase 3 closes: **G2 (persistence), G13 (images)**. Phase 4–6 close: G3–G8, G14 and
+the rest of G19. Phase 8 closes: G15.
 
 ---
 

@@ -39,6 +39,8 @@ dependencies:
   # - shimmer: skeleton loading states (G18), no import yet.
   cached_network_image: ^3.4.1
   shimmer: ^3.0.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -62,10 +64,11 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/recipes/recipes.json
+    - assets/images/recipes/
+    - assets/images/scanner/
+    - assets/images/placeholders/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

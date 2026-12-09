@@ -287,6 +287,27 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 
 ---
 
+## ADR-020 — Bundled catalogue is project-owned content
+
+- **Date:** 2026-12-09
+- **Status:** accepted
+- **Context:** ADR-008 requires a recorded license for every recipe and image. No
+  third-party licensed source was supplied (open product question 7, `PROGRESS.md` O4).
+  The remote Google-hosted image URLs already in the app have no recorded license.
+- **Decision:** The bundled catalogue in `assets/recipes/recipes.json` is
+  **project-owned content**. The recipe text was written for ScanDish, and the food
+  images were generated for ScanDish. No third-party recipe text, photography or
+  scraped content is bundled. The catalogue file records this in its `license` field,
+  and `DESIGN.md` documents the image style.
+- **Consequences:** ScanDish can ship the catalogue without a per-image license file.
+  If third-party recipes or photos are added later, they need their own recorded
+  license and attribution before release, and this ADR must be superseded.
+- **Alternatives rejected:** Shipping with the unlicensed remote URLs (legal risk,
+  breaks offline); blocking Phase 3 until a source is supplied (product owner said
+  continue).
+
+---
+
 ## ADR-019 — Documentation is part of the definition of done
 
 - **Date:** 2026-12-04

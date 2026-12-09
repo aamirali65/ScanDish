@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
 import '../../core/ui/pill_chip.dart';
 import '../../core/services/providers.dart';
+import '../../core/storage/hive_keys.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -15,11 +16,21 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  bool _pushNotifications = true;
-  bool _emailAlerts = false;
-  String _dietPreference = 'None';
+  late bool _pushNotifications;
+  late bool _emailAlerts;
+  late String _dietPreference;
   final List<String> _allergies = ['Peanuts', 'Gluten', 'Dairy'];
-  final List<String> _selectedAllergies = [];
+  late List<String> _selectedAllergies;
+
+  @override
+  void initState() {
+    super.initState();
+    final store = ref.read(hiveStoreProvider);
+    _pushNotifications = store.getBool(HiveKeys.pushNotifications, fallback: true);
+    _emailAlerts = store.getBool(HiveKeys.emailAlerts);
+    _dietPreference = store.getString(HiveKeys.dietPreference) ?? 'None';
+    _selectedAllergies = store.getStringList(HiveKeys.allergies);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,12 +65,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
               child: Row(
                 children: [
+                  // v1 has no accounts, so there is no profile photo. Use a local
+                  // avatar instead of a remote placeholder image.
                   CircleAvatar(
-                    backgroundImage: NetworkImage(
-                      user?.photoUrl ??
-                          'https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX',
-                    ),
+                    backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.12),
                     radius: 24,
+                    child: Icon(
+                      Icons.person_outline,
+                      color: context.appColors.primaryTeal,
+                      size: 26,
+                    ),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -224,9 +239,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
             // Privacy & Save
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
+                final store = ref.read(hiveStoreProvider);
+                await store.setString(HiveKeys.dietPreference, _dietPreference);
+                await store.setStringList(HiveKeys.allergies, _selectedAllergies);
+                await store.setBool(HiveKeys.pushNotifications, _pushNotifications);
+                await store.setBool(HiveKeys.emailAlerts, _emailAlerts);
+                if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Preferences saved successfully!')),
+                  const SnackBar(content: Text('Preferences saved')),
                 );
                 context.pop();
               },

@@ -93,7 +93,9 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
       id: 'custom-${DateTime.now().millisecondsSinceEpoch}',
       title: _titleController.text.trim(),
       description: _descController.text.trim(),
-      imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBRPNCcF847rreunr2NPP3a6qdx2ZPqx8rzyDszgLlJVZt2UUPu19D5FyY10QiGmXJ98q2HfgCn-XG4VuNYpbJSC8z9f2wAf_xEDnS74Eyt-S4bT-R8Rk9o3ejxD12PniYDFxG7nNcpR1sA5I2r8iAI-t5xVlyooEYRtj-mVdHNhbw_g-6q9XgIQsozs3aqL1MaOaUjSA_oVNjsCBVznzjLSzpGnp8KsTlm6hNXhoJfOf5Rcv_reX9j3ibCxMeuzaHAQ63bymEPi-SB',
+      // No image picker yet (Phase 4), so the project-owned cover placeholder
+      // is used until a picked photo can be stored.
+      imageUrl: 'assets/images/placeholders/recipe-cover.jpg',
       tags: ['Uploaded', _difficulty],
       time: _timeController.text.trim(),
       difficulty: _difficulty,

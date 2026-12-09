@@ -103,8 +103,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
           Positioned.fill(
             child: Opacity(
               opacity: 0.8,
+              // Stand-in for the camera feed until real capture lands (Phase 4).
               child: AppImage(
-                url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1l6gDfymUjjx-p_jyGwuLFgWoYbekb_7AcxCJ7kOGBZQjCBTvwY-8pJ7TbbEbrrfQ1GymcLJlYrNhlhXHs4IJaPPPC-0T6joE9ydHl66uSAoVvKa82daGobIQOWVvepOAezlmPZn0EY-rg76FAHRFKtkfSArmlFiwnEOCQ9CEosF4pe_hxlb-cnAMxWpDtMwyT1wQd3H-dlKhJ0CaPP1dwQ2LiyIrMdRH8b0cRQwbTOIc1yZZray25SL3rC1nW8XOv_eFla1AX54M',
+                url: 'assets/images/scanner/fridge-ingredients.jpg',
                 fit: BoxFit.cover,
               ),
             ),

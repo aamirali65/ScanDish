@@ -20,6 +20,14 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     app start; no-op release sinks ready for Firebase in Phase 8.
   - Android identity: application id `com.aamirdev.scandish`, `INTERNET` permission
     in the release manifest (ADR-014).
+- **Phase 3 catalogue and persistence:**
+  - Bundled recipe catalogue (`assets/recipes/recipes.json`, 6 project-owned
+    recipes) with generated food images; every image is now a bundled asset.
+  - Hive persistence for favourites, custom recipes, diet/allergy/notification
+    settings, chat history, the theme choice, the onboarding flag and the anonymous
+    device id.
+  - Splash skips onboarding for returning users.
+  - Local icon avatars replace the unlicensed remote profile and community images.
 - **Phase 2 UI system:**
   - Dark theme with a warm charcoal palette, wired through an `AppColors` theme
     extension, plus a Settings → Appearance control (System / Light / Dark).
@@ -46,6 +54,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   issues.
 - Fixed the failing widget test: the splash navigation timer is now cancellable and
   the suite has three widget tests plus a route-table smoke test.
+- Recipe cards, details, onboarding, scanner, community and avatars now load bundled
+  assets instead of third-party URLs; `AppImage` handles both asset and network paths
+  with loading and error fallbacks.
+- Settings now saves real values and restores them on the next visit; the theme mode
+  is restored on start-up.
 - Removed unused dependencies `flutter_svg` and `cupertino_icons`; kept
   `cached_network_image` and `shimmer` for the upcoming image and skeleton work.
 - Added analyzer excludes for generated/platform directories and refreshed the

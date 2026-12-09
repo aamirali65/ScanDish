@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,10 +9,15 @@ import 'ai_service.dart';
 import 'recipe_service.dart';
 import 'community_service.dart';
 import 'storage_service.dart';
+import '../storage/hive_store.dart';
+import '../storage/hive_keys.dart';
 
-// Service Providers
+/// Persistence store. Overridden in `main` with the opened Hive boxes; the
+/// in-memory default keeps unit tests and first-run failures working.
+final hiveStoreProvider = Provider<HiveStore>((ref) => HiveStore.memory());
+
 final deviceIdSourceProvider = Provider<DeviceIdSource>((ref) {
-  return MemoryDeviceIdSource();
+  return StoredDeviceIdSource(ref.watch(hiveStoreProvider));
 });
 
 final sessionServiceProvider = Provider<SessionService>((ref) {
@@ -41,7 +47,20 @@ final aiServiceProvider = Provider<AIService>((ref) {
 });
 
 final recipeServiceProvider = Provider<RecipeService>((ref) {
-  return RecipeService();
+  final store = ref.watch(hiveStoreProvider);
+  final customRecipes = store
+      .getStringList(HiveKeys.customRecipes)
+      .map((raw) => Recipe.fromJson(jsonDecode(raw) as Map<String, dynamic>, isCustom: true))
+      .toList();
+  return RecipeService(
+    favoriteIds: store.getStringList(HiveKeys.favorites).toSet(),
+    customRecipes: customRecipes,
+    onFavoritesChanged: (ids) => store.setStringList(HiveKeys.favorites, ids.toList()),
+    onCustomRecipesChanged: (recipes) => store.setStringList(
+      HiveKeys.customRecipes,
+      recipes.map((recipe) => jsonEncode(recipe.toJson())).toList(),
+    ),
+  );
 });
 
 final communityServiceProvider = Provider<CommunityService>((ref) {
@@ -83,13 +102,19 @@ final currentTabProvider = NotifierProvider<CurrentTabNotifier, int>(() {
   return CurrentTabNotifier();
 });
 
-/// App-wide theme selection. Persistence lands with the Hive layer (Phase 3);
-/// until then the choice lasts for the session and defaults to the system mode.
+/// App-wide theme selection, persisted across restarts.
 class ThemeModeNotifier extends Notifier<ThemeMode> {
   @override
-  ThemeMode build() => ThemeMode.system;
+  ThemeMode build() {
+    final stored = ref.watch(hiveStoreProvider).getInt(HiveKeys.themeMode);
+    if (stored != null && stored >= 0 && stored < ThemeMode.values.length) {
+      return ThemeMode.values[stored];
+    }
+    return ThemeMode.system;
+  }
 
   void setMode(ThemeMode mode) {
+    ref.read(hiveStoreProvider).setInt(HiveKeys.themeMode, mode.index);
     state = mode;
   }
 }
@@ -98,20 +123,58 @@ final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(() {
   return ThemeModeNotifier();
 });
 
+/// First-run flag. Splash uses it to skip onboarding for returning users.
+class OnboardingNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(hiveStoreProvider).getBool(HiveKeys.onboardingComplete);
+
+  Future<void> complete() async {
+    await ref.read(hiveStoreProvider).setBool(HiveKeys.onboardingComplete, true);
+    state = true;
+  }
+}
+
+final onboardingCompleteProvider = NotifierProvider<OnboardingNotifier, bool>(() {
+  return OnboardingNotifier();
+});
+
 // Chat State Provider using AsyncNotifier
 class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
   late final AIService _aiService;
+  late final HiveStore _store;
+
+  ChatMessage get _greeting => ChatMessage(
+        text: "Hello Chef! I'm your AI Cooking Assistant. Scan ingredients or ask me any culinary questions, and I'll whip up an idea for you!",
+        isUser: false,
+        timestamp: DateTime.now(),
+      );
 
   @override
   Future<List<ChatMessage>> build() async {
     _aiService = ref.watch(aiServiceProvider);
-    return [
-      ChatMessage(
-        text: "Hello Chef! I'm your AI Cooking Assistant. Scan ingredients or ask me any culinary questions, and I'll whip up an idea for you!",
-        isUser: false,
-        timestamp: DateTime.now().subtract(const Duration(minutes: 1)),
-      )
-    ];
+    _store = ref.watch(hiveStoreProvider);
+    final saved = _loadSaved();
+    return saved.isEmpty ? [_greeting] : saved;
+  }
+
+  List<ChatMessage> _loadSaved() {
+    final raw = _store.getStringList(HiveKeys.chatHistory);
+    final messages = <ChatMessage>[];
+    for (final entry in raw) {
+      try {
+        messages.add(ChatMessage.fromJson(jsonDecode(entry) as Map<String, dynamic>));
+      } on FormatException {
+        // Skip a corrupt entry rather than lose the whole history.
+      }
+    }
+    return messages;
+  }
+
+  Future<void> _persist(List<ChatMessage> messages) {
+    return _store.setStringList(
+      HiveKeys.chatHistory,
+      messages.map((message) => jsonEncode(message.toJson())).toList(),
+    );
   }
 
   Future<void> sendMessage(String text) async {
@@ -123,21 +186,25 @@ class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
     try {
       final responseText = await _aiService.getChefResponse(text);
       final aiMsg = ChatMessage(text: responseText, isUser: false, timestamp: DateTime.now());
-      state = AsyncValue.data([...updatedMessages, aiMsg]);
+      final next = [...updatedMessages, aiMsg];
+      state = AsyncValue.data(next);
+      await _persist(next);
     } catch (e) {
-      final errorMsg = ChatMessage(text: "Sorry, I ran into a kitchen fire while answering that. Please try again!", isUser: false, timestamp: DateTime.now());
-      state = AsyncValue.data([...updatedMessages, errorMsg]);
-    }
-  }
-  
-  void clearChat() {
-    state = AsyncValue.data([
-      ChatMessage(
-        text: "Hello Chef! I'm your AI Cooking Assistant. Scan ingredients or ask me any culinary questions, and I'll whip up an idea for you!",
+      final errorMsg = ChatMessage(
+        text: 'Sorry, I could not answer that. Please try again.',
         isUser: false,
         timestamp: DateTime.now(),
-      )
-    ]);
+      );
+      final next = [...updatedMessages, errorMsg];
+      state = AsyncValue.data(next);
+      await _persist(next);
+    }
+  }
+
+  Future<void> clearChat() async {
+    final greeting = _greeting;
+    state = AsyncValue.data([greeting]);
+    await _persist([greeting]);
   }
 }
 

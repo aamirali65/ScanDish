@@ -98,7 +98,10 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
     setState(() => _isCapturing = true);
     final result = await ref.read(captureServiceProvider).capture(source);
     if (!mounted) return;
-    setState(() => _isCapturing = false);
+    setState(() {
+      _isCapturing = false;
+      _isAnalyzing = false;
+    });
 
     switch (result.status) {
       case CaptureStatus.success:
@@ -122,19 +125,32 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
         await _showCaptureProblem(
           title: 'Capture is not available',
           message: result.message ?? 'This device cannot open the camera or gallery.',
+          retryLabel: source == CaptureSource.camera ? 'Use gallery' : 'Try again',
+          retry: () => _capture(
+            source == CaptureSource.camera ? CaptureSource.gallery : source,
+          ),
         );
       case CaptureStatus.failed:
-        _showMessage(result.message ?? 'The photo could not be taken. Please try again.');
+        _showMessage(
+          result.message ?? 'The photo could not be taken. Please try again.',
+          onRetry: () => _capture(source),
+        );
     }
   }
 
-  void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  void _showMessage(String message, {VoidCallback? onRetry}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        action: onRetry == null ? null : SnackBarAction(label: 'Retry', onPressed: onRetry),
+      ),
+    );
   }
 
   Future<void> _showCaptureProblem({
     required String title,
     required String message,
+    String retryLabel = 'Try again',
     VoidCallback? retry,
   }) async {
     await showDialog<void>(
@@ -156,7 +172,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   retry();
                 },
                 style: ElevatedButton.styleFrom(minimumSize: const Size(96, 48)),
-                child: const Text('Try again'),
+                child: Text(retryLabel),
               ),
           ],
         );

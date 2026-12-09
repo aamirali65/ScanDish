@@ -1,0 +1,24 @@
+# ScanDish AI Worker — local development configuration.
+#
+# Phase 5 runs with `wrangler dev --local`. Do not deploy from this file.
+# Phase 8 replaces the placeholder KV id with the real namespace id and adds the
+# Gemini binding / secret. No secret belongs in this file.
+
+name = "scandish-api"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = false
+
+[vars]
+# Free-tier scans per device per UTC day. Final value is an open product question.
+DAILY_SCAN_LIMIT = "5"
+
+# Placeholder namespace id so `wrangler dev --local` can start without an account.
+# Replace with the real id in Phase 8; local KV is stored under .wrangler/.
+[[kv_namespaces]]
+binding = "SCAN_QUOTA"
+id = "00000000000000000000000000000000"
+
+# GEMINI is an optional service binding (env.GEMINI). It is absent locally, so
+# the Worker answers 503 AI_UNAVAILABLE instead of calling any real model.
+# Phase 8 adds it together with the account and key.

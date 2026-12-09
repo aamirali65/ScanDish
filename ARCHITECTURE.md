@@ -62,7 +62,8 @@ ScanDish/
 └── README.md
 ```
 
-There is no `assets/`, `docs/`, `backend/`, `integration_test/`, or `.github/` directory.
+`assets/recipes/` (Phase 3) and `backend/` (Phase 5, local Worker) now exist.
+`integration_test/` and `.github/` arrive in Phase 7.
 
 ---
 
@@ -176,6 +177,21 @@ Before Phase 3, all data was fabricated in memory:
 Remote images are Google-hosted `lh3.googleusercontent.com/aida-public/...` URLs
 hardcoded across screens. They are not licensed assets and will break if the URLs
 expire. `Image.network` is used without `errorBuilder` or a caching wrapper.
+
+### AI Worker (Phase 5, local)
+
+`backend/` is a plain-JavaScript Cloudflare Worker, not part of the Flutter build.
+
+- `src/index.js` maps `env` bindings to `createHandler({kv, gemini, dailyLimit})`.
+  The dependencies are injected, so tests run with a memory KV and a fake model.
+- Routes: `GET /health`, `POST /v1/scan`, `POST /v1/chat`. Every request needs an
+  `x-device-id` header.
+- `src/validate.js` owns the limits and checks both the request and the model answer.
+  The image type comes from the bytes, not from the declared header alone.
+- Quota: KV key `quota:<device>:<UTC day>`, `DAILY_SCAN_LIMIT` per day (5). Validation
+  failures are free; a failed model call is refunded. ADR-022 fixes this contract.
+- Phase 5 runs only with `wrangler dev --local` and a placeholder KV id. `env.GEMINI`
+  is absent, so the Worker answers 503 instead of calling a model.
 
 ---
 

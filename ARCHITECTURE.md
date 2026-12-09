@@ -80,7 +80,10 @@ Direct dependencies (from `pubspec.lock`):
 | `flutter_svg` | 2.3.0 | **no** | Declared, zero imports |
 | `cupertino_icons` | 1.0.9 | **no** | Declared, zero imports |
 
-Target-stack packages **not present**: `hive`, `hive_flutter`, `firebase_core`,
+Phase 3 added `hive` 2.2.3 and `hive_flutter` 1.1.0 (local persistence, no adapters:
+only primitives, string lists and JSON strings are stored).
+
+Target-stack packages **not present**: `firebase_core`,
 `firebase_analytics`, `firebase_crashlytics`, `purchases_flutter` (RevenueCat),
 `google_mobile_ads`, `camera`, `image_picker`, `http`/`dio`, `flutter_secure_storage`.
 
@@ -147,7 +150,13 @@ Known state issues:
 
 ## 6. Data layer (current)
 
-All data is fabricated in memory:
+**Phase 3 update:** recipes come from `assets/recipes/recipes.json` (project-owned
+content, ADR-020) through `RecipeRepository`; images are bundled assets. Favourites,
+custom recipes, settings, chat history, theme mode, onboarding flag and the anonymous
+device id live in two Hive boxes (`settings`, `data`). `AIService`, `CommunityService`
+and uploads are still mocks.
+
+Before Phase 3, all data was fabricated in memory:
 
 - `RecipeService` seeds 5 recipes in its constructor. `getTrendingRecipes`,
   `getRecommendedRecipes`, `getRecipeById`, `searchRecipes` filter that list.
@@ -247,7 +256,7 @@ commit (owner decision B1(4)).
 | # | Gap | Impact | Target phase |
 | --- | --- | --- | --- |
 | G1 | Failing widget test (pending timers) | CI cannot gate merges | 1 |
-| G2 | No persistence (Hive absent) | Favorites, settings, chat, scans lost on restart | 3 |
+| G2 | ~~No persistence~~ | Closed in P3-02: Hive stores favourites, custom recipes, settings, chat, theme, onboarding flag, device id | 3 |
 | G3 | All services are mocks | No real product value | 4–6 (interfaces), 8 (live) |
 | G4 | No camera / image picker | Core scan flow cannot work | 4 |
 | G5 | No Cloudflare Worker / Gemini proxy | AI unavailable; key security unresolved | 5 (build), 8 (deploy) |
@@ -258,7 +267,7 @@ commit (owner decision B1(4)).
 | G10 | Placeholder applicationId/label; debug signing | Cannot publish | 1 (id/label), 7–8 (signing) |
 | G11 | Light theme only | Dark-mode requirement unmet | 2 |
 | G12 | 68 analyzer infos / deprecated APIs | Debt, future breakage | 1 (isolated commit) |
-| G13 | Remote unlicensed image URLs | Broken/legal risk | 3 |
+| G13 | ~~Remote unlicensed image URLs~~ | Closed in P3-03: bundled project-owned images only | 3 |
 | G14 | No CI/CD or release pipeline | Manual, unverifiable releases | 7 |
 | G15 | No privacy policy / store assets / data deletion | Store rejection risk | 8 |
 | G16 | Brand mismatch: ScanDish vs CookLens vs package `recipe` | Confusing identity | **closed in P1-02** |

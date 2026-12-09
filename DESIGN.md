@@ -244,10 +244,12 @@ Rules: motion explains state change, never blocks input, and respects
 - Style: natural-light, overhead or 45°, shallow depth of field, warm neutrals,
   fresh herbs and ceramic/wood surfaces.
 - Usage: full-bleed hero (320), carousel (180), feed (200), thumbnail (96).
-- Current implementation uses hardcoded remote Google-hosted URLs. This is a
-  **licensing and reliability risk**; Phase 3 replaces them with bundled/licensed
-  assets with attribution.
-- Every image needs a placeholder and an error fallback before release.
+- Implemented (Phase 3) with bundled project-owned assets under
+  `assets/images/` (recipes, scanner stand-in, cover placeholder). See ADR-020.
+  The generated photos follow this style: natural light, warm neutrals, ceramic and
+  wood surfaces, shallow depth of field.
+- `AppImage` provides a neutral placeholder while an image loads and a photo icon on
+  failure, for both asset and network paths.
 
 ---
 

@@ -287,6 +287,17 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 
 ---
 
+## ADR-019 — Documentation is part of the definition of done
+
+- **Date:** 2026-12-04
+- **Status:** accepted
+- **Context:** The project needs continuity across sessions and agents.
+- **Decision:** A task is not done until `PROGRESS.md` reflects it and any changed
+  architecture/decision is recorded. User-visible changes update `CHANGELOG.md`.
+- **Consequences:** Slightly higher per-task overhead, dramatically better continuity.
+
+---
+
 ## ADR-020 — Bundled catalogue is project-owned content
 
 - **Date:** 2026-12-09
@@ -308,11 +319,20 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 
 ---
 
-## ADR-019 — Documentation is part of the definition of done
+## ADR-021 — Capture uses image_picker behind a service interface
 
-- **Date:** 2026-12-04
+- **Date:** 2026-12-09
 - **Status:** accepted
-- **Context:** The project needs continuity across sessions and agents.
-- **Decision:** A task is not done until `PROGRESS.md` reflects it and any changed
-  architecture/decision is recorded. User-visible changes update `CHANGELOG.md`.
-- **Consequences:** Slightly higher per-task overhead, dramatically better continuity.
+- **Context:** The scan flow needs a real camera and gallery pick, but the UI must
+  stay testable and the build must work on web for design checks. Declaring the
+  `CAMERA` permission in the manifest would make the plugin's camera intent depend on
+  a runtime grant that the plugin does not request itself.
+- **Decision:** Use `image_picker` 1.2.4 behind `CaptureService`
+  (`ImagePickerCaptureService`, plus `FakeCaptureService` for tests). Return photo
+  bytes so the preview works on every platform with `Image.memory`. Do **not** declare
+  `CAMERA` in the Android manifest; the picker uses the system camera app. Add iOS
+  camera and photo-library usage strings. Map plugin error codes to user-facing
+  states (denied, unavailable, failed) in one place.
+- **Consequences:** No second permission package is needed for v1. If ScanDish later
+  needs an in-app camera preview, that needs `camera` plus a runtime permission
+  request, an ADR, and a manifest change.

@@ -20,6 +20,15 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     app start; no-op release sinks ready for Firebase in Phase 8.
   - Android identity: application id `com.aamirdev.scandish`, `INTERNET` permission
     in the release manifest (ADR-014).
+- **Phase 4 capture and scan flow:**
+  - Camera and gallery capture behind a `CaptureService` interface, with clear
+    states for cancel, denied permission, no camera and read failure.
+  - The scanner shows capture progress, an explanatory dialog with retry when
+    access is off, and the captured photo as the scanner background.
+  - The result screen shows the captured photo, passes it to the AI boundary and
+    opens the matching bundled recipe for each suggested dish.
+  - The AI is now a `AiService` interface with a deterministic `FakeAiService`, so
+    the whole loop works offline and is ready for the Phase 5 Worker.
 - **Phase 3 catalogue and persistence:**
   - Bundled recipe catalogue (`assets/recipes/recipes.json`, 6 project-owned
     recipes) with generated food images; every image is now a bundled asset.
@@ -54,6 +63,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   issues.
 - Fixed the failing widget test: the splash navigation timer is now cancellable and
   the suite has three widget tests plus a route-table smoke test.
+- Bottom navigation items now share the available width, so all five stay visible
+  with larger system text.
 - Recipe cards, details, onboarding, scanner, community and avatars now load bundled
   assets instead of third-party URLs; `AppImage` handles both asset and network paths
   with loading and error fallbacks.

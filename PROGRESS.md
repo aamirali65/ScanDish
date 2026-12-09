@@ -6,9 +6,9 @@
 
 Last updated: **2026-12-09**
 Current phase: **Phase 4 — Core product with mocks**
-Phase status: **todo**
-Tasks completed in this run: **27 / 40**
-Next task: **P4-01 — capture service interface (camera/gallery) with permission states**
+Phase status: **in-progress**
+Tasks completed in this run: **28 / 40**
+Next task: **P4-02 — chat uses the scanned ingredients as context**
 
 ---
 
@@ -202,6 +202,36 @@ project-owned content and local storage.
 - Phase 2 commits: `1ce4a94` (P2-01), `4442192` (P2-02), `fd87035` (P2-03 + P2-04),
   plus the audit-fix and docs commits.
 
+## 4d. Phase 4 — Core product with mocks — in progress
+
+Goal: a demoable scan → edit ingredients → results → recipe loop and a chef chat,
+all against the fake AI. No credentials.
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P4-01 | Capture service (camera/gallery) with permission states; wire the scan flow to the fake AI | done | `CaptureService` + `ImagePickerCaptureService` + `FakeCaptureService` (`image_picker` 1.2.4); `CaptureResult` maps denied/unavailable/cancelled/failed; scanner shows progress, dialogs and retry; captured photo is stored in `capturedScanProvider` and shown on the result screen; AI is now the `AiService` interface with `FakeAiService`; dishes map to real catalogue ids; 11 new tests; iOS usage strings added |
+| P4-02 | Chef chat uses the scanned ingredients as context | todo | Prefix the fake answer with the detected list; keep it inside `AiService` |
+| P4-03 | Offline and retry polish for the scan loop | todo | No network is used yet; confirm the failure copy and retry paths |
+| P4-04 | Phase gate: analyze/test/APK, docs, merge, push | todo | |
+
+### P4-01 evidence (2026-12-09)
+
+| Command | Result |
+| --- | --- |
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **33 tests, all pass** (8 capture, 3 scan flow, 5 catalogue, 3 persistence, 5 theme, 3 widget, 4 session, 2 logger) |
+| `flutter build apk --debug` | **built `app-debug.apk`** |
+| `flutter build web --release` | **√ Built build/web** |
+
+- Rendered check at 412×915: scanner shows the bundled kitchen photo, white title on
+  the top scrim, capture controls and the detected chips; the result screen shows the
+  three mapped dishes (Tuscan chicken, tomato soup, basil pasta) and match badges.
+- Found and fixed during the check: the bottom navigation overflowed after the 12 px
+  label change, so items are now `Expanded` and nav labels are back to the documented
+  11 px.
+- Not verified: a real camera/gallery pick and the OS permission dialogs. There is no
+  device or emulator here; the mapping and error paths are covered by unit tests.
+
 ---
 
 ## 5. Phase plan (approved 2026-12-04)
@@ -215,7 +245,7 @@ with interfaces, fakes, and local tooling.
 | 1 | done | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
 | 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
 | 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
-| 4 | todo | Core product with mocks | Camera/gallery capture; scan → match → recipe flow; chat with scan context; all against fake AI |
+| 4 | in-progress | Core product with mocks | Capture service done; scan → match → recipe done; chat with scan context next |
 | 5 | todo | AI Worker (local) | Worker code, validation, quota logic, mocked Gemini, `wrangler dev` tests; no deploy |
 | 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
 | 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |

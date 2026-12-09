@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import '../storage/hive_keys.dart';
+import '../storage/hive_store.dart';
+
 /// Provides a stable anonymous identifier for this installation.
 ///
 /// Scan quotas and billing identities are keyed on this value in v1 because the
@@ -10,16 +13,33 @@ abstract class DeviceIdSource {
   Future<String> deviceId();
 }
 
-/// Non-persistent implementation used before Phase 3.
+/// Persisted implementation: the id is generated once and reused after restarts
+/// so scan quotas and billing identity stay stable for this install (ADR-015).
+class StoredDeviceIdSource implements DeviceIdSource {
+  StoredDeviceIdSource(this._store);
+
+  final HiveStore _store;
+
+  @override
+  Future<String> deviceId() async {
+    final stored = _store.getString(HiveKeys.deviceId);
+    if (stored != null && stored.isNotEmpty) return stored;
+    final generated = MemoryDeviceIdSource.generateUuid();
+    await _store.setString(HiveKeys.deviceId, generated);
+    return generated;
+  }
+}
+
+/// Non-persistent implementation used by tests and as a fallback.
 class MemoryDeviceIdSource implements DeviceIdSource {
   MemoryDeviceIdSource({String? fixedId}) : _id = fixedId;
 
   String? _id;
 
   @override
-  Future<String> deviceId() async => _id ??= _generateUuid();
+  Future<String> deviceId() async => _id ??= generateUuid();
 
-  static String _generateUuid() {
+  static String generateUuid() {
     final random = Random.secure();
     final bytes = List<int>.generate(16, (_) => random.nextInt(256));
     // Set the version (4) and variant bits so the shape matches a real UUID.

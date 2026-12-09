@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
 import '../../core/config/app_router.dart';
+import '../../core/services/providers.dart';
 
 class OnboardingPageData {
   final String title;
@@ -17,14 +19,14 @@ class OnboardingPageData {
   });
 }
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentIndex = 0;
 
@@ -32,22 +34,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     OnboardingPageData(
       title: "Scan. Discover. Cook.",
       subtitle: "Turn ingredients into delicious ideas.",
-      imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuArggRy6Fn0ojQIk4fAAdbnjftXdk4cGR7ZnYRvRclO8k27AUXcT_A3kk5fWimq0ApbXhRKK4hjbLVfIQzTKApVqZufgCokHL_ne1vcJ-uGzr3783Ig0hcX-K61XJ-R-6ikG9TBeo_wFzIJN-olGVxzHnyt-LgXda5MrUc9a5_ztJ8oCJtKONGy-Ue7fQGkiVdkvlFNjTa595zw9MfGlZS0BgjGLtPhyaVXeMC2V0ZwmYl5N5h1jvfillVe4H_B5tNXGcg-7rrLNyAO",
+      imageUrl: "assets/images/scanner/fridge-ingredients.jpg",
       progress: 0.33,
     ),
     OnboardingPageData(
       title: "AI Chat Assistant",
       subtitle: "Get real-time answers from your pocket Chef.",
-      imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuARIbvWUGvMGff8tT_VevsG2OALLhZBUt0rkpwa_MdJrck3_r_t8TyGSLeur9_jTlmlOTMWia404FpsvNNkzQvIBv5FdekmKQiV5RcSi1uyRDlhHzXRsExLHuSrBVWAOrZEDrBblktt7PL7DS6yIlGJtJw8O37uaUHq_de0uku7-SJoQ8iWeGel_j65BiUpnZ-z3Fi5LU4yCcyaep--Rp18XTBGSDyScrDPhDGAiRXXZUhpeincJqyX-toq0go6AXVDJsQEJlngXJfy",
+      imageUrl: "assets/images/recipes/avocado-power-bowl.jpg",
       progress: 0.66,
     ),
     OnboardingPageData(
       title: "Social Cooking",
       subtitle: "Share your culinary triumphs with the community.",
-      imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDVKOk6dpvMzorSOvfqBh1xYcvcd_VQ71deCiQjFkee0DM_y_V72KtwPMCiEG_NXaJkCrX0WsCUlvJ0-1WgczfpWIP-wJ05fHvxVNEOfMHWbs4fl5scJf9LDdctgEQGNR0QLJU-sT-PCwuC-8Kc80q4JPOuV0n8iao3UTxwz3JCzNfvJze-iHuJhrZWrkyNtUe1n9vIytM9QRA992XVNkyOj6roL4e_g0yEZIc4ovfJQ8kNuALyWjLkrfvIxbEmkkAwZAcCg-r-TEyt",
+      imageUrl: "assets/images/recipes/chicken-biryani.jpg",
       progress: 1.0,
     ),
   ];
+
+  Future<void> _finish() async {
+    await ref.read(onboardingCompleteProvider.notifier).complete();
+    if (mounted) context.go(AppRouter.home);
+  }
 
   void _onNext() {
     if (_currentIndex < _pages.length - 1) {
@@ -56,7 +63,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.go(AppRouter.home);
+      _finish();
     }
   }
 
@@ -95,7 +102,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             right: 20,
             child: SafeArea(
               child: TextButton(
-                onPressed: () => context.go(AppRouter.home),
+                onPressed: _finish,
                 child: Text(
                   'Skip',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(

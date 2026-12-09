@@ -1,18 +1,20 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
 import '../../core/config/app_router.dart';
+import '../../core/services/providers.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _fadeAnimation;
@@ -40,9 +42,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     // A cancellable Timer is used instead of Future.delayed so the pending
     // navigation is released when the screen is disposed (and in widget tests).
     _navigationTimer = Timer(const Duration(milliseconds: 2800), () {
-      if (mounted) {
-        context.go(AppRouter.onboarding);
-      }
+      if (!mounted) return;
+      final seenOnboarding = ref.read(onboardingCompleteProvider);
+      context.go(seenOnboarding ? AppRouter.home : AppRouter.onboarding);
     });
   }
 

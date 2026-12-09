@@ -37,6 +37,18 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
     });
   }
 
+  Widget _chefAvatar({required double radius}) {
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.12),
+      child: Icon(
+        Icons.restaurant_menu,
+        size: radius,
+        color: context.appColors.primaryTeal,
+      ),
+    );
+  }
+
   Future<void> _sendMessage(String text) async {
     if (text.trim().isEmpty) return;
 
@@ -70,19 +82,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 32,
-              height: 32,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                image: DecorationImage(
-                  image: NetworkImage(
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX',
-                  ),
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
+            _chefAvatar(radius: 16),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,10 +138,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (!msg.isUser) ...[
-                        const CircleAvatar(
-                          radius: 16,
-                          backgroundImage: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX'),
-                        ),
+                        _chefAvatar(radius: 16),
                         const SizedBox(width: 10),
                       ],
                       Flexible(
@@ -182,10 +179,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
               padding: const EdgeInsets.only(left: 20.0, bottom: 12.0),
               child: Row(
                 children: [
-                  const CircleAvatar(
-                    radius: 12,
-                    backgroundImage: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX'),
-                  ),
+                  _chefAvatar(radius: 12),
                   const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),

@@ -227,14 +227,14 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             Container(
               width: 40,
               height: 40,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                image: DecorationImage(
-                  image: NetworkImage(
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX',
-                  ),
-                  fit: BoxFit.cover,
-                ),
+                color: context.appColors.primaryTeal.withValues(alpha: 0.12),
+              ),
+              child: Icon(
+                Icons.person_outline,
+                size: 22,
+                color: context.appColors.primaryTeal,
               ),
             ),
             const SizedBox(width: 12),
@@ -896,9 +896,14 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CircleAvatar(
-                  backgroundImage: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX'),
+                CircleAvatar(
                   radius: 20,
+                  backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.12),
+                  child: Icon(
+                    Icons.person_outline,
+                    size: 20,
+                    color: context.appColors.primaryTeal,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -983,8 +988,13 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                             Row(
                               children: [
                                 CircleAvatar(
-                                  backgroundImage: NetworkImage(post.creatorAvatar),
                                   radius: 22,
+                                  backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.12),
+                                  child: Icon(
+                                    Icons.person_outline,
+                                    size: 22,
+                                    color: context.appColors.primaryTeal,
+                                  ),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
@@ -1122,9 +1132,11 @@ class ProfileView extends ConsumerWidget {
                     children: [
                       CircleAvatar(
                         radius: 50,
-                        backgroundImage: NetworkImage(
-                          user?.photoUrl ??
-                              'https://lh3.googleusercontent.com/aida-public/AB6AXuDolPjIaUtDi2WQ-Q40Xdj8U7WWhqT_xqmJuQ_Ls8FDcrgJcssIqS-i0BBKE3pabSzVfIUcT51oNfpNN1h8v0TR-sV5ETINGv_KRpnBxroFFHFzT70wDrpN0vWGuQFesAAWLrwnNZcYjH5lYg5Obk9oFWhQWI_DO-8kEd02G7jjOp7mnpm7321kCO-LCA7Lueq-HBwmLMznVEs0qIirYl9Lu88DwGSX_EyEweMGhvxHLFuLsV0Bvy_dhAFpHCurzStb75cpJ44zrQIX',
+                        backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.12),
+                        child: Icon(
+                          Icons.person_outline,
+                          size: 48,
+                          color: context.appColors.primaryTeal,
                         ),
                       ),
                       if (user?.isPremium == true)

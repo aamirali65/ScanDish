@@ -55,6 +55,13 @@ Every request needs `x-device-id` (8–64 letters, digits or dashes) and
 - Quota: `DAILY_SCAN_LIMIT` (default 5) per device per UTC day, stored in KV.
   Scans and chat share this budget, so it is 5 AI calls in total. Invalid requests
   spend nothing; a failed model call is refunded. The limit is a product question.
+- Each day is a separate key (`quota:<device>:<UTC day>`) with a 48 h TTL, so the
+  count resets at UTC midnight without a cleanup job. A corrupt stored value is
+  treated as "limit reached" (fails closed).
+- Success responses include `quota: {limit, remaining, resetsAt}`. A `429` also
+  sends `Retry-After` with the seconds until the reset.
+- The read-modify-write on KV is not atomic. A parallel burst can exceed the limit
+  by a few calls; this is accepted (debt G21) until abuse appears.
 
 ## Files
 
@@ -64,5 +71,5 @@ Every request needs `x-device-id` (8–64 letters, digits or dashes) and
 - `src/mock_gemini.js` — deterministic stub model for local runs and tests.
 - `src/validate.js` — limits, body/image validation, model output validation.
 - `src/errors.js` — `AppError` and the JSON error shape.
-- `test/` — 29 tests: validation branches, quota, refund, model failure, prompt,
-  stub model and chat.
+- `test/` — 36 tests: validation branches, quota rollover and isolation, refunds,
+  model failure, prompt, stub model and chat.

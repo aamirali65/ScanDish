@@ -74,7 +74,8 @@ test('with the mock as the model the handler answers 200 and spends quota', asyn
   const body = JSON.parse(await first.text());
   assert.equal(first.status, 200);
   assert.equal(body.result.ingredients.length, 3);
-  assert.deepEqual(body.quota, { limit: 2, remaining: 1 });
+  assert.equal(body.quota.limit, 2);
+  assert.equal(body.quota.remaining, 1);
 
   const health = JSON.parse(await (await handler(new Request('https://api.test/health'))).text());
   assert.equal(health.aiConfigured, true);

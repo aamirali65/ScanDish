@@ -22,26 +22,35 @@ import {
  */
 export function createHandler({ kv, gemini, dailyLimit, now = () => new Date(), aiMode }) {
   const mode = aiMode ?? (gemini ? 'live' : 'off');
+  const TTL_SECONDS = 60 * 60 * 48;
+
+  function nextReset(day) {
+    const reset = new Date(`${day}T00:00:00.000Z`);
+    reset.setUTCDate(reset.getUTCDate() + 1);
+    return reset;
+  }
+
   async function consumeQuota(deviceId) {
     const day = now().toISOString().slice(0, 10);
     const key = `quota:${deviceId}:${day}`;
-    const used = Number(await kv.get(key)) || 0;
+    const stored = Number(await kv.get(key));
+    // A missing key starts the day at 0. A corrupt value fails closed, so bad
+    // stored data cannot hand out free calls.
+    const used = Number.isFinite(stored) && stored >= 0 ? stored : dailyLimit;
     if (used >= dailyLimit) {
-      const resetsAt = new Date(`${day}T00:00:00.000Z`);
-      resetsAt.setUTCDate(resetsAt.getUTCDate() + 1);
-      throw new AppError(
-        'QUOTA_EXCEEDED',
-        `You have used all ${dailyLimit} scans for today.`,
-        429,
-      );
+      const resetAt = nextReset(day);
+      const seconds = Math.max(Math.ceil((resetAt.getTime() - now().getTime()) / 1000), 1);
+      throw new AppError('QUOTA_EXCEEDED', `You have used all ${dailyLimit} AI calls for today.`, 429, {
+        'retry-after': String(seconds),
+      });
     }
     const next = used + 1;
-    await kv.put(key, String(next), { expirationTtl: 60 * 60 * 48 });
-    return { key, previous: used, next };
+    await kv.put(key, String(next), { expirationTtl: TTL_SECONDS });
+    return { key, previous: used, next, day };
   }
 
   async function refundQuota(quota) {
-    await kv.put(quota.key, String(quota.previous), { expirationTtl: 60 * 60 * 48 });
+    await kv.put(quota.key, String(quota.previous), { expirationTtl: TTL_SECONDS });
   }
 
   async function handleScan(request) {
@@ -71,7 +80,7 @@ export function createHandler({ kv, gemini, dailyLimit, now = () => new Date(), 
     const result = validateScanOutput(raw);
     return jsonResponse({
       result,
-      quota: quotaState(quota.next),
+      quota: quotaState(quota.next, quota.day),
     });
   }
 
@@ -99,13 +108,14 @@ export function createHandler({ kv, gemini, dailyLimit, now = () => new Date(), 
     }
 
     const reply = validateChatOutput(raw);
-    return jsonResponse({ ...reply, quota: quotaState(quota.next) });
+    return jsonResponse({ ...reply, quota: quotaState(quota.next, quota.day) });
   }
 
-  function quotaState(used) {
+  function quotaState(used, day) {
     return {
       limit: dailyLimit,
       remaining: Math.max(dailyLimit - used, 0),
+      resetsAt: nextReset(day).toISOString(),
     };
   }
 

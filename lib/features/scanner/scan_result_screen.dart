@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/config/app_router.dart';
 import '../../core/ui/section_header.dart';
 import '../../core/ui/state_views.dart';
 import '../../core/services/providers.dart';
@@ -51,6 +52,10 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
     }
   }
 
+  void _retake() {
+    context.pushReplacement(AppRouter.scanner);
+  }
+
   Future<void> _openDish(String dish) async {
     final recipeId = _result?.dishRecipeIds[dish] ?? 'tuscan-creamy-chicken';
     final recipe = await ref.read(recipeServiceProvider).getRecipeById(recipeId);
@@ -76,15 +81,51 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
           ? const LoadingState(message: 'Generating culinary matches...')
           : _hasError || _result == null
               ? ErrorState(
-                  message: 'We could not read this scan. Check your connection and try again.',
+                  message: 'We could not read this scan. Please try again.',
                   onRetry: _loadResults,
                 )
-              : SingleChildScrollView(
+              : _result!.ingredients.isEmpty
+                  ? EmptyState(
+                      icon: Icons.no_food_outlined,
+                      title: 'No ingredients found',
+                      message: 'Take a photo with more light, and keep the ingredients in view.',
+                      actionLabel: 'Take a new photo',
+                      onAction: _retake,
+                    )
+                  : SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // 0. The photo that was analysed
+                  // 0a. No capture: say clearly that this is sample content.
+                  if (ref.watch(capturedScanProvider) == null) ...[
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: context.appColors.accentOrange.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.info_outline, size: 20, color: context.appColors.textPrimary),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Sample scan. Take a photo to analyse your own ingredients.',
+                              style: TextStyle(fontSize: 12, color: context.appColors.textPrimary),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: _retake,
+                            child: const Text('Take photo'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                  ],
+
+                  // 0b. The photo that was analysed
                   if (ref.watch(capturedScanProvider) != null) ...[
                     ClipRRect(
                       borderRadius: BorderRadius.circular(20),

@@ -5,10 +5,10 @@
 > marked `done`.
 
 Last updated: **2026-12-09**
-Current phase: **Phase 4 — Core product with mocks**
-Phase status: **in-progress**
-Tasks completed in this run: **29 / 40**
-Next task: **P4-03 — offline and retry polish for the scan loop**
+Current phase: **Phase 5 — AI Worker (local)**
+Phase status: **todo**
+Tasks completed in this run: **31 / 40**
+Next task: **P5-01 — create `backend/` Worker skeleton with request validation**
 
 ---
 
@@ -211,8 +211,26 @@ all against the fake AI. No credentials.
 | --- | --- | --- | --- |
 | P4-01 | Capture service (camera/gallery) with permission states; wire the scan flow to the fake AI | done | `CaptureService` + `ImagePickerCaptureService` + `FakeCaptureService` (`image_picker` 1.2.4); `CaptureResult` maps denied/unavailable/cancelled/failed; scanner shows progress, dialogs and retry; captured photo is stored in `capturedScanProvider` and shown on the result screen; AI is now the `AiService` interface with `FakeAiService`; dishes map to real catalogue ids; 11 new tests; iOS usage strings added |
 | P4-02 | Chef chat uses the scanned ingredients as context | done | `AiService.getChefResponse` takes `ingredients`; `FakeAiService` starts the answer with "I can see X, Y and Z from your scan." and omits it when the list is empty; `ChatNotifier` passes `detectedIngredientsProvider` and stores the trimmed answer; `test/chat_context_test.dart` (5 tests) covers the text and the notifier wiring |
-| P4-03 | Offline and retry polish for the scan loop | todo | No network is used yet; confirm the failure copy and retry paths |
-| P4-04 | Phase gate: analyze/test/APK, docs, merge, push | todo | |
+| P4-03 | Offline and retry polish for the scan loop | done | Scan result: honest sample-scan banner with a "Take photo" action, retry on error, empty state for no detected ingredients; scanner: retry action on a failed capture, "Use gallery" fallback when no camera, stale "analyzing" label cleared; 4 new widget tests (`test/scan_result_states_test.dart`) |
+| P4-04 | Phase gate: analyze/test/APK, docs, merge, push | done | See "P4 gate evidence" below |
+
+### P4 gate evidence (2026-12-09, Flutter 3.47.9)
+
+| Command | Result |
+| --- | --- |
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **42 tests, all pass** (4 new scan-result state tests) |
+| `flutter build apk --debug` | **built `app-debug.apk`** |
+| `flutter build web --release` | **√ Built build/web** |
+
+- The scan loop now covers: capture success, cancel, denied permission, no camera,
+  read failure, AI failure with retry, empty AI result, and sample content without a
+  photo. All of these except the real OS permission dialog have a test.
+- The browser preview refused two attempts in this session, so the new sample banner
+  and empty state were **not** viewed in a render. They are covered by widget tests
+  that pump the real screen and assert the visible text and the retry behaviour.
+- Phase 4 closes **G4 (capture)**. Remaining for Phase 5: Worker, KV quota and the
+  real AI path behind `AiService`.
 
 ### P4-02 evidence (2026-12-09)
 
@@ -257,7 +275,7 @@ with interfaces, fakes, and local tooling.
 | 1 | done | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
 | 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
 | 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
-| 4 | in-progress | Core product with mocks | Capture service done; scan → match → recipe done; chat with scan context next |
+| 4 | done | Core product with mocks | Capture, permission states, scan → match → recipe, chat with scan context, retry and empty states |
 | 5 | todo | AI Worker (local) | Worker code, validation, quota logic, mocked Gemini, `wrangler dev` tests; no deploy |
 | 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
 | 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
@@ -318,8 +336,8 @@ Tracked in `ARCHITECTURE.md` §10. Phase 1 closes: G1 (test), G9 (INTERNET),
 G10 (application id/label), G12 (deprecations), G16 (brand), G17 (unused deps).
 Phase 2 closes: G11 (dark mode), G18 (states). G19 (responsive) is **partly closed**:
 image fallbacks, cards and lists adapt, but the scanner still uses absolute positions.
-Phase 3 closes: **G2 (persistence), G13 (images)**. Phase 4–6 close: G3–G8, G14 and
-the rest of G19. Phase 8 closes: G15.
+Phase 3 closes: **G2 (persistence), G13 (images)**. Phase 4 closes **G4 (capture)**.
+Phase 5–6 close: G3, G5–G8, G14 and the rest of G19. Phase 8 closes: G15.
 
 ---
 

@@ -258,7 +258,7 @@ commit (owner decision B1(4)).
 | --- | --- | --- | --- |
 | G1 | Failing widget test (pending timers) | CI cannot gate merges | 1 |
 | G2 | ~~No persistence~~ | Closed in P3-02: Hive stores favourites, custom recipes, settings, chat, theme, onboarding flag, device id | 3 |
-| G3 | Services are mocks behind interfaces | `AiService` + `FakeAiService` done (P4-01); Worker in Phase 5 | 5–6 (interfaces), 8 (live) |
+| G3 | Services are mocks behind interfaces | `AiService` + `FakeAiService` done (P4-01/02); chat sends the detected ingredients as context; Worker in Phase 5 | 5–6 (interfaces), 8 (live) |
 | G4 | ~~No camera / image picker~~ | Closed in P4-01: `CaptureService` with permission states | 4 |
 | G5 | No Cloudflare Worker / Gemini proxy | AI unavailable; key security unresolved | 5 (build), 8 (deploy) |
 | G6 | No account system | Intentional: v1 is anonymous-only (ADR-015) | resolved by design |

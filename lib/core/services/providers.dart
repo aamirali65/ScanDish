@@ -208,8 +208,13 @@ class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
     state = AsyncValue.data(updatedMessages);
 
     try {
-      final responseText = await _aiService.getChefResponse(text);
-      final aiMsg = ChatMessage(text: responseText, isUser: false, timestamp: DateTime.now());
+      final ingredients = ref.read(detectedIngredientsProvider);
+      final responseText = await _aiService.getChefResponse(text, ingredients: ingredients);
+      final aiMsg = ChatMessage(
+        text: responseText.trim(),
+        isUser: false,
+        timestamp: DateTime.now(),
+      );
       final next = [...updatedMessages, aiMsg];
       state = AsyncValue.data(next);
       await _persist(next);

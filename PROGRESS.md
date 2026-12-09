@@ -7,8 +7,8 @@
 Last updated: **2026-12-09**
 Current phase: **Phase 4 — Core product with mocks**
 Phase status: **in-progress**
-Tasks completed in this run: **28 / 40**
-Next task: **P4-02 — chat uses the scanned ingredients as context**
+Tasks completed in this run: **29 / 40**
+Next task: **P4-03 — offline and retry polish for the scan loop**
 
 ---
 
@@ -210,9 +210,21 @@ all against the fake AI. No credentials.
 | ID | Task | Status | Notes |
 | --- | --- | --- | --- |
 | P4-01 | Capture service (camera/gallery) with permission states; wire the scan flow to the fake AI | done | `CaptureService` + `ImagePickerCaptureService` + `FakeCaptureService` (`image_picker` 1.2.4); `CaptureResult` maps denied/unavailable/cancelled/failed; scanner shows progress, dialogs and retry; captured photo is stored in `capturedScanProvider` and shown on the result screen; AI is now the `AiService` interface with `FakeAiService`; dishes map to real catalogue ids; 11 new tests; iOS usage strings added |
-| P4-02 | Chef chat uses the scanned ingredients as context | todo | Prefix the fake answer with the detected list; keep it inside `AiService` |
+| P4-02 | Chef chat uses the scanned ingredients as context | done | `AiService.getChefResponse` takes `ingredients`; `FakeAiService` starts the answer with "I can see X, Y and Z from your scan." and omits it when the list is empty; `ChatNotifier` passes `detectedIngredientsProvider` and stores the trimmed answer; `test/chat_context_test.dart` (5 tests) covers the text and the notifier wiring |
 | P4-03 | Offline and retry polish for the scan loop | todo | No network is used yet; confirm the failure copy and retry paths |
 | P4-04 | Phase gate: analyze/test/APK, docs, merge, push | todo | |
+
+### P4-02 evidence (2026-12-09)
+
+| Command | Result |
+| --- | --- |
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **38 tests, all pass** (5 new chat-context tests) |
+
+- The chat answer now reads back the detected list, for example: "I can see Roma
+  Tomato, Fresh Basil and Garlic from your scan. ...".
+- Verified by unit tests and a `ProviderContainer` wiring test. I did not type into
+  the chat UI, because Flutter web canvas input is not scriptable here.
 
 ### P4-01 evidence (2026-12-09)
 

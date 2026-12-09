@@ -4,11 +4,11 @@
 > after every completed task. Never restart from the beginning; never repeat a task
 > marked `done`.
 
-Last updated: **2026-12-05**
-Current phase: **Phase 1 — Foundation & Tooling**
-Phase status: **done**
-Tasks completed in this run: **17 / 40**
-Next task: **Phase 2 — UI system & dark mode (first task P2-01)**
+Last updated: **2026-12-09**
+Current phase: **Phase 2 — UI System & Dark Mode**
+Phase status: **in-progress**
+Tasks completed in this run: **24 / 40**
+Next task: **Phase 3, P3-01 — bundle licensed recipe catalogue**
 
 ---
 
@@ -137,6 +137,40 @@ builds; app opens as ScanDish with no login; docs updated; `develop` pushed.
 
 ---
 
+## 4b. Phase 2 — UI System & Dark Mode — in progress
+
+Goal: extract the design system, add dark mode, complete async and
+accessibility states, without changing the approved visual identity.
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P2-01 | Branch + shared components: extract repeated patterns (section header, pill chip, stat tile) into `lib/core/ui/` | done | `SectionHeader`, `PillChip`, `StatTile`; home/scan/settings/recipe screens refactored; analyze clean, 9 tests pass; commit `1ce4a94` |
+| P2-02 | Dark theme: `AppTheme.darkTheme`, `themeMode` provider, settings toggle, contrast checks | done | `AppColors` ThemeExtension (light + warm charcoal dark); `context.appColors` used in all screens; `themeModeProvider` + Settings → Appearance segmented control; `test/dark_theme_test.dart` (5 tests) checks ≥4.5:1; analyze clean, 14 tests pass; commit `4442192` |
+| P2-03 | Loading / empty / error / offline states on all async screens | done | `lib/core/ui/state_views.dart` (`LoadingState`, `EmptyState`, `ErrorState`, `AppImage`); wired into home trending/recommended/discover/community, scan result (try/catch + retry), AI chat; image fallbacks cover offline; analyze clean, 14 tests pass |
+| P2-04 | Accessibility: semantic labels on icon-only controls, 48 dp targets, 12 px metadata floor, textScaler | done (textScaler partial) | 12 px metadata floor applied (21 sites); 19 tooltips on icon-only buttons; `Semantics` on bottom nav + scanner flash/shutter/gallery; 48 dp favourite targets; textScaler on scanner still uses absolute positions (recorded risk) |
+| P2-05 | Impeccable skill audit on rendered screens; fix findings | done | Impeccable skill is **not installed** in this workspace (checked `.claude/`, `.agents/`, `.freebuff/`); audit done against `DESIGN.md` on rendered web screens at 412×915. Findings fixed: dark filled-button text/icon used `onPrimary` (was white on light teal), amber tag switched to `accentOrange` in dark, trending card height reduced, scroll padding added so the chat button does not cover the last row, `errorBuilder` on onboarding image. Home verified in light and dark; onboarding verified in light |
+| P2-06 | Phase gate: analyze/test/APK, docs, merge `feature/2-ui-system` → `develop`, push | done | See "Phase 2 gate evidence" below |
+
+### Phase 2 gate evidence (2026-12-09, Flutter 3.47.9)
+
+| Command | Result |
+| --- | --- |
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **14 tests, all pass** (5 dark-theme/contrast, 3 widget, 4 session, 2 logger) |
+| `flutter build apk --debug` | **√ Built build/app/outputs/flutter-apk/app-debug.apk** (49 s) |
+| `flutter build web --release` | **√ Built build/web** (used for the rendered audit) |
+
+- Rendered inspection: home screen at 412×915 in light and dark theme; onboarding in
+  light theme. Dark theme, appearance control, shared state views and the fixed
+  button contrast are visible in those renders.
+- Not verified interactively: Settings → Appearance segment tap and the scanner
+  control semantics (Flutter web canvas does not expose them to the a11y tree here).
+  They are covered by analyzer plus code review only.
+- Phase 2 commits: `1ce4a94` (P2-01), `4442192` (P2-02), `fd87035` (P2-03 + P2-04),
+  plus the audit-fix and docs commits.
+
+---
+
 ## 5. Phase plan (approved 2026-12-04)
 
 Credential-dependent activation is deliberately last. Phases 1–7 must be completable
@@ -146,7 +180,7 @@ with interfaces, fakes, and local tooling.
 | --- | --- | --- | --- |
 | 0 | done | Audit & docs | Documentation committed, branches pushed, baseline recorded |
 | 1 | done | Foundation & tooling | Green tests; ScanDish identity; Android network/id; config; anonymous session; logging; clean deps |
-| 2 | todo | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; Impeccable audit |
+| 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
 | 3 | todo | Catalogue & persistence | Licensed bundled recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | todo | Core product with mocks | Camera/gallery capture; scan → match → recipe flow; chat with scan context; all against fake AI |
 | 5 | todo | AI Worker (local) | Worker code, validation, quota logic, mocked Gemini, `wrangler dev` tests; no deploy |
@@ -207,8 +241,10 @@ with interfaces, fakes, and local tooling.
 
 Tracked in `ARCHITECTURE.md` §10. Phase 1 closes: G1 (test), G9 (INTERNET),
 G10 (application id/label), G12 (deprecations), G16 (brand), G17 (unused deps).
-Phase 2 closes: G11 (dark mode), G18 (states), G19 (responsive). Phase 3 closes:
-G2 (persistence), G13 (images). Phase 4–6 close: G3–G8, G14. Phase 8 closes: G15.
+Phase 2 closes: G11 (dark mode), G18 (states). G19 (responsive) is **partly closed**:
+image fallbacks, cards and lists adapt, but the scanner still uses absolute positions.
+Phase 3 closes: G2 (persistence), G13 (images), the rest of G19. Phase 4–6 close:
+G3–G8, G14. Phase 8 closes: G15.
 
 ---
 

@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/state_views.dart';
+import '../../core/ui/stat_tile.dart';
 import '../../core/services/recipe_service.dart';
 import '../../core/services/providers.dart';
 
@@ -107,8 +109,8 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator(color: AppTheme.primaryTeal)),
+      return Scaffold(
+        body: Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal)),
       );
     }
 
@@ -122,7 +124,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
     final recipe = _recipe!;
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,8 +135,8 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                 SizedBox(
                   height: 320,
                   width: double.infinity,
-                  child: Image.network(
-                    recipe.imageUrl,
+                  child: AppImage(
+                    url: recipe.imageUrl,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -161,6 +163,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                       CircleAvatar(
                         backgroundColor: Colors.black26,
                         child: IconButton(
+                          tooltip: 'Go back',
                           icon: const Icon(Icons.arrow_back, color: Colors.white),
                           onPressed: () => context.pop(),
                         ),
@@ -168,9 +171,10 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                       CircleAvatar(
                         backgroundColor: Colors.black26,
                         child: IconButton(
+                          tooltip: recipe.isFavorited ? 'Remove from favourites' : 'Save recipe',
                           icon: Icon(
                             recipe.isFavorited ? Icons.favorite : Icons.favorite_border,
-                            color: recipe.isFavorited ? AppTheme.softRed : Colors.white,
+                            color: recipe.isFavorited ? context.appColors.softRed : Colors.white,
                           ),
                           onPressed: () async {
                             await ref.read(recipeServiceProvider).toggleFavorite(recipe.id);
@@ -197,13 +201,13 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                             margin: const EdgeInsets.only(right: 8),
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppTheme.primaryTeal.withValues(alpha: 0.85),
+                              color: context.appColors.primaryTeal.withValues(alpha: 0.85),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
                               tag,
                               style: GoogleFonts.nunito(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
                               ),
@@ -246,16 +250,16 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: AppTheme.accentOrange.withValues(alpha: 0.08),
+                      color: context.appColors.accentOrange.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppTheme.accentOrange.withValues(alpha: 0.3), width: 1.5),
+                      border: Border.all(color: context.appColors.accentOrange.withValues(alpha: 0.3), width: 1.5),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            const Icon(Icons.lightbulb, color: AppTheme.accentOrange, size: 22),
+                            Icon(Icons.lightbulb, color: context.appColors.accentOrange, size: 22),
                             const SizedBox(width: 8),
                             Text(
                               "Chef's Professional Insight",
@@ -298,8 +302,8 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                       children: recipe.tools.map((tool) {
                         return Chip(
                           label: Text(tool),
-                          backgroundColor: AppTheme.surfaceContainerLow,
-                          labelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                          backgroundColor: context.appColors.surfaceContainerLow,
+                          labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           side: BorderSide.none,
                         );
@@ -320,7 +324,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppTheme.surfaceContainerLowest,
+                      color: context.appColors.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Column(
@@ -330,9 +334,9 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Padding(
+                              Padding(
                                 padding: EdgeInsets.only(top: 4.0),
-                                child: Icon(Icons.radio_button_checked, color: AppTheme.primaryTealContainer, size: 14),
+                                child: Icon(Icons.radio_button_checked, color: context.appColors.primaryTealContainer, size: 14),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -374,7 +378,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                         margin: const EdgeInsets.only(bottom: 20),
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: AppTheme.surfaceContainerLowest,
+                          color: context.appColors.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Column(
@@ -384,7 +388,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                               children: [
                                 CircleAvatar(
                                   radius: 14,
-                                  backgroundColor: AppTheme.primaryTeal,
+                                  backgroundColor: context.appColors.primaryTeal,
                                   child: Text(
                                     step.number.toString(),
                                     style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
@@ -407,7 +411,7 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                               step.description,
                               style: GoogleFonts.nunito(
                                 fontSize: 13,
-                                color: AppTheme.textSecondary,
+                                color: context.appColors.textSecondary,
                                 height: 1.5,
                               ),
                             ),
@@ -418,28 +422,30 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.surfaceContainerLow,
+                                  color: context.appColors.surfaceContainerLow,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Row(
                                   children: [
-                                    const Icon(Icons.timer_outlined, color: AppTheme.primaryTeal),
+                                    Icon(Icons.timer_outlined, color: context.appColors.primaryTeal),
                                     const SizedBox(width: 12),
                                     Text(
                                       _formatTime(_secondsLeft),
                                       style: GoogleFonts.nunito(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w800,
-                                        color: AppTheme.textPrimary,
+                                        color: context.appColors.textPrimary,
                                       ),
                                     ),
                                     const Spacer(),
                                     IconButton(
-                                      icon: Icon(_isTimerRunning ? Icons.pause_circle : Icons.play_circle, color: AppTheme.primaryTeal, size: 28),
+                                      tooltip: _isTimerRunning ? 'Pause timer' : 'Start timer',
+                                      icon: Icon(_isTimerRunning ? Icons.pause_circle : Icons.play_circle, color: context.appColors.primaryTeal, size: 28),
                                       onPressed: _toggleTimer,
                                     ),
                                     IconButton(
-                                      icon: const Icon(Icons.replay, color: AppTheme.textSecondary, size: 24),
+                                      tooltip: 'Reset timer',
+                                      icon: Icon(Icons.replay, color: context.appColors.textSecondary, size: 24),
                                       onPressed: _resetTimer,
                                     ),
                                   ],
@@ -462,34 +468,11 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
   }
 
   Widget _buildStatTile(IconData icon, String value, String label) {
-    return Container(
+    return StatTile(
+      icon: icon,
+      value: value,
+      label: label,
       width: (MediaQuery.of(context).size.width - 64) / 3,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        children: [
-          Icon(icon, color: AppTheme.primaryTeal, size: 22),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: GoogleFonts.nunito(
-              fontWeight: FontWeight.w700,
-              fontSize: 12,
-              color: AppTheme.textPrimary,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
     );
   }
 }

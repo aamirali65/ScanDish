@@ -65,7 +65,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final page = _pages[_currentIndex];
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       body: Stack(
         children: [
           // 1. Global progress bar matching Style Guidance: 6px Warm Orange bar at viewport top
@@ -77,12 +77,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               bottom: false,
               child: Container(
                 height: 6.0,
-                color: AppTheme.surfaceContainerHigh,
+                color: context.appColors.surfaceContainerHigh,
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
                   widthFactor: page.progress,
                   child: Container(
-                    color: AppTheme.accentOrange,
+                    color: context.appColors.accentOrange,
                   ),
                 ),
               ),
@@ -99,7 +99,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Text(
                   'Skip',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: AppTheme.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
               ),
@@ -129,7 +129,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         width: double.infinity,
                         constraints: const BoxConstraints(maxWidth: 400),
                         decoration: BoxDecoration(
-                          color: AppTheme.surfaceContainerLowest,
+                          color: context.appColors.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                           boxShadow: [
                             BoxShadow(
@@ -148,9 +148,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           loadingBuilder: (context, child, progress) {
                             if (progress == null) return child;
                             return Container(
-                              color: AppTheme.surfaceContainerLow,
-                              child: const Center(
-                                child: CircularProgressIndicator(color: AppTheme.primaryTeal),
+                              color: context.appColors.surfaceContainerLow,
+                              child: Center(
+                                child: CircularProgressIndicator(color: context.appColors.primaryTeal),
+                              ),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              color: context.appColors.surfaceContainerLow,
+                              child: Center(
+                                child: Icon(
+                                  Icons.photo_outlined,
+                                  color: context.appColors.outlineVariant,
+                                  size: 40,
+                                ),
                               ),
                             );
                           },
@@ -172,7 +184,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Container(
               padding: const EdgeInsets.fromLTRB(20, 48, 20, 40),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceContainerLowest,
+                color: context.appColors.surfaceContainerLowest,
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
                 boxShadow: [
                   BoxShadow(
@@ -198,7 +210,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: isActive ? 32 : 8,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: isActive ? AppTheme.primaryTeal : AppTheme.surfaceContainerHigh,
+                            color: isActive ? context.appColors.primaryTeal : context.appColors.surfaceContainerHigh,
                             borderRadius: BorderRadius.circular(999),
                           ),
                         );
@@ -224,7 +236,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           Text(
                             page.subtitle,
                             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: AppTheme.textSecondary,
+                              color: context.appColors.textSecondary,
                               fontSize: 18,
                             ),
                             textAlign: TextAlign.center,
@@ -238,8 +250,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     ElevatedButton(
                       onPressed: _onNext,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppTheme.primaryTeal,
-                        shadowColor: AppTheme.primaryTeal.withValues(alpha: 0.25),
+                        backgroundColor: context.appColors.primaryTeal,
+                        shadowColor: context.appColors.primaryTeal.withValues(alpha: 0.25),
                         elevation: 10,
                       ),
                       child: Text(_currentIndex == _pages.length - 1 ? 'Get Started' : 'Next'),

@@ -59,8 +59,33 @@ Observed contrast (light theme):
 - 10–11 px secondary labels are below comfortable mobile reading size even when
   contrast passes.
 
-Dark mode does not exist yet. When added, keep the same hue relationships and verify
-contrast rather than inverting values mechanically.
+### Dark theme tokens (Phase 2, as built)
+
+Implemented as `AppColors` (`ThemeExtension`) in `lib/core/config/app_theme.dart`.
+All widgets read `context.appColors.<token>`, so one token name resolves per theme.
+Dark values keep the light hue relationships (warm neutrals, teal brand, amber accent)
+and lift surfaces as they rise instead of inverting.
+
+| Token | Dark hex | Usage |
+| --- | --- | --- |
+| `primaryTeal` | `#7ADCE2` | Actions, active nav, links, app-bar titles |
+| `primaryTealContainer` | `#2FC2CE` | Confirmation icons, highlights |
+| `onPrimary` | `#00363A` | Text/icons on teal fills |
+| `background` / `surface` | `#151110` | Scaffold and app bar |
+| `surfaceContainerLow` | `#211C1B` | Inputs, inset tiles |
+| `surfaceContainerLowest` | `#292322` | Cards, sheets, raised surfaces |
+| `surfaceContainerHigh` | `#352E2D` | Dividers, inactive track |
+| `textPrimary` | `#F4EFEA` | Headings and body |
+| `textSecondary` | `#B5ACA6` | Supporting copy |
+| `outline` / `outlineVariant` | `#8C9698` / `#4B5354` | Borders, hairlines |
+| `accentOrange` | `#FFC46B` | Chef insight, premium, timer |
+| `softRed` | `#FF8F8F` | Favourites, destructive actions |
+
+Verified contrast (`test/dark_theme_test.dart`): body text ≥ 7:1, secondary text and
+Brand teal ≥ 4.5:1 on every dark surface, `onPrimary` on teal ≥ 4.5:1.
+
+Theme selection lives in `themeModeProvider` (System / Light / Dark) and is exposed in
+Settings → Appearance. The choice is session-scoped until Hive persistence (Phase 3).
 
 ---
 
@@ -241,28 +266,31 @@ Rules: motion explains state change, never blocks input, and respects
 
 | State | Current | Required |
 | --- | --- | --- |
-| Loading | Spinner on most async screens | Skeleton/shimmer for lists; keep spinner for actions |
-| Empty | Discover "No recipes found", notifications empty | Add empty states to community, favorites, scans, chat |
-| Error | Auth inline; chat fake fallback | Explicit retry + human-readable message everywhere |
-| Offline | None | Banner + cached content for catalogue/favorites |
+| Loading | `LoadingState` (spinner + message) on home rows, discover, community, scan results, chat | Skeleton/shimmer for lists in Phase 3/4; keep spinner for actions |
+| Empty | `EmptyState` on discover (with clear-filters action), trending, recommendations, community, chat | Persisted favourites/scans also get empty copy |
+| Error | `ErrorState` with retry on home rows, discover, community, scan results, chat | Real Worker error codes map into these views in Phase 5 |
+| Offline | `AppImage` placeholder on image failure; error copy asks the user to check the connection | Cached catalogue + offline banner in Phase 3 |
 | Disabled | Buttons during submit | Ensure contrast and semantics |
 | Success | Dialogs/snackbars | Keep, standardize |
+
+Shared state widgets live in `lib/core/ui/state_views.dart`.
 
 ---
 
 ## 11. Accessibility findings (Phase 0)
 
-- Many small labels are 10–11 px; raise the floor to 12 px for metadata.
-- Custom `GestureDetector` nav items and the scanner shutter lack semantic labels,
-  button roles, and focus handling.
-- The scanner uses absolute positions tied to screen height; large text and small
-  screens can collide.
-- Amber text on light surfaces fails contrast; keep amber as a fill/accent.
-- No dark theme, so system dark mode users get a bright app.
-- No reduced-motion handling.
-- Forms rely on hint text instead of persistent labels in several places.
+- **Fixed in Phase 2:** metadata floor is now 12 px (21 sites raised); icon-only
+  buttons carry tooltips/`Semantics`; bottom navigation and the scanner flash,
+  shutter and gallery controls have button roles and labels; favourite targets are
+  48 dp; dark theme exists with tested contrast.
+- **Still open:** the scanner uses absolute positions tied to screen height, so very
+  large text on short screens can still collide (Phase 4 with real capture UI).
+- **Still open:** amber as text on light surfaces stays prohibited; use it as a fill
+  or icon with dark text.
+- **Still open:** no reduced-motion handling; no persistent form labels in a few
+  forms.
 
-These are scoped fixes, not a redesign. Load the Impeccable skill for the UI phase.
+These are scoped fixes, not a redesign.
 
 ---
 

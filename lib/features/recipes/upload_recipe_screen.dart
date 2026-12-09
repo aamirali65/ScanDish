@@ -135,11 +135,12 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: const Text('Upload Recipe'),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppTheme.primaryTeal),
+          tooltip: 'Go back',
+          icon: Icon(Icons.arrow_back, color: context.appColors.primaryTeal),
           onPressed: () => context.pop(),
         ),
       ),
@@ -155,21 +156,21 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                 width: double.infinity,
                 height: 180,
                 decoration: BoxDecoration(
-                  color: AppTheme.surfaceContainerLow,
+                  color: context.appColors.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                  border: Border.all(color: AppTheme.outlineVariant, style: BorderStyle.solid),
+                  border: Border.all(color: context.appColors.outlineVariant, style: BorderStyle.solid),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.add_a_photo_outlined, color: AppTheme.primaryTeal, size: 36),
+                    Icon(Icons.add_a_photo_outlined, color: context.appColors.primaryTeal, size: 36),
                     const SizedBox(height: 8),
                     Text(
                       'Upload cover photo',
                       style: GoogleFonts.nunito(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: AppTheme.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                   ],
@@ -189,7 +190,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                   labelText: 'Recipe Title',
                   hintText: 'e.g. Creamy Marinara Pasta',
                   filled: true,
-                  fillColor: AppTheme.surfaceContainerLow,
+                  fillColor: context.appColors.surfaceContainerLow,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 18,
@@ -216,7 +217,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                   hintText: 'Write a short recipe description...',
                   alignLabelWithHint: true,
                   filled: true,
-                  fillColor: AppTheme.surfaceContainerLow,
+                  fillColor: context.appColors.surfaceContainerLow,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 18,
@@ -249,7 +250,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                         labelText: 'Cooking Time',
                         hintText: '20 min',
                         filled: true,
-                        fillColor: AppTheme.surfaceContainerLow,
+                        fillColor: context.appColors.surfaceContainerLow,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 18,
@@ -277,7 +278,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                       padding:
                       const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
-                        color: AppTheme.surfaceContainerLow,
+                        color: context.appColors.surfaceContainerLow,
                         borderRadius:
                         BorderRadius.circular(
                             AppTheme.buttonRadius),
@@ -319,7 +320,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                         labelText: 'Calories',
                         hintText: '250',
                         filled: true,
-                        fillColor: AppTheme.surfaceContainerLow,
+                        fillColor: context.appColors.surfaceContainerLow,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 18,
@@ -370,8 +371,9 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                   ),
                   const SizedBox(width: 12),
                   CircleAvatar(
-                    backgroundColor: AppTheme.primaryTeal,
+                    backgroundColor: context.appColors.primaryTeal,
                     child: IconButton(
+                      tooltip: 'Add ingredient',
                       icon: const Icon(Icons.add, color: Colors.white),
                       onPressed: _addIngredient,
                     ),
@@ -384,16 +386,17 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.surfaceContainerLowest,
+                    color: context.appColors.surfaceContainerLowest,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
                     children: _ingredients.map((ing) {
                       return ListTile(
-                        leading: const Icon(Icons.check, color: AppTheme.primaryTeal, size: 18),
+                        leading: Icon(Icons.check, color: context.appColors.primaryTeal, size: 18),
                         title: Text(ing, style: const TextStyle(fontSize: 14)),
                         trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline, color: AppTheme.softRed),
+                          tooltip: 'Remove item',
+                          icon: Icon(Icons.delete_outline, color: context.appColors.softRed),
                           onPressed: () {
                             setState(() {
                               _ingredients.remove(ing);
@@ -415,7 +418,7 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppTheme.surfaceContainerLowest,
+                  color: context.appColors.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -453,13 +456,14 @@ class _UploadRecipeScreenState extends ConsumerState<UploadRecipeScreen> {
                       child: ListTile(
                         leading: CircleAvatar(
                           radius: 12,
-                          backgroundColor: AppTheme.primaryTeal,
-                          child: Text(step.number.toString(), style: const TextStyle(color: Colors.white, fontSize: 10)),
+                          backgroundColor: context.appColors.primaryTeal,
+                          child: Text(step.number.toString(), style: const TextStyle(color: Colors.white, fontSize: 12)),
                         ),
                         title: Text(step.title, style: const TextStyle(fontWeight: FontWeight.bold)),
                         subtitle: Text(step.description, maxLines: 2, overflow: TextOverflow.ellipsis),
                         trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline, color: AppTheme.softRed),
+                          tooltip: 'Remove item',
+                          icon: Icon(Icons.delete_outline, color: context.appColors.softRed),
                           onPressed: () {
                             setState(() {
                               _steps.removeAt(index);

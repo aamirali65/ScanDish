@@ -4,6 +4,7 @@ import 'core/config/app_theme.dart';
 import 'core/config/app_router.dart';
 import 'core/logging/app_logger.dart';
 import 'core/logging/crash_reporter.dart';
+import 'core/services/providers.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,15 +30,17 @@ void main() {
   );
 }
 
-class ScanDishApp extends StatelessWidget {
+class ScanDishApp extends ConsumerWidget {
   const ScanDishApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: 'ScanDish',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ref.watch(themeModeProvider),
       routerConfig: AppRouter.router,
     );
   }

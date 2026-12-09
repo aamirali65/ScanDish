@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'session_service.dart';
 import 'device_id_source.dart';
@@ -80,6 +81,21 @@ class CurrentTabNotifier extends Notifier<int> {
 
 final currentTabProvider = NotifierProvider<CurrentTabNotifier, int>(() {
   return CurrentTabNotifier();
+});
+
+/// App-wide theme selection. Persistence lands with the Hive layer (Phase 3);
+/// until then the choice lasts for the session and defaults to the system mode.
+class ThemeModeNotifier extends Notifier<ThemeMode> {
+  @override
+  ThemeMode build() => ThemeMode.system;
+
+  void setMode(ThemeMode mode) {
+    state = mode;
+  }
+}
+
+final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(() {
+  return ThemeModeNotifier();
 });
 
 // Chat State Provider using AsyncNotifier

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
+// Remove this
+// import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/pill_chip.dart';
 import '../../core/services/providers.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -24,11 +26,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final user = ref.watch(currentUserProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: const Text('Settings'),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppTheme.primaryTeal),
+          tooltip: 'Go back',
+          icon: Icon(Icons.arrow_back, color: context.appColors.primaryTeal),
           onPressed: () => context.pop(),
         ),
       ),
@@ -46,7 +49,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceContainerLowest,
+                color: context.appColors.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
@@ -64,7 +67,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(user?.displayName ?? 'Chef', style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(user?.anonymousLabel ?? 'Anonymous device', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                        Text(user?.anonymousLabel ?? 'Anonymous device', style: TextStyle(color: context.appColors.textSecondary, fontSize: 12)),
                       ],
                     ),
                   ),
@@ -82,7 +85,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceContainerLowest,
+                color: context.appColors.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: DropdownButtonHideUnderline(
@@ -117,25 +120,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               spacing: 10,
               children: _allergies.map((allergy) {
                 final isSelected = _selectedAllergies.contains(allergy);
-                return ChoiceChip(
-                  label: Text(allergy),
-                  selected: isSelected,
-                  onSelected: (selected) {
+                return PillChip(
+                  label: allergy,
+                  isSelected: isSelected,
+                  unselectedColor: context.appColors.surfaceContainerLowest,
+                  selectedFill: context.appColors.primaryTeal.withValues(alpha: 0.15),
+                  onTap: () {
                     setState(() {
-                      if (selected) {
-                        _selectedAllergies.add(allergy);
-                      } else {
+                      if (isSelected) {
                         _selectedAllergies.remove(allergy);
+                      } else {
+                        _selectedAllergies.add(allergy);
                       }
                     });
                   },
-                  selectedColor: AppTheme.primaryTeal.withValues(alpha: 0.15),
-                  backgroundColor: AppTheme.surfaceContainerLowest,
-                  labelStyle: GoogleFonts.nunito(
-                    color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
-                  ),
                 );
               }).toList(),
             ),
@@ -149,16 +147,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const SizedBox(height: 10),
             Container(
               decoration: BoxDecoration(
-                color: AppTheme.surfaceContainerLowest,
+                color: context.appColors.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
                 children: [
                   SwitchListTile(
                     title: const Text('Push Notifications', style: TextStyle(fontSize: 14)),
-                    subtitle: const Text('Updates about trending recipes', style: TextStyle(fontSize: 11)),
+                    subtitle: const Text('Updates about trending recipes', style: TextStyle(fontSize: 12)),
                     value: _pushNotifications,
-                    activeThumbColor: AppTheme.primaryTeal,
+                    activeThumbColor: context.appColors.primaryTeal,
                     onChanged: (val) {
                       setState(() {
                         _pushNotifications = val;
@@ -168,9 +166,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   const Divider(height: 1, indent: 16),
                   SwitchListTile(
                     title: const Text('Email Alerts', style: TextStyle(fontSize: 14)),
-                    subtitle: const Text('Weekly meal planning insights', style: TextStyle(fontSize: 11)),
+                    subtitle: const Text('Weekly meal planning insights', style: TextStyle(fontSize: 12)),
                     value: _emailAlerts,
-                    activeThumbColor: AppTheme.primaryTeal,
+                    activeThumbColor: context.appColors.primaryTeal,
                     onChanged: (val) {
                       setState(() {
                         _emailAlerts = val;
@@ -178,6 +176,48 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     },
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 28),
+
+            // Appearance
+            Text(
+              'Appearance',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: context.appColors.surfaceContainerLowest,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: SegmentedButton<ThemeMode>(
+                showSelectedIcon: false,
+                style: const ButtonStyle(
+                  minimumSize: WidgetStatePropertyAll(Size(0, 48)),
+                ),
+                segments: const [
+                  ButtonSegment(
+                    value: ThemeMode.system,
+                    label: Text('System'),
+                    icon: Icon(Icons.brightness_auto_outlined),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    label: Text('Light'),
+                    icon: Icon(Icons.light_mode_outlined),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    label: Text('Dark'),
+                    icon: Icon(Icons.dark_mode_outlined),
+                  ),
+                ],
+                selected: {ref.watch(themeModeProvider)},
+                onSelectionChanged: (selection) {
+                  ref.read(themeModeProvider.notifier).setMode(selection.first);
+                },
               ),
             ),
             const SizedBox(height: 40),

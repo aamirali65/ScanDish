@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/state_views.dart';
+import '../../core/ui/pill_chip.dart';
 import '../../core/config/app_router.dart';
 import '../../core/services/providers.dart';
 
@@ -67,7 +69,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel', style: TextStyle(color: AppTheme.textSecondary)),
+              child: Text('Cancel', style: TextStyle(color: context.appColors.textSecondary)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -101,8 +103,8 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
           Positioned.fill(
             child: Opacity(
               opacity: 0.8,
-              child: Image.network(
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuA1l6gDfymUjjx-p_jyGwuLFgWoYbekb_7AcxCJ7kOGBZQjCBTvwY-8pJ7TbbEbrrfQ1GymcLJlYrNhlhXHs4IJaPPPC-0T6joE9ydHl66uSAoVvKa82daGobIQOWVvepOAezlmPZn0EY-rg76FAHRFKtkfSArmlFiwnEOCQ9CEosF4pe_hxlb-cnAMxWpDtMwyT1wQd3H-dlKhJ0CaPP1dwQ2LiyIrMdRH8b0cRQwbTOIc1yZZray25SL3rC1nW8XOv_eFla1AX54M',
+              child: AppImage(
+                url: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1l6gDfymUjjx-p_jyGwuLFgWoYbekb_7AcxCJ7kOGBZQjCBTvwY-8pJ7TbbEbrrfQ1GymcLJlYrNhlhXHs4IJaPPPC-0T6joE9ydHl66uSAoVvKa82daGobIQOWVvepOAezlmPZn0EY-rg76FAHRFKtkfSArmlFiwnEOCQ9CEosF4pe_hxlb-cnAMxWpDtMwyT1wQd3H-dlKhJ0CaPP1dwQ2LiyIrMdRH8b0cRQwbTOIc1yZZray25SL3rC1nW8XOv_eFla1AX54M',
                 fit: BoxFit.cover,
               ),
             ),
@@ -167,7 +169,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.primaryTealContainer,
+                        color: context.appColors.primaryTealContainer,
                         blurRadius: 10,
                         spreadRadius: 2,
                       )
@@ -175,7 +177,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     gradient: LinearGradient(
                       colors: [
                         Colors.transparent,
-                        AppTheme.primaryTealContainer,
+                        context.appColors.primaryTealContainer,
                         Colors.transparent,
                       ],
                     ),
@@ -198,6 +200,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   CircleAvatar(
                     backgroundColor: Colors.black26,
                     child: IconButton(
+                      tooltip: 'Go back',
                       icon: const Icon(Icons.arrow_back, color: Colors.white),
                       onPressed: () => context.pop(),
                     ),
@@ -207,12 +210,13 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     style: GoogleFonts.nunito(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.primaryTealContainer,
+                      color: context.appColors.primaryTealContainer,
                     ),
                   ),
                   CircleAvatar(
                     backgroundColor: Colors.black26,
                     child: IconButton(
+                      tooltip: 'How scanning works',
                       icon: const Icon(Icons.help_outline, color: Colors.white),
                       onPressed: () {},
                     ),
@@ -239,7 +243,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.radar, color: AppTheme.primaryTealContainer, size: 18),
+                      Icon(Icons.radar, color: context.appColors.primaryTealContainer, size: 18),
                       const SizedBox(width: 8),
                       Text(
                         'ANALYZING INGREDIENTS...',
@@ -265,11 +269,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 Container(
                   width: 10,
                   height: 10,
-                  decoration: const BoxDecoration(
-                    color: AppTheme.primaryTealContainer,
+                  decoration: BoxDecoration(
+                    color: context.appColors.primaryTealContainer,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: AppTheme.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
+                      BoxShadow(color: context.appColors.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
                     ],
                   ),
                 ),
@@ -282,7 +286,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   ),
                   child: Text(
                     'Roma Tomato',
-                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.textPrimary),
+                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: context.appColors.textPrimary),
                   ),
                 ),
               ],
@@ -297,11 +301,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 Container(
                   width: 10,
                   height: 10,
-                  decoration: const BoxDecoration(
-                    color: AppTheme.primaryTealContainer,
+                  decoration: BoxDecoration(
+                    color: context.appColors.primaryTealContainer,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: AppTheme.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
+                      BoxShadow(color: context.appColors.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
                     ],
                   ),
                 ),
@@ -314,7 +318,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   ),
                   child: Text(
                     'Fresh Basil',
-                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.textPrimary),
+                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: context.appColors.textPrimary),
                   ),
                 ),
               ],
@@ -332,64 +336,76 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   // Flash Toggle
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _flashOn = !_flashOn;
-                      });
-                    },
-                    child: Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-                      ),
-                      child: Icon(
-                        _flashOn ? Icons.flash_on : Icons.flash_off,
-                        color: Colors.white,
+                  Semantics(
+                    button: true,
+                    label: _flashOn ? 'Turn flash off' : 'Turn flash on',
+                    child: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _flashOn = !_flashOn;
+                        });
+                      },
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.4),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                        ),
+                        child: Icon(
+                          _flashOn ? Icons.flash_on : Icons.flash_off,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
 
                   // Shutter Button
-                  GestureDetector(
-                    onTap: () {
-                      context.push(AppRouter.scanResult);
-                    },
-                    child: Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 4),
-                      ),
-                      child: const Center(
-                        child: CircleAvatar(
-                          radius: 28,
-                          backgroundColor: Colors.white,
+                  Semantics(
+                    button: true,
+                    label: 'Take photo of ingredients',
+                    child: GestureDetector(
+                      onTap: () {
+                        context.push(AppRouter.scanResult);
+                      },
+                      child: Container(
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 4),
+                        ),
+                        child: const Center(
+                          child: CircleAvatar(
+                            radius: 28,
+                            backgroundColor: Colors.white,
+                          ),
                         ),
                       ),
                     ),
                   ),
 
                   // Gallery Library
-                  GestureDetector(
-                    onTap: () {
-                      context.push(AppRouter.scanResult);
-                    },
-                    child: Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.4),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
-                      ),
-                      child: const Icon(
-                        Icons.photo_library,
-                        color: Colors.white,
+                  Semantics(
+                    button: true,
+                    label: 'Choose photo from gallery',
+                    child: GestureDetector(
+                      onTap: () {
+                        context.push(AppRouter.scanResult);
+                      },
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.4),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                        ),
+                        child: const Icon(
+                          Icons.photo_library,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
@@ -405,8 +421,8 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
             right: 0,
             child: Container(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-              decoration: const BoxDecoration(
-                color: AppTheme.surfaceLight,
+              decoration: BoxDecoration(
+                color: context.appColors.surface,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                 boxShadow: [
                   BoxShadow(color: Colors.black12, blurRadius: 20, offset: Offset(0, -4))
@@ -423,7 +439,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                       height: 5,
                       margin: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
-                        color: AppTheme.outlineVariant,
+                        color: context.appColors.outlineVariant,
                         borderRadius: BorderRadius.circular(999),
                       ),
                     ),
@@ -443,7 +459,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                         onPressed: () {
                           ref.read(detectedIngredientsProvider.notifier).clear();
                         },
-                        child: const Text('Clear All', style: TextStyle(color: AppTheme.primaryTeal, fontSize: 13)),
+                        child: Text('Clear All', style: TextStyle(color: context.appColors.primaryTeal, fontSize: 13)),
                       ),
                     ],
                   ),
@@ -456,27 +472,16 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                       scrollDirection: Axis.horizontal,
                       children: [
                         ...detected.map((item) {
-                          return Container(
-                            margin: const EdgeInsets.only(right: 10.0),
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: AppTheme.primaryTeal.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: AppTheme.primaryTeal.withValues(alpha: 0.2)),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(Icons.check_circle, color: AppTheme.primaryTeal, size: 16),
-                                const SizedBox(width: 6),
-                                Text(
-                                  item,
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppTheme.primaryTeal,
-                                  ),
-                                ),
-                              ],
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 10.0),
+                            child: PillChip(
+                              label: item,
+                              isSelected: true,
+                              leading: Icon(
+                                Icons.check_circle,
+                                color: context.appColors.primaryTeal,
+                                size: 16,
+                              ),
                             ),
                           );
                         }),
@@ -487,13 +492,13 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
-                              color: AppTheme.surfaceContainerLow,
+                              color: context.appColors.surfaceContainerLow,
                               borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: AppTheme.outlineVariant, style: BorderStyle.solid),
+                              border: Border.all(color: context.appColors.outlineVariant, style: BorderStyle.solid),
                             ),
                             child: Row(
-                              children: const [
-                                Icon(Icons.add, color: AppTheme.textPrimary, size: 16),
+                              children: [
+                                Icon(Icons.add, color: context.appColors.textPrimary, size: 16),
                                 SizedBox(width: 6),
                                 Text('Add Item', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                               ],

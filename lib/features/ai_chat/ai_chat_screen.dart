@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/config/app_theme.dart';
+import '../../core/ui/state_views.dart';
 import '../../core/services/providers.dart';
 
 class AIChatScreen extends ConsumerStatefulWidget {
@@ -64,7 +65,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
     final chips = ref.read(aiServiceProvider).getSuggestionChips();
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: Row(
           mainAxisSize: MainAxisSize.min,
@@ -88,11 +89,11 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
               children: [
                 Text(
                   'Chef AI',
-                  style: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.primaryTeal),
+                  style: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.bold, color: context.appColors.primaryTeal),
                 ),
                 Text(
                   'Culinary Expert',
-                  style: GoogleFonts.nunito(fontSize: 10, color: AppTheme.textSecondary),
+                  style: GoogleFonts.nunito(fontSize: 12, color: context.appColors.textSecondary),
                 ),
               ],
             ),
@@ -100,7 +101,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.delete_outline, color: AppTheme.softRed),
+            icon: Icon(Icons.delete_outline, color: context.appColors.softRed),
             tooltip: 'Clear Chat',
             onPressed: () {
               ref.read(chatProvider.notifier).clearChat();
@@ -113,7 +114,18 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
         children: [
           // 1. Messages Timeline list
           Expanded(
-            child: ListView.builder(
+            child: messagesAsync.hasError
+                ? ErrorState(
+                    message: 'The chef could not answer right now. Check your connection and try again.',
+                    onRetry: () => ref.invalidate(chatProvider),
+                  )
+                : messages.isEmpty
+                    ? const EmptyState(
+                        icon: Icons.chat_bubble_outline,
+                        title: 'Ask the chef anything',
+                        message: 'Try a question about substitutions, timing or technique.',
+                      )
+                    : ListView.builder(
               controller: _scrollController,
               padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
               itemCount: messages.length,
@@ -136,7 +148,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           decoration: BoxDecoration(
-                            color: msg.isUser ? AppTheme.primaryTeal : AppTheme.surfaceContainerLowest,
+                            color: msg.isUser ? context.appColors.primaryTeal : context.appColors.surfaceContainerLowest,
                             borderRadius: BorderRadius.only(
                               topLeft: const Radius.circular(16),
                               topRight: const Radius.circular(16),
@@ -151,7 +163,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                             msg.text,
                             style: GoogleFonts.nunito(
                               fontSize: 14,
-                              color: msg.isUser ? Colors.white : AppTheme.textPrimary,
+                              color: msg.isUser ? Colors.white : context.appColors.textPrimary,
                               height: 1.45,
                             ),
                           ),
@@ -178,14 +190,14 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppTheme.surfaceContainerLowest,
+                      color: context.appColors.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
                       'Chef AI is thinking...',
                       style: GoogleFonts.nunito(
                         fontSize: 12,
-                        color: AppTheme.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontStyle: FontStyle.italic,
                       ),
                     ),
@@ -210,14 +222,14 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                     child: ActionChip(
                       label: Text(chipText),
                       onPressed: () => _sendMessage(chipText),
-                      backgroundColor: AppTheme.surfaceContainerLowest,
+                      backgroundColor: context.appColors.surfaceContainerLowest,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       labelStyle: GoogleFonts.nunito(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: AppTheme.primaryTeal,
+                        color: context.appColors.primaryTeal,
                       ),
-                      side: BorderSide(color: AppTheme.primaryTeal.withValues(alpha: 0.2)),
+                      side: BorderSide(color: context.appColors.primaryTeal.withValues(alpha: 0.2)),
                     ),
                   );
                 },
@@ -228,7 +240,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
           // 4. Text Input Field
           Container(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-            color: AppTheme.surfaceContainerLowest,
+            color: context.appColors.surfaceContainerLowest,
             child: Row(
               children: [
                 Expanded(
@@ -238,7 +250,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                     decoration: InputDecoration(
                       hintText: 'Type culinary questions...',
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                      fillColor: AppTheme.surfaceContainerLow,
+                      fillColor: context.appColors.surfaceContainerLow,
                       filled: true,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
                       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
@@ -247,9 +259,10 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                 ),
                 const SizedBox(width: 12),
                 CircleAvatar(
-                  backgroundColor: AppTheme.primaryTeal,
+                  backgroundColor: context.appColors.primaryTeal,
                   radius: 24,
                   child: IconButton(
+                    tooltip: 'Send message',
                     icon: const Icon(Icons.send, color: Colors.white, size: 20),
                     onPressed: () => _sendMessage(_msgController.text),
                   ),

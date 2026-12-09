@@ -61,11 +61,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: const Text('Notifications'),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppTheme.primaryTeal),
+          tooltip: 'Go back',
+          icon: Icon(Icons.arrow_back, color: context.appColors.primaryTeal),
           onPressed: () => context.pop(),
         ),
         actions: [
@@ -83,7 +84,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 }
               });
             },
-            child: const Text('Mark all read', style: TextStyle(color: AppTheme.primaryTeal, fontSize: 12)),
+            child: Text('Mark all read', style: TextStyle(color: context.appColors.primaryTeal, fontSize: 12)),
           ),
           const SizedBox(width: 8),
         ],
@@ -93,12 +94,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.notifications_none, size: 64, color: AppTheme.outlineVariant),
+                  Icon(Icons.notifications_none, size: 64, color: context.appColors.outlineVariant),
                   const SizedBox(height: 16),
                   Text(
                     'No notifications yet',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: AppTheme.textSecondary,
+                      color: context.appColors.textSecondary,
                       fontSize: 16,
                     ),
                   ),
@@ -114,10 +115,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   margin: const EdgeInsets.only(bottom: 12.0),
                   padding: const EdgeInsets.all(16.0),
                   decoration: BoxDecoration(
-                    color: item.isRead ? AppTheme.surfaceContainerLowest : AppTheme.primaryTeal.withValues(alpha: 0.04),
+                    color: item.isRead ? context.appColors.surfaceContainerLowest : context.appColors.primaryTeal.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: item.isRead ? Colors.transparent : AppTheme.primaryTeal.withValues(alpha: 0.1),
+                      color: item.isRead ? Colors.transparent : context.appColors.primaryTeal.withValues(alpha: 0.1),
                     ),
                   ),
                   child: Row(
@@ -126,12 +127,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: item.isRead ? AppTheme.surfaceContainerLow : AppTheme.primaryTeal.withValues(alpha: 0.1),
+                          color: item.isRead ? context.appColors.surfaceContainerLow : context.appColors.primaryTeal.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           item.icon,
-                          color: item.isRead ? AppTheme.textSecondary : AppTheme.primaryTeal,
+                          color: item.isRead ? context.appColors.textSecondary : context.appColors.primaryTeal,
                           size: 20,
                         ),
                       ),
@@ -149,13 +150,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                     style: GoogleFonts.nunito(
                                       fontWeight: item.isRead ? FontWeight.w600 : FontWeight.w800,
                                       fontSize: 14,
-                                      color: AppTheme.textPrimary,
+                                      color: context.appColors.textPrimary,
                                     ),
                                   ),
                                 ),
                                 Text(
                                   item.time,
-                                  style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary),
+                                  style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
                                 ),
                               ],
                             ),
@@ -164,7 +165,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               item.description,
                               style: GoogleFonts.nunito(
                                 fontSize: 12,
-                                color: AppTheme.textSecondary,
+                                color: context.appColors.textSecondary,
                                 height: 1.4,
                               ),
                             ),

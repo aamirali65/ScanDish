@@ -336,3 +336,31 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
 - **Consequences:** No second permission package is needed for v1. If ScanDish later
   needs an in-app camera preview, that needs `camera` plus a runtime permission
   request, an ADR, and a manifest change.
+
+---
+
+## ADR-022 — Worker request contract, limits and quota policy
+
+- **Date:** 2026-12-09
+- **Status:** accepted
+- **Context:** Phase 5 builds the AI proxy before any account, key or deployment exists.
+  The Flutter client needs one stable contract, and the Worker must protect the free
+  Gemini quota from abuse and from oversized or malformed images.
+- **Decision:**
+  - Two POST routes, `/v1/scan` (`{image:{mimeType,data}}`) and `/v1/chat`
+    (`{message,ingredients?}`), plus `GET /health`. Every request needs an
+    `x-device-id` header of 8–64 letters, digits or dashes.
+  - The Worker sniffs the image bytes and rejects a declared type that does not match.
+    Limits: 6 MB body, 4 MB image, 30 ingredients, 1000-character chat message.
+  - The per-device daily quota lives in KV (`quota:<device>:<UTC day>`, 5 calls per
+    day by default, `DAILY_SCAN_LIMIT` variable). Validation failures cost nothing;
+    a failed model call is refunded.
+  - Model output is untrusted: the Worker validates and normalises it, and answers
+    `502 AI_INVALID_OUTPUT` instead of passing partial data to the app.
+  - Every error uses `{error:{code,message}}`, so the client switches on `code`.
+  - Dependencies are injected (`createHandler({kv, gemini, dailyLimit})`), so tests
+    use a memory KV and a fake model, and the Worker runs with `wrangler dev --local`.
+- **Consequences:** Phase 6 can build the client against this contract with a fake
+  HTTP layer. Phase 8 adds the real KV id and Gemini binding; no key is needed now.
+  The quota is per device, so a reinstalled app gets a new allowance until accounts
+  exist (ADR-015).

@@ -6,9 +6,9 @@
 
 Last updated: **2026-12-09**
 Current phase: **Phase 5 — AI Worker (local)**
-Phase status: **todo**
-Tasks completed in this run: **31 / 40**
-Next task: **P5-01 — create `backend/` Worker skeleton with request validation**
+Phase status: **in-progress**
+Tasks completed in this run: **32 / 40**
+Next task: **P5-02 — mock the Gemini binding and build the prompt and output schema**
 
 ---
 
@@ -202,7 +202,7 @@ project-owned content and local storage.
 - Phase 2 commits: `1ce4a94` (P2-01), `4442192` (P2-02), `fd87035` (P2-03 + P2-04),
   plus the audit-fix and docs commits.
 
-## 4d. Phase 4 — Core product with mocks — in progress
+## 4d. Phase 4 — Core product with mocks — done
 
 Goal: a demoable scan → edit ingredients → results → recipe loop and a chef chat,
 all against the fake AI. No credentials.
@@ -213,6 +213,35 @@ all against the fake AI. No credentials.
 | P4-02 | Chef chat uses the scanned ingredients as context | done | `AiService.getChefResponse` takes `ingredients`; `FakeAiService` starts the answer with "I can see X, Y and Z from your scan." and omits it when the list is empty; `ChatNotifier` passes `detectedIngredientsProvider` and stores the trimmed answer; `test/chat_context_test.dart` (5 tests) covers the text and the notifier wiring |
 | P4-03 | Offline and retry polish for the scan loop | done | Scan result: honest sample-scan banner with a "Take photo" action, retry on error, empty state for no detected ingredients; scanner: retry action on a failed capture, "Use gallery" fallback when no camera, stale "analyzing" label cleared; 4 new widget tests (`test/scan_result_states_test.dart`) |
 | P4-04 | Phase gate: analyze/test/APK, docs, merge, push | done | See "P4 gate evidence" below |
+
+## 4e. Phase 5 — AI Worker (local) — in progress
+
+Goal: the real AI proxy, validated and quota-limited, running only on this machine.
+No deploy, no account and no key until Phase 8.
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P5-01 | Worker skeleton with request validation | done | `backend/` Worker, `/health` + `/v1/scan` + `/v1/chat`, device header, body/image/type checks, model-output validation, error shape, 18 tests, ADR-022 |
+| P5-02 | Mocked Gemini binding, prompt and exact output schema | todo | Deterministic stub model that reads the request and returns contract-shaped JSON |
+| P5-03 | Quota hardening | todo | Day rollover, device isolation, KV TTL, refund on failure across both routes |
+| P5-04 | `wrangler dev --local` end-to-end smoke with the stub model | todo | Real HTTP calls through the Worker, no key |
+| P5-05 | Phase gate: tests, dry-run, docs, merge, push | todo | |
+
+### P5-01 evidence (2026-12-09, Node 24.19.0, wrangler 4.172.1)
+
+| Command | Result |
+| --- | --- |
+| `cd backend && npm test` | **18 tests, all pass** |
+| `npx wrangler deploy --dry-run` | bundle **13.39 KiB**, bindings `SCAN_QUOTA`, `DAILY_SCAN_LIMIT` — no deploy |
+| `npx wrangler dev --local` | **Ready on 127.0.0.1:8787**; `/health` → `{ok:true,...,aiConfigured:false}` |
+| `curl` smoke | valid scan → `503 AI_UNAVAILABLE`; no device header → `401`; broken JSON → `400`; `GET /v1/scan` → `405` |
+
+- The quota is covered by unit tests (6th call 429, refund after a model failure). The
+  live local server cannot show it, because the missing model binding answers 503
+  before a scan is counted.
+- `npm install` first failed with a network error; a retry succeeded. npm 11 blocked
+  the `esbuild`/`workerd` postinstall scripts, but wrangler still bundles and serves.
+- Nothing was deployed and no key was created.
 
 ### P4 gate evidence (2026-12-09, Flutter 3.47.9)
 
@@ -229,8 +258,8 @@ all against the fake AI. No credentials.
 - The browser preview refused two attempts in this session, so the new sample banner
   and empty state were **not** viewed in a render. They are covered by widget tests
   that pump the real screen and assert the visible text and the retry behaviour.
-- Phase 4 closes **G4 (capture)**. Remaining for Phase 5: Worker, KV quota and the
-  real AI path behind `AiService`.
+- Phase 4 closes **G4 (capture)**. Phase 5 keeps the Worker local; the real key and
+  deploy stay in Phase 8.
 
 ### P4-02 evidence (2026-12-09)
 
@@ -276,7 +305,7 @@ with interfaces, fakes, and local tooling.
 | 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
 | 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | done | Core product with mocks | Capture, permission states, scan → match → recipe, chat with scan context, retry and empty states |
-| 5 | todo | AI Worker (local) | Worker code, validation, quota logic, mocked Gemini, `wrangler dev` tests; no deploy |
+| 5 | in-progress | AI Worker (local) | Worker skeleton and validation done; next: mocked Gemini, prompt and output schema, quota hardening, `wrangler dev` smoke |
 | 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
 | 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
 | 8 | todo | Credentialed integration & launch | Deploy Worker, activate RevenueCat/AdMob/Firebase, store listing, privacy, staged rollout |

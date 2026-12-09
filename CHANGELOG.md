@@ -40,9 +40,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     image-type check, plus validation of the model answer.
   - Per-device daily quota in KV, shared by scans and chat; invalid requests and
     failed model calls do not spend a call.
+  - The quota resets at UTC midnight, stays separate per device, expires from KV by
+    itself, returns `resetsAt`, and answers 429 with `Retry-After`.
   - A deterministic stub model (`AI_MODE=mock`) plus the Gemini prompt and JSON
     response schema, so the whole scan and chat loop runs locally without a key.
-  - 29 backend tests and a local `wrangler dev` run. No deploy and no key yet.
+  - 36 backend tests and a local `wrangler dev` run. No deploy and no key yet.
 - **Phase 3 catalogue and persistence:**
   - Bundled recipe catalogue (`assets/recipes/recipes.json`, 6 project-owned
     recipes) with generated food images; every image is now a bundled asset.

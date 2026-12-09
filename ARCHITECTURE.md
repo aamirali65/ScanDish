@@ -274,9 +274,9 @@ commit (owner decision B1(4)).
 | --- | --- | --- | --- |
 | G1 | Failing widget test (pending timers) | CI cannot gate merges | 1 |
 | G2 | ~~No persistence~~ | Closed in P3-02: Hive stores favourites, custom recipes, settings, chat, theme, onboarding flag, device id | 3 |
-| G3 | Services are mocks behind interfaces | `AiService` + `FakeAiService` done (P4-01/02); chat sends the detected ingredients as context; Worker in Phase 5 | 5–6 (interfaces), 8 (live) |
+| G3 | Services are mocks behind interfaces | `AiService` + `FakeAiService` done (P4-01/02); the Worker exists locally with a stub model (P5-01/02); the app still uses the fake | 6 (client), 8 (live) |
 | G4 | ~~No camera / image picker~~ | Closed in P4-01: `CaptureService` with permission states | 4 |
-| G5 | No Cloudflare Worker / Gemini proxy | AI unavailable; key security unresolved | 5 (build), 8 (deploy) |
+| G5 | ~~No Cloudflare Worker / Gemini proxy~~ | Worker built and tested locally in P5-01–03 (no deploy, no key); real Gemini and deployment in Phase 8 | 8 (deploy) |
 | G6 | No account system | Intentional: v1 is anonymous-only (ADR-015) | resolved by design |
 | G7 | No billing / RevenueCat | No revenue; premium is a local boolean | 6 (adapter), 8 (live) |
 | G8 | No AdMob, Analytics, Crashlytics | No monetization or observability | 6 (adapters), 8 (live) |
@@ -292,6 +292,7 @@ commit (owner decision B1(4)).
 | G18 | No error/empty/offline states on most async screens | Poor resilience | 2 |
 | G19 | Hardcoded layout numbers, no responsive breakpoints beyond one `>600` check | Tablet/landscape issues | 2 |
 | G20 | No localization setup | English-only | post-MVP |
+| G21 | Worker quota uses a KV read-modify-write | Not atomic: parallel bursts can exceed the daily limit by a few calls. Accepted for now; move to a Durable Object per device if abuse appears | 8 (only if abused) |
 
 ---
 

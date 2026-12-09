@@ -359,6 +359,11 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
     that split.
   - Model output is untrusted: the Worker validates and normalises it, and answers
     `502 AI_INVALID_OUTPUT` instead of passing partial data to the app.
+  - Quota state: key `quota:<device>:<UTC day>` with a 48 h TTL, so the counter resets
+    by key and needs no cleanup job. A corrupt stored value fails closed (429).
+    Success responses carry `{limit, remaining, resetsAt}`; a 429 also sends
+    `Retry-After` with the seconds until UTC midnight. KV read-modify-write is not
+    atomic, so a parallel burst can exceed the limit by a few calls (debt G21).
   - Every error uses `{error:{code,message}}`, so the client switches on `code`.
   - Dependencies are injected (`createHandler({kv, gemini, dailyLimit})`), so tests
     use a memory KV and a fake model, and the Worker runs with `wrangler dev --local`.

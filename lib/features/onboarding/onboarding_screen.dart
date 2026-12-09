@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/config/app_theme.dart';
 import '../../core/config/app_router.dart';
 import '../../core/services/providers.dart';
+import '../../core/ui/state_views.dart';
 
 class OnboardingPageData {
   final String title;
@@ -149,30 +150,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         clipBehavior: BoxHiddenRect.overflow,
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                        child: Image.network(
-                          pageData.imageUrl,
+                        child: AppImage(
+                          url: pageData.imageUrl,
                           fit: BoxFit.cover,
-                          loadingBuilder: (context, child, progress) {
-                            if (progress == null) return child;
-                            return Container(
-                              color: context.appColors.surfaceContainerLow,
-                              child: Center(
-                                child: CircularProgressIndicator(color: context.appColors.primaryTeal),
-                              ),
-                            );
-                          },
-                          errorBuilder: (context, error, stackTrace) {
-                            return Container(
-                              color: context.appColors.surfaceContainerLow,
-                              child: Center(
-                                child: Icon(
-                                  Icons.photo_outlined,
-                                  color: context.appColors.outlineVariant,
-                                  size: 40,
-                                ),
-                              ),
-                            );
-                          },
                         ),
                       ),
                     ),

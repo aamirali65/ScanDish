@@ -50,7 +50,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 12.0),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 // Home
                 _buildNavItem(
@@ -69,11 +68,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   currentTab: currentTab,
                 ),
                 // Scan (Floating Center Accent)
-                GestureDetector(
-                  onTap: () {
-                    context.push(AppRouter.scanner);
-                  },
-                  child: Column(
+                Expanded(
+                  child: Semantics(
+                    button: true,
+                    label: 'Scan tab',
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        context.push(AppRouter.scanner);
+                      },
+                      child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
@@ -98,13 +102,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       const SizedBox(height: 4),
                       Text(
                         'Scan',
+                        maxLines: 1,
                         style: GoogleFonts.nunito(
-                          fontSize: 12,
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: context.appColors.textSecondary,
                         ),
                       ),
                     ],
+                  ),
+                    ),
                   ),
                 ),
                 // Community
@@ -139,7 +146,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     required int currentTab,
   }) {
     final isActive = index == currentTab;
-    return Semantics(
+    return Expanded(
+      child: Semantics(
       button: true,
       selected: isActive,
       label: '$label tab',
@@ -151,7 +159,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
           decoration: BoxDecoration(
             color: isActive ? context.appColors.primaryTeal.withValues(alpha: 0.08) : Colors.transparent,
             borderRadius: BorderRadius.circular(20),
@@ -167,8 +175,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               const SizedBox(height: 4),
               Text(
                 label,
+                maxLines: 1,
                 style: GoogleFonts.nunito(
-                  fontSize: 12,
+                  fontSize: 11,
                   fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
                   color: isActive ? context.appColors.primaryTeal : context.appColors.textSecondary,
                 ),
@@ -176,6 +185,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ],
           ),
         ),
+      ),
       ),
     );
   }

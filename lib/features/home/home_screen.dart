@@ -267,7 +267,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+        padding: const EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 96.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -276,10 +276,11 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
               onPressed: () => context.push(AppRouter.scanner),
               style: ElevatedButton.styleFrom(
                 backgroundColor: context.appColors.primaryTeal,
+                foregroundColor: context.appColors.onPrimary,
                 shadowColor: Colors.black.withValues(alpha: 0.04),
                 elevation: 4,
               ),
-              icon: const Icon(Icons.photo_camera, color: Colors.white),
+              icon: Icon(Icons.photo_camera, color: context.appColors.onPrimary),
               label: const Text('Scan Ingredients'),
             ),
             const SizedBox(height: 8),
@@ -350,7 +351,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                 }
                 final screenHeight = MediaQuery.of(context).size.height;
                 return SizedBox(
-                  height: screenHeight * 0.38,
+                  height: screenHeight < 700 ? 300 : 320,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: trending.length,
@@ -432,7 +433,9 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                                 style: GoogleFonts.nunito(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w700,
-                                                  color: Colors.brown[800],
+                                                  color: Theme.of(context).brightness == Brightness.dark
+                                                      ? context.appColors.accentOrange
+                                                      : Colors.brown[800],
                                                 ),
                                               ),
                                             ),

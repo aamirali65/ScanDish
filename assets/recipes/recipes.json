@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "license": "Project-owned content. Recipe text was written for ScanDish and the images were generated for ScanDish (DECISIONS.md ADR-020).",
+  "recipes": [
+    {
+      "id": "tuscan-creamy-chicken",
+      "title": "Tuscan Creamy Chicken",
+      "description": "Seared chicken in a garlic, sun-dried tomato and spinach cream sauce. A comforting weeknight dinner.",
+      "image": "assets/images/recipes/tuscan-creamy-chicken.jpg",
+      "tags": ["High Protein", "Gluten-Free", "Dinner"],
+      "time": "30 min",
+      "difficulty": "Medium",
+      "calories": 450,
+      "rating": 4.9,
+      "trending": false,
+      "recommended": true,
+      "chefInsight": "Sear the chicken in the oil from the sun-dried tomato jar. It gives the meat a sweet, deep savoury note.",
+      "tools": ["Large skillet", "Chef's knife", "Measuring cups", "Grater"],
+      "ingredients": [
+        "2 large chicken breasts, halved horizontally",
+        "1 tbsp olive oil or sun-dried tomato oil",
+        "3 garlic cloves, minced",
+        "80 g sun-dried tomatoes, chopped",
+        "240 ml cream",
+        "120 g baby spinach",
+        "30 g grated parmesan"
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Sear the chicken",
+          "description": "Season the chicken with salt and pepper. Heat the oil in a large skillet over medium-high heat. Sear for 5 to 6 minutes per side, then set aside."
+        },
+        {
+          "number": 2,
+          "title": "Build the base",
+          "description": "Lower the heat to medium. Add the garlic and cook for 30 seconds. Stir in the sun-dried tomatoes and cook for 1 minute."
+        },
+        {
+          "number": 3,
+          "title": "Make the sauce",
+          "description": "Pour in the cream and simmer gently for 2 to 3 minutes. Stir in the spinach until it wilts."
+        },
+        {
+          "number": 4,
+          "title": "Finish and serve",
+          "description": "Stir in the parmesan. Return the chicken to the pan, spoon sauce over it, and simmer for 1 minute. Serve at once."
+        }
+      ]
+    },
+    {
+      "id": "avocado-power-bowl",
+      "title": "Avocado Power Bowl",
+      "description": "Avocado, quinoa, spinach and a poached egg in one bowl. A quick breakfast with healthy fats.",
+      "image": "assets/images/recipes/avocado-power-bowl.jpg",
+      "tags": ["Healthy", "Breakfast", "Vegetarian"],
+      "time": "15 min",
+      "difficulty": "Easy",
+      "calories": 320,
+      "rating": 4.9,
+      "trending": true,
+      "recommended": false,
+      "chefInsight": "A squeeze of lime on the sliced avocado keeps it green and adds a fresh, bright taste.",
+      "tools": ["Medium bowl", "Paring knife", "Small pan"],
+      "ingredients": [
+        "1 ripe avocado, sliced",
+        "60 g baby spinach",
+        "120 g cooked quinoa",
+        "6 cherry tomatoes, halved",
+        "1 egg, poached",
+        "1 tbsp pumpkin seeds",
+        "1 tsp lemon vinaigrette"
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Build the base",
+          "description": "Put the spinach and warm quinoa in a wide bowl."
+        },
+        {
+          "number": 2,
+          "title": "Add the toppings",
+          "description": "Arrange the avocado, tomatoes and pumpkin seeds in rows on top."
+        },
+        {
+          "number": 3,
+          "title": "Finish",
+          "description": "Place the poached egg in the centre. Add the vinaigrette and a pinch of flaky salt."
+        }
+      ]
+    },
+    {
+      "id": "shoyu-ramen",
+      "title": "Classic Shoyu Ramen",
+      "description": "A deep soy broth with tender pork, a jammy egg and fresh noodles. A bowl of comfort.",
+      "image": "assets/images/recipes/shoyu-ramen.jpg",
+      "tags": ["Dinner", "Japanese", "High Protein"],
+      "time": "45 min",
+      "difficulty": "Hard",
+      "calories": 680,
+      "rating": 4.7,
+      "trending": true,
+      "recommended": false,
+      "chefInsight": "Boil the eggs for 6 minutes and 15 seconds, then cool them in ice water. The yolk stays soft and creamy.",
+      "tools": ["Deep bowls", "Stockpot", "Noodle strainer"],
+      "ingredients": [
+        "2 portions fresh ramen noodles",
+        "1 litre pork or chicken broth",
+        "4 slices braised pork belly",
+        "2 soft-boiled eggs, halved",
+        "3 spring onions, sliced",
+        "2 tbsp shoyu tare sauce",
+        "1 sheet nori, quartered"
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Season the broth",
+          "description": "Bring the broth to a gentle simmer. Stir in the shoyu tare and taste. Add a little more if needed."
+        },
+        {
+          "number": 2,
+          "title": "Cook the noodles",
+          "description": "Boil the fresh noodles for 2 minutes, then drain well."
+        },
+        {
+          "number": 3,
+          "title": "Assemble",
+          "description": "Divide the noodles between two bowls. Ladle the hot broth over them. Top with pork, egg, spring onion and nori."
+        }
+      ]
+    },
+    {
+      "id": "creamy-basil-pasta",
+      "title": "Creamy Basil Pasta",
+      "description": "A fast, elegant pasta in a garlic cream sauce with fresh basil and parmesan.",
+      "image": "assets/images/recipes/creamy-basil-pasta.jpg",
+      "tags": ["Italian", "Dinner", "Vegetarian"],
+      "time": "20 min",
+      "difficulty": "Easy",
+      "calories": 390,
+      "rating": 4.9,
+      "trending": false,
+      "recommended": true,
+      "chefInsight": "Keep a cup of the pasta water. Its starch helps the cream coat every strand.",
+      "tools": ["Pasta pot", "Large sauté pan", "Tongs"],
+      "ingredients": [
+        "220 g spaghetti or fettuccine",
+        "2 tbsp salted butter",
+        "3 garlic cloves, crushed",
+        "120 ml cream",
+        "20 g fresh basil leaves",
+        "40 g grated parmesan",
+        "1 pinch chilli flakes"
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Boil the pasta",
+          "description": "Cook the pasta in salted water until al dente. Keep 120 ml of the water, then drain."
+        },
+        {
+          "number": 2,
+          "title": "Make the sauce",
+          "description": "Melt the butter over medium heat. Cook the garlic until golden. Pour in the cream and let it bubble for 1 minute."
+        },
+        {
+          "number": 3,
+          "title": "Toss and serve",
+          "description": "Add the pasta, parmesan, basil and chilli. Toss well and loosen with pasta water until the sauce looks glossy."
+        }
+      ]
+    },
+    {
+      "id": "chicken-biryani",
+      "title": "Chicken Biryani",
+      "description": "Layered basmati rice with spiced chicken, fried onion, mint and saffron. A weekend centrepiece.",
+      "image": "assets/images/recipes/chicken-biryani.jpg",
+      "tags": ["Pakistani", "Dinner", "High Protein"],
+      "time": "60 min",
+      "difficulty": "Hard",
+      "calories": 550,
+      "rating": 4.8,
+      "trending": false,
+      "recommended": true,
+      "chefInsight": "Soak the rice for 30 minutes and boil it only to 70% done. It finishes cooking in the steam, so it stays separate.",
+      "tools": ["Heavy pot with lid", "Frying pan", "Rice strainer"],
+      "ingredients": [
+        "400 g basmati rice, soaked",
+        "500 g chicken thighs, cut into pieces",
+        "200 g plain yoghurt, whisked",
+        "2 onions, thinly sliced",
+        "2 tbsp ginger-garlic paste",
+        "3 tbsp biryani masala",
+        "Small bunch mint and coriander",
+        "A pinch of saffron in warm milk"
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Marinate the chicken",
+          "description": "Mix the chicken with yoghurt, ginger-garlic paste, half the fried onion and the biryani masala. Rest for 30 minutes."
+        },
+        {
+          "number": 2,
+          "title": "Parboil the rice",
+          "description": "Boil the soaked rice in well-salted water with cardamom and bay leaf until 70% done. Drain."
+        },
+        {
+          "number": 3,
+          "title": "Layer and steam",
+          "description": "Cook the chicken in a heavy pot until tender. Add the rice on top with mint, coriander and saffron milk. Cover and steam on low heat for 15 minutes."
+        },
+        {
+          "number": 4,
+          "title": "Rest and serve",
+          "description": "Take the pot off the heat and rest for 5 minutes. Open, fluff gently from the side and serve."
+        }
+      ]
+    },
+    {
+      "id": "tomato-basil-soup",
+      "title": "Roasted Tomato Basil Soup",
+      "description": "Slow-roasted tomatoes blended with basil and a little cream. Serve with toasted bread.",
+      "image": "assets/images/recipes/tomato-basil-soup.jpg",
+      "tags": ["Vegetarian", "Lunch", "Healthy"],
+      "time": "40 min",
+      "difficulty": "Easy",
+      "calories": 240,
+      "rating": 4.6,
+      "trending": true,
+      "recommended": false,
+      "chefInsight": "Roast the tomatoes until the edges are dark. That sweetness is what makes the soup taste rich without stock.",
+      "tools": ["Baking tray", "Blender", "Saucepan"],
+      "ingredients": [
+        "800 g ripe tomatoes, halved",
+        "1 onion, quartered",
+        "3 garlic cloves, unpeeled",
+        "2 tbsp olive oil",
+        "20 g fresh basil",
+        "60 ml cream",
+        "Salt and black pepper"
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "title": "Roast the vegetables",
+          "description": "Heat the oven to 200°C. Toss the tomatoes, onion and garlic with oil, salt and pepper. Roast for 25 minutes."
+        },
+        {
+          "number": 2,
+          "title": "Blend",
+          "description": "Squeeze the garlic from its skin. Blend everything with the basil until smooth. Add a little water if it is thick."
+        },
+        {
+          "number": 3,
+          "title": "Finish",
+          "description": "Warm the soup in a pan. Stir in the cream, taste, and adjust the salt. Serve with toasted bread."
+        }
+      ]
+    }
+  ]
+}

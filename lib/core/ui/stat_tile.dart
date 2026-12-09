@@ -25,13 +25,13 @@ class StatTile extends StatelessWidget {
       width: width,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceContainerLowest,
+        color: context.appColors.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         children: [
           if (icon != null) ...[
-            Icon(icon, color: AppTheme.primaryTeal, size: 22),
+            Icon(icon, color: context.appColors.primaryTeal, size: 22),
             const SizedBox(height: 8),
           ],
           Text(
@@ -39,14 +39,14 @@ class StatTile extends StatelessWidget {
             style: GoogleFonts.nunito(
               fontWeight: FontWeight.w700,
               fontSize: 12,
-              color: AppTheme.textPrimary,
+              color: context.appColors.textPrimary,
             ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(fontSize: 10, color: AppTheme.textSecondary),
+            style: TextStyle(fontSize: 10, color: context.appColors.textSecondary),
             textAlign: TextAlign.center,
           ),
         ],

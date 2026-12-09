@@ -34,7 +34,7 @@ class SectionHeader extends StatelessWidget {
               if (onSeeAll != null)
                 TextButton(
                   onPressed: onSeeAll,
-                  child: const Text('See all', style: TextStyle(color: AppTheme.primaryTeal, fontSize: 14)),
+                  child: Text('See all', style: TextStyle(color: context.appColors.primaryTeal, fontSize: 14)),
                 ),
             ],
           ),

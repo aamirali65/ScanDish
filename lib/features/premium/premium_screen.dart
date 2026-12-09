@@ -54,7 +54,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       body: Stack(
         children: [
           // 1. Beautiful Colorful Abstract Background Circles (Aesthetics)
@@ -63,7 +63,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             right: -100,
             child: CircleAvatar(
               radius: 180,
-              backgroundColor: AppTheme.primaryTeal.withValues(alpha: 0.08),
+              backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.08),
             ),
           ),
           Positioned(
@@ -71,7 +71,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             left: -100,
             child: CircleAvatar(
               radius: 200,
-              backgroundColor: AppTheme.accentOrange.withValues(alpha: 0.06),
+              backgroundColor: context.appColors.accentOrange.withValues(alpha: 0.06),
             ),
           ),
 
@@ -86,7 +86,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: IconButton(
-                      icon: const Icon(Icons.close, color: AppTheme.textPrimary, size: 28),
+                      icon: Icon(Icons.close, color: context.appColors.textPrimary, size: 28),
                       onPressed: () => context.pop(),
                     ),
                   ),
@@ -97,10 +97,10 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: AppTheme.accentOrange.withValues(alpha: 0.2),
+                      color: context.appColors.accentOrange.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.workspace_premium, color: AppTheme.accentOrange, size: 40),
+                    child: Icon(Icons.workspace_premium, color: context.appColors.accentOrange, size: 40),
                   ),
                   const SizedBox(height: 20),
 
@@ -117,7 +117,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   Text(
                     'Take your culinary exploration to the master level.',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppTheme.textSecondary,
+                      color: context.appColors.textSecondary,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -127,7 +127,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppTheme.surfaceContainerLowest.withValues(alpha: 0.7),
+                      color: context.appColors.surfaceContainerLowest.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                       border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
                     ),
@@ -138,19 +138,19 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                           'Unlimited AI Ingredient Scans',
                           'No daily scan caps or matching delays.',
                         ),
-                        const Divider(height: 24, color: AppTheme.outlineVariant),
+                        Divider(height: 24, color: context.appColors.outlineVariant),
                         _buildFeatureRow(
                           Icons.psychology_outlined,
                           'Deep Culinary Guides',
                           'Unlock full instructions, step timers, and tips.',
                         ),
-                        const Divider(height: 24, color: AppTheme.outlineVariant),
+                        Divider(height: 24, color: context.appColors.outlineVariant),
                         _buildFeatureRow(
                           Icons.volunteer_activism_outlined,
                           'Premium Chef AI Chatbot',
                           'Real-time detailed chats with zero waiting.',
                         ),
-                        const Divider(height: 24, color: AppTheme.outlineVariant),
+                        Divider(height: 24, color: context.appColors.outlineVariant),
                         _buildFeatureRow(
                           Icons.block_outlined,
                           'Ad-Free Cooking Platform',
@@ -183,8 +183,8 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   ElevatedButton(
                     onPressed: _isProcessing ? null : _handleUpgrade,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primaryTeal,
-                      shadowColor: AppTheme.primaryTeal.withValues(alpha: 0.3),
+                      backgroundColor: context.appColors.primaryTeal,
+                      shadowColor: context.appColors.primaryTeal.withValues(alpha: 0.3),
                       elevation: 8,
                     ),
                     child: _isProcessing
@@ -203,12 +203,12 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     children: [
                       TextButton(
                         onPressed: () {},
-                        child: const Text('Restore Purchases', style: TextStyle(color: AppTheme.textSecondary, fontSize: 11)),
+                        child: Text('Restore Purchases', style: TextStyle(color: context.appColors.textSecondary, fontSize: 11)),
                       ),
-                      const Text('|', style: TextStyle(color: AppTheme.outlineVariant)),
+                      Text('|', style: TextStyle(color: context.appColors.outlineVariant)),
                       TextButton(
                         onPressed: () {},
-                        child: const Text('Terms of Service', style: TextStyle(color: AppTheme.textSecondary, fontSize: 11)),
+                        child: Text('Terms of Service', style: TextStyle(color: context.appColors.textSecondary, fontSize: 11)),
                       ),
                     ],
                   ),
@@ -228,10 +228,10 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppTheme.primaryTeal.withValues(alpha: 0.08),
+            color: context.appColors.primaryTeal.withValues(alpha: 0.08),
             shape: BoxShape.circle,
           ),
-          child: Icon(icon, color: AppTheme.primaryTeal, size: 20),
+          child: Icon(icon, color: context.appColors.primaryTeal, size: 20),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -240,12 +240,12 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             children: [
               Text(
                 title,
-                style: GoogleFonts.nunito(fontWeight: FontWeight.w700, fontSize: 14, color: AppTheme.textPrimary),
+                style: GoogleFonts.nunito(fontWeight: FontWeight.w700, fontSize: 14, color: context.appColors.textPrimary),
               ),
               const SizedBox(height: 2),
               Text(
                 subtitle,
-                style: GoogleFonts.nunito(fontSize: 12, color: AppTheme.textSecondary),
+                style: GoogleFonts.nunito(fontSize: 12, color: context.appColors.textSecondary),
               ),
             ],
           ),
@@ -271,10 +271,10 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
       child: Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: isSelected ? AppTheme.surfaceContainerLowest : AppTheme.surfaceContainerLowest.withValues(alpha: 0.5),
+          color: isSelected ? context.appColors.surfaceContainerLowest : context.appColors.surfaceContainerLowest.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppTheme.primaryTeal : AppTheme.outlineVariant.withValues(alpha: 0.5),
+            color: isSelected ? context.appColors.primaryTeal : context.appColors.outlineVariant.withValues(alpha: 0.5),
             width: isSelected ? 2.0 : 1.0,
           ),
         ),
@@ -282,7 +282,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
           children: [
             Icon(
               isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
+              color: isSelected ? context.appColors.primaryTeal : context.appColors.textSecondary,
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -300,7 +300,7 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: AppTheme.accentOrange.withValues(alpha: 0.15),
+                            color: context.appColors.accentOrange.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(99),
                           ),
                           child: const Text(
@@ -312,13 +312,13 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text(subtext, style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+                  Text(subtext, style: TextStyle(fontSize: 11, color: context.appColors.textSecondary)),
                 ],
               ),
             ),
             Text(
               price,
-              style: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15, color: AppTheme.primaryTeal),
+              style: GoogleFonts.nunito(fontWeight: FontWeight.w800, fontSize: 15, color: context.appColors.primaryTeal),
             ),
           ],
         ),

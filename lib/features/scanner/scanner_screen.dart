@@ -68,7 +68,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel', style: TextStyle(color: AppTheme.textSecondary)),
+              child: Text('Cancel', style: TextStyle(color: context.appColors.textSecondary)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -168,7 +168,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   decoration: BoxDecoration(
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.primaryTealContainer,
+                        color: context.appColors.primaryTealContainer,
                         blurRadius: 10,
                         spreadRadius: 2,
                       )
@@ -176,7 +176,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     gradient: LinearGradient(
                       colors: [
                         Colors.transparent,
-                        AppTheme.primaryTealContainer,
+                        context.appColors.primaryTealContainer,
                         Colors.transparent,
                       ],
                     ),
@@ -208,7 +208,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     style: GoogleFonts.nunito(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: AppTheme.primaryTealContainer,
+                      color: context.appColors.primaryTealContainer,
                     ),
                   ),
                   CircleAvatar(
@@ -240,7 +240,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.radar, color: AppTheme.primaryTealContainer, size: 18),
+                      Icon(Icons.radar, color: context.appColors.primaryTealContainer, size: 18),
                       const SizedBox(width: 8),
                       Text(
                         'ANALYZING INGREDIENTS...',
@@ -266,11 +266,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 Container(
                   width: 10,
                   height: 10,
-                  decoration: const BoxDecoration(
-                    color: AppTheme.primaryTealContainer,
+                  decoration: BoxDecoration(
+                    color: context.appColors.primaryTealContainer,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: AppTheme.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
+                      BoxShadow(color: context.appColors.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
                     ],
                   ),
                 ),
@@ -283,7 +283,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   ),
                   child: Text(
                     'Roma Tomato',
-                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.textPrimary),
+                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: context.appColors.textPrimary),
                   ),
                 ),
               ],
@@ -298,11 +298,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 Container(
                   width: 10,
                   height: 10,
-                  decoration: const BoxDecoration(
-                    color: AppTheme.primaryTealContainer,
+                  decoration: BoxDecoration(
+                    color: context.appColors.primaryTealContainer,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: AppTheme.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
+                      BoxShadow(color: context.appColors.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
                     ],
                   ),
                 ),
@@ -315,7 +315,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   ),
                   child: Text(
                     'Fresh Basil',
-                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.textPrimary),
+                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: context.appColors.textPrimary),
                   ),
                 ),
               ],
@@ -406,8 +406,8 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
             right: 0,
             child: Container(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-              decoration: const BoxDecoration(
-                color: AppTheme.surfaceLight,
+              decoration: BoxDecoration(
+                color: context.appColors.surface,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                 boxShadow: [
                   BoxShadow(color: Colors.black12, blurRadius: 20, offset: Offset(0, -4))
@@ -424,7 +424,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                       height: 5,
                       margin: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
-                        color: AppTheme.outlineVariant,
+                        color: context.appColors.outlineVariant,
                         borderRadius: BorderRadius.circular(999),
                       ),
                     ),
@@ -444,7 +444,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                         onPressed: () {
                           ref.read(detectedIngredientsProvider.notifier).clear();
                         },
-                        child: const Text('Clear All', style: TextStyle(color: AppTheme.primaryTeal, fontSize: 13)),
+                        child: Text('Clear All', style: TextStyle(color: context.appColors.primaryTeal, fontSize: 13)),
                       ),
                     ],
                   ),
@@ -462,9 +462,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                             child: PillChip(
                               label: item,
                               isSelected: true,
-                              leading: const Icon(
+                              leading: Icon(
                                 Icons.check_circle,
-                                color: AppTheme.primaryTeal,
+                                color: context.appColors.primaryTeal,
                                 size: 16,
                               ),
                             ),
@@ -477,13 +477,13 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
-                              color: AppTheme.surfaceContainerLow,
+                              color: context.appColors.surfaceContainerLow,
                               borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: AppTheme.outlineVariant, style: BorderStyle.solid),
+                              border: Border.all(color: context.appColors.outlineVariant, style: BorderStyle.solid),
                             ),
                             child: Row(
-                              children: const [
-                                Icon(Icons.add, color: AppTheme.textPrimary, size: 16),
+                              children: [
+                                Icon(Icons.add, color: context.appColors.textPrimary, size: 16),
                                 SizedBox(width: 6),
                                 Text('Add Item', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                               ],

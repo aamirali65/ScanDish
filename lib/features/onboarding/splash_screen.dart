@@ -56,7 +56,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       body: Center(
         child: AnimatedBuilder(
           animation: _controller,
@@ -77,7 +77,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 width: 140,
                 height: 140,
                 decoration: BoxDecoration(
-                  color: AppTheme.surfaceContainerLowest,
+                  color: context.appColors.surfaceContainerLowest,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
@@ -88,7 +88,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   ],
                 ),
                 child: CustomPaint(
-                  painter: ScanDishLogoPainter(),
+                  painter: ScanDishLogoPainter(
+                    teal: context.appColors.primaryTealContainer,
+                    accent: context.appColors.accentOrange,
+                  ),
                 ),
               ),
               const SizedBox(height: 32),
@@ -96,7 +99,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 'ScanDish',
                 style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontSize: 36,
-                  color: AppTheme.primaryTeal,
+                  color: context.appColors.primaryTeal,
                   letterSpacing: -0.03,
                 ),
               ),
@@ -104,7 +107,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               Text(
                 'Your AI Culinary Vision',
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: AppTheme.textSecondary,
+                  color: context.appColors.textSecondary,
                   fontWeight: FontWeight.w500,
                   letterSpacing: 0.1,
                 ),
@@ -120,26 +123,31 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 // Custom Painter to replicate the exact SVG logo:
 // circle stroke teal (r=40), inner solid circle teal (r=15), warm orange arc stroke (FFB84D)
 class ScanDishLogoPainter extends CustomPainter {
+  final Color teal;
+  final Color accent;
+
+  ScanDishLogoPainter({required this.teal, required this.accent});
+
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
 
     // 1. Draw outer teal circle outline
     final outerPaint = Paint()
-      ..color = AppTheme.primaryTealContainer
+      ..color = teal
       ..style = PaintingStyle.stroke
       ..strokeWidth = 8.0;
     canvas.drawCircle(center, 40.0, outerPaint);
 
     // 2. Draw inner solid teal circle
     final innerPaint = Paint()
-      ..color = AppTheme.primaryTealContainer
+      ..color = teal
       ..style = PaintingStyle.fill;
     canvas.drawCircle(center, 15.0, innerPaint);
 
     // 3. Draw warm orange arc
     final arcPaint = Paint()
-      ..color = AppTheme.accentOrange
+      ..color = accent
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4.0
       ..strokeCap = StrokeCap.round;

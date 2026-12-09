@@ -31,11 +31,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       body: views[currentTab],
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: AppTheme.surfaceContainerLowest,
+          color: context.appColors.surfaceContainerLowest,
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.04),
@@ -79,11 +79,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: AppTheme.primaryTeal,
+                          color: context.appColors.primaryTeal,
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: AppTheme.primaryTeal.withValues(alpha: 0.3),
+                              color: context.appColors.primaryTeal.withValues(alpha: 0.3),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             )
@@ -100,7 +100,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         style: GoogleFonts.nunito(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: AppTheme.textSecondary,
+                          color: context.appColors.textSecondary,
                         ),
                       ),
                     ],
@@ -146,7 +146,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         duration: const Duration(milliseconds: 250),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isActive ? AppTheme.primaryTeal.withValues(alpha: 0.08) : Colors.transparent,
+          color: isActive ? context.appColors.primaryTeal.withValues(alpha: 0.08) : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -154,7 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: [
             Icon(
               isActive ? filledIcon : icon,
-              color: isActive ? AppTheme.primaryTeal : AppTheme.textSecondary,
+              color: isActive ? context.appColors.primaryTeal : context.appColors.textSecondary,
               size: 24,
             ),
             const SizedBox(height: 4),
@@ -163,7 +163,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               style: GoogleFonts.nunito(
                 fontSize: 11,
                 fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-                color: isActive ? AppTheme.primaryTeal : AppTheme.textSecondary,
+                color: isActive ? context.appColors.primaryTeal : context.appColors.textSecondary,
               ),
             ),
           ],
@@ -206,11 +206,11 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
     final user = ref.watch(currentUserProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       // Custom TopAppBar
       appBar: AppBar(
         scrolledUnderElevation: 0,
-        backgroundColor: AppTheme.surfaceLight,
+        backgroundColor: context.appColors.surface,
         titleSpacing: 20,
         leadingWidth: 0,
         leading: const SizedBox.shrink(),
@@ -236,7 +236,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   fontSize: 22,
-                  color: AppTheme.primaryTeal,
+                  color: context.appColors.primaryTeal,
                 ),
               ),
             ),
@@ -247,11 +247,11 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             onPressed: () {
               ref.read(currentTabProvider.notifier).setTab(1); // Go to Discover/Search tab
             },
-            icon: const Icon(Icons.search, color: AppTheme.primaryTeal, size: 28),
+            icon: Icon(Icons.search, color: context.appColors.primaryTeal, size: 28),
           ),
           IconButton(
             onPressed: () => context.push(AppRouter.notifications),
-            icon: const Icon(Icons.notifications_none_outlined, color: AppTheme.primaryTeal, size: 26),
+            icon: Icon(Icons.notifications_none_outlined, color: context.appColors.primaryTeal, size: 26),
           ),
           const SizedBox(width: 12),
         ],
@@ -265,7 +265,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
             ElevatedButton.icon(
               onPressed: () => context.push(AppRouter.scanner),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryTeal,
+                backgroundColor: context.appColors.primaryTeal,
                 shadowColor: Colors.black.withValues(alpha: 0.04),
                 elevation: 4,
               ),
@@ -273,11 +273,11 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
               label: const Text('Scan Ingredients'),
             ),
             const SizedBox(height: 8),
-            const Center(
+            Center(
               child: Text(
                 'Let ScanDish suggest a recipe based on what you have.',
                 style: TextStyle(
-                  color: AppTheme.textSecondary,
+                  color: context.appColors.textSecondary,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
@@ -320,9 +320,9 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
               future: recipeService.getTrendingRecipes(),
               builder: (context, snapshot) {
                 if (!snapshot.hasData) {
-                  return const SizedBox(
+                  return SizedBox(
                     height: 260,
-                    child: Center(child: CircularProgressIndicator(color: AppTheme.primaryTeal)),
+                    child: Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal)),
                   );
                 }
                 final trending = snapshot.data!;
@@ -338,7 +338,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                         width: 280,
                         margin: const EdgeInsets.only(right: 16.0),
                         decoration: BoxDecoration(
-                          color: AppTheme.surfaceContainerLowest,
+                          color: context.appColors.surfaceContainerLowest,
                           borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                           boxShadow: [
                             BoxShadow(
@@ -377,7 +377,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                             padding: EdgeInsets.zero,
                                             icon: Icon(
                                               recipe.isFavorited ? Icons.favorite : Icons.favorite_border,
-                                              color: AppTheme.softRed,
+                                              color: context.appColors.softRed,
                                               size: 20,
                                             ),
                                             onPressed: () async {
@@ -400,7 +400,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                               decoration: BoxDecoration(
-                                                color: AppTheme.accentOrange.withValues(alpha: 0.2),
+                                                color: context.appColors.accentOrange.withValues(alpha: 0.2),
                                                 borderRadius: BorderRadius.circular(999),
                                               ),
                                               child: Text(
@@ -413,24 +413,24 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                               ),
                                             ),
                                             const SizedBox(width: 8),
-                                            const Icon(Icons.schedule, size: 14, color: AppTheme.textSecondary),
+                                            Icon(Icons.schedule, size: 14, color: context.appColors.textSecondary),
                                             const SizedBox(width: 4),
-                                            Text(recipe.time, style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                                            Text(recipe.time, style: TextStyle(fontSize: 12, color: context.appColors.textSecondary)),
                                           ],
                                         ),
                                         const SizedBox(height: 8),
                                         Text(
                                           recipe.title,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 16,
                                             fontWeight: FontWeight.bold,
-                                            color: AppTheme.textPrimary,
+                                            color: context.appColors.textPrimary,
                                           ),
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
                                           recipe.description,
-                                          style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                                          style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                         ),
@@ -457,7 +457,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
               future: recipeService.getRecommendedRecipes(),
               builder: (context, snapshot) {
                 if (!snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator(color: AppTheme.primaryTeal));
+                  return Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal));
                 }
                 final recs = snapshot.data!;
                 return ListView.builder(
@@ -470,7 +470,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                       margin: const EdgeInsets.only(bottom: 16),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppTheme.surfaceContainerLowest,
+                        color: context.appColors.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(24.0),
                         boxShadow: [
                           BoxShadow(
@@ -508,7 +508,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                   const SizedBox(height: 4),
                                   Text(
                                     recipe.description,
-                                    style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                                    style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -518,12 +518,12 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                     children: [
                                       Row(
                                         children: [
-                                          const Icon(Icons.star, color: AppTheme.primaryTeal, size: 14),
+                                          Icon(Icons.star, color: context.appColors.primaryTeal, size: 14),
                                           const SizedBox(width: 4),
                                           Text(
                                             recipe.rating.toString(),
-                                            style: const TextStyle(
-                                              color: AppTheme.primaryTeal,
+                                            style: TextStyle(
+                                              color: context.appColors.primaryTeal,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 12,
                                             ),
@@ -533,11 +533,11 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
                                       Container(
                                         width: 32,
                                         height: 32,
-                                        decoration: const BoxDecoration(
-                                          color: AppTheme.surfaceContainerLow,
+                                        decoration: BoxDecoration(
+                                          color: context.appColors.surfaceContainerLow,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: const Icon(Icons.add, size: 16, color: AppTheme.textPrimary),
+                                        child: Icon(Icons.add, size: 16, color: context.appColors.textPrimary),
                                       )
                                     ],
                                   ),
@@ -558,7 +558,7 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push(AppRouter.aiChat),
-        backgroundColor: AppTheme.primaryTeal,
+        backgroundColor: context.appColors.primaryTeal,
         shape: const CircleBorder(),
         child: const Icon(Icons.chat_bubble_outline, color: Colors.white),
       ),
@@ -592,7 +592,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
     final recipeService = ref.watch(recipeServiceProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: const Text('Discover Recipes'),
         scrolledUnderElevation: 0,
@@ -611,7 +611,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
               },
               decoration: InputDecoration(
                 hintText: 'Search ingredients, meals...',
-                prefixIcon: const Icon(Icons.search, color: AppTheme.textSecondary),
+                prefixIcon: Icon(Icons.search, color: context.appColors.textSecondary),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear),
@@ -646,10 +646,10 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                           _selectedFilter = filter;
                         });
                       },
-                      selectedColor: AppTheme.primaryTeal.withValues(alpha: 0.15),
-                      backgroundColor: AppTheme.surfaceContainerLowest,
+                      selectedColor: context.appColors.primaryTeal.withValues(alpha: 0.15),
+                      backgroundColor: context.appColors.surfaceContainerLowest,
                       labelStyle: GoogleFonts.nunito(
-                        color: isSelected ? AppTheme.primaryTeal : AppTheme.textSecondary,
+                        color: isSelected ? context.appColors.primaryTeal : context.appColors.textSecondary,
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                       ),
@@ -668,7 +668,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
               future: recipeService.searchRecipes(_searchQuery),
               builder: (context, snapshot) {
                 if (!snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator(color: AppTheme.primaryTeal));
+                  return Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal));
                 }
                 
                 var list = snapshot.data!;
@@ -681,12 +681,12 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.restaurant, size: 64, color: AppTheme.outlineVariant),
+                        Icon(Icons.restaurant, size: 64, color: context.appColors.outlineVariant),
                         const SizedBox(height: 16),
                         Text(
                           'No recipes found',
                           style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            color: AppTheme.textSecondary,
+                            color: context.appColors.textSecondary,
                             fontSize: 18,
                           ),
                         ),
@@ -708,7 +708,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                     final recipe = list[index];
                     return Container(
                       decoration: BoxDecoration(
-                        color: AppTheme.surfaceContainerLowest,
+                        color: context.appColors.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(24.0),
                         boxShadow: [
                           BoxShadow(
@@ -738,7 +738,7 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                                     child: CircleAvatar(
                                       backgroundColor: Colors.white.withValues(alpha: 0.9),
                                       radius: 16,
-                                      child: Icon(Icons.favorite, color: recipe.isFavorited ? AppTheme.softRed : AppTheme.outlineVariant, size: 16),
+                                      child: Icon(Icons.favorite, color: recipe.isFavorited ? context.appColors.softRed : context.appColors.outlineVariant, size: 16),
                                     ),
                                   ),
                                 ],
@@ -764,11 +764,11 @@ class _DiscoverViewState extends ConsumerState<DiscoverView> {
                                     children: [
                                       Text(
                                         recipe.time,
-                                        style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                                        style: TextStyle(fontSize: 11, color: context.appColors.textSecondary),
                                       ),
                                       Row(
                                         children: [
-                                          const Icon(Icons.star, color: AppTheme.primaryTeal, size: 12),
+                                          Icon(Icons.star, color: context.appColors.primaryTeal, size: 12),
                                           const SizedBox(width: 2),
                                           Text(
                                             recipe.rating.toString(),
@@ -837,7 +837,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
     final communityService = ref.watch(communityServiceProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: const Text('Community Feed'),
         scrolledUnderElevation: 0,
@@ -847,7 +847,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
           // Create Post Box
           Container(
             padding: const EdgeInsets.all(16.0),
-            color: AppTheme.surfaceContainerLowest,
+            color: context.appColors.surfaceContainerLowest,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -865,7 +865,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                         decoration: InputDecoration(
                           hintText: "What are you cooking today, Chef?",
                           filled: true,
-                          fillColor: AppTheme.surfaceContainerLow,
+                          fillColor: context.appColors.surfaceContainerLow,
                           contentPadding: const EdgeInsets.all(12),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                         ),
@@ -875,7 +875,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.image_outlined, color: AppTheme.primaryTeal),
+                            icon: Icon(Icons.image_outlined, color: context.appColors.primaryTeal),
                             onPressed: () {},
                           ),
                           ElevatedButton(
@@ -905,7 +905,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
               future: communityService.getFeedPosts(),
               builder: (context, snapshot) {
                 if (!snapshot.hasData) {
-                  return const Center(child: CircularProgressIndicator(color: AppTheme.primaryTeal));
+                  return Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal));
                 }
                 final posts = snapshot.data!;
                 return ListView.builder(
@@ -933,7 +933,7 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(post.creatorName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                      Text(post.creatorTitle, style: const TextStyle(color: AppTheme.textSecondary, fontSize: 11)),
+                                      Text(post.creatorTitle, style: TextStyle(color: context.appColors.textSecondary, fontSize: 11)),
                                     ],
                                   ),
                                 ),
@@ -946,13 +946,13 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                                     minimumSize: const Size(80, 32),
                                     padding: const EdgeInsets.symmetric(horizontal: 12),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                    side: BorderSide(color: post.isFollowingCreator ? AppTheme.outlineVariant : AppTheme.primaryTeal),
+                                    side: BorderSide(color: post.isFollowingCreator ? context.appColors.outlineVariant : context.appColors.primaryTeal),
                                   ),
                                   child: Text(
                                     post.isFollowingCreator ? 'Following' : 'Follow',
                                     style: TextStyle(
                                       fontSize: 11,
-                                      color: post.isFollowingCreator ? AppTheme.textSecondary : AppTheme.primaryTeal,
+                                      color: post.isFollowingCreator ? context.appColors.textSecondary : context.appColors.primaryTeal,
                                     ),
                                   ),
                                 ),
@@ -984,20 +984,20 @@ class _CommunityViewState extends ConsumerState<CommunityView> {
                                 IconButton(
                                   icon: Icon(
                                     post.isLiked ? Icons.favorite : Icons.favorite_border,
-                                    color: post.isLiked ? AppTheme.softRed : AppTheme.textSecondary,
+                                    color: post.isLiked ? context.appColors.softRed : context.appColors.textSecondary,
                                   ),
                                   onPressed: () async {
                                     await communityService.toggleLike(post.id);
                                     setState(() {});
                                   },
                                 ),
-                                Text('${post.likes} likes', style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                                Text('${post.likes} likes', style: TextStyle(fontSize: 12, color: context.appColors.textSecondary)),
                                 const SizedBox(width: 24),
-                                const Icon(Icons.chat_bubble_outline, size: 20, color: AppTheme.textSecondary),
+                                Icon(Icons.chat_bubble_outline, size: 20, color: context.appColors.textSecondary),
                                 const SizedBox(width: 8),
-                                Text('${post.comments} comments', style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                                Text('${post.comments} comments', style: TextStyle(fontSize: 12, color: context.appColors.textSecondary)),
                                 const Spacer(),
-                                Text(post.timeAgo, style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
+                                Text(post.timeAgo, style: TextStyle(fontSize: 11, color: context.appColors.textSecondary)),
                               ],
                             ),
                           ],
@@ -1026,12 +1026,12 @@ class ProfileView extends ConsumerWidget {
     final user = ref.watch(currentUserProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.backgroundLight,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: const Text('My Profile'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings, color: AppTheme.primaryTeal),
+            icon: Icon(Icons.settings, color: context.appColors.primaryTeal),
             onPressed: () => context.push(AppRouter.settings),
           ),
         ],
@@ -1044,7 +1044,7 @@ class ProfileView extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(24.0),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceContainerLowest,
+                color: context.appColors.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                 boxShadow: [
                   BoxShadow(
@@ -1069,8 +1069,8 @@ class ProfileView extends ConsumerWidget {
                       if (user?.isPremium == true)
                         Container(
                           padding: const EdgeInsets.all(4),
-                          decoration: const BoxDecoration(
-                            color: AppTheme.accentOrange,
+                          decoration: BoxDecoration(
+                            color: context.appColors.accentOrange,
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(Icons.star, color: Colors.white, size: 16),
@@ -1084,14 +1084,14 @@ class ProfileView extends ConsumerWidget {
                   ),
                   Text(
                     user?.anonymousLabel ?? 'Anonymous chef',
-                    style: const TextStyle(color: AppTheme.textSecondary, fontSize: 13),
+                    style: TextStyle(color: context.appColors.textSecondary, fontSize: 13),
                   ),
                   const SizedBox(height: 8),
                   if (user?.isPremium == true)
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentOrange.withValues(alpha: 0.2),
+                        color: context.appColors.accentOrange.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Text(
@@ -1111,11 +1111,11 @@ class ProfileView extends ConsumerWidget {
             // User Stats Row
             Row(
               children: [
-                _buildStatItem('Saved', '14'),
+                _buildStatItem('Saved', '14', context),
                 const SizedBox(width: 12),
-                _buildStatItem('Uploaded', '3'),
+                _buildStatItem('Uploaded', '3', context),
                 const SizedBox(width: 12),
-                _buildStatItem('Scans', '42'),
+                _buildStatItem('Scans', '42', context),
               ],
             ),
             const SizedBox(height: 24),
@@ -1123,27 +1123,27 @@ class ProfileView extends ConsumerWidget {
             // Profile Quick Shortcuts
             Container(
               decoration: BoxDecoration(
-                color: AppTheme.surfaceContainerLowest,
+                color: context.appColors.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(AppTheme.cardRadius),
               ),
               child: Column(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.restaurant_menu, color: AppTheme.primaryTeal),
+                    leading: Icon(Icons.restaurant_menu, color: context.appColors.primaryTeal),
                     title: const Text('My Custom Recipes'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(AppRouter.uploadRecipe),
                   ),
                   const Divider(height: 1, indent: 56),
                   ListTile(
-                    leading: const Icon(Icons.star_outline, color: AppTheme.accentOrange),
+                    leading: Icon(Icons.star_outline, color: context.appColors.accentOrange),
                     title: const Text('Upgrade to Premium'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(AppRouter.premium),
                   ),
                   const Divider(height: 1, indent: 56),
                   ListTile(
-                    leading: const Icon(Icons.info_outline, color: AppTheme.primaryTeal),
+                    leading: Icon(Icons.info_outline, color: context.appColors.primaryTeal),
                     title: const Text('About ScanDish'),
                     subtitle: const Text('Version 1.0.0 • Anonymous install', style: TextStyle(fontSize: 12)),
                     trailing: const Icon(Icons.chevron_right),
@@ -1165,24 +1165,24 @@ class ProfileView extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatItem(String label, String value) {
+  Widget _buildStatItem(String label, String value, BuildContext context) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
         decoration: BoxDecoration(
-          color: AppTheme.surfaceContainerLowest,
+          color: context.appColors.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           children: [
             Text(
               value,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: AppTheme.primaryTeal),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: context.appColors.primaryTeal),
             ),
             const SizedBox(height: 4),
             Text(
               label,
-              style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12),
+              style: TextStyle(color: context.appColors.textSecondary, fontSize: 12),
             ),
           ],
         ),

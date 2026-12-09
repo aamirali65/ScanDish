@@ -20,7 +20,8 @@ import {
  * @param {number} deps.dailyLimit
  * @param {() => Date} [deps.now]
  */
-export function createHandler({ kv, gemini, dailyLimit, now = () => new Date() }) {
+export function createHandler({ kv, gemini, dailyLimit, now = () => new Date(), aiMode }) {
+  const mode = aiMode ?? (gemini ? 'live' : 'off');
   async function consumeQuota(deviceId) {
     const day = now().toISOString().slice(0, 10);
     const key = `quota:${deviceId}:${day}`;
@@ -120,6 +121,7 @@ export function createHandler({ kv, gemini, dailyLimit, now = () => new Date() }
           service: 'scandish-api',
           version: '0.1.0',
           aiConfigured: Boolean(gemini),
+          aiMode: mode,
         });
       }
       if (url.pathname === '/v1/scan') {

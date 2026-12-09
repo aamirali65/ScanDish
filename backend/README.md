@@ -16,8 +16,10 @@ npx wrangler dev --local --port 8787
 `wrangler dev --local` uses a local KV store under `.wrangler/` (gitignored). The
 placeholder KV id in `wrangler.toml` is enough for local runs; Phase 8 replaces it.
 
-The `GEMINI` binding is absent, so `/v1/scan` and `/v1/chat` answer
-`503 AI_UNAVAILABLE`. That is expected before Phase 8. Unit tests inject a fake model.
+`wrangler.toml` sets `AI_MODE = "mock"`, which uses a deterministic stub model
+(`src/mock_gemini.js`). The full loop therefore works locally with no key. Remove
+that variable (or set `AI_MODE = "live"`) in Phase 8, when the `GEMINI` binding is
+added. Without mock mode and without a binding, AI routes answer `503 AI_UNAVAILABLE`.
 
 ## Contract
 
@@ -51,13 +53,16 @@ Every request needs `x-device-id` (8–64 letters, digits or dashes) and
 - 6 MB body, 4 MB decoded image, JPEG/PNG/WebP only; the bytes decide the real type.
 - 30 ingredients, 60 characters per name, 1000-character chat message.
 - Quota: `DAILY_SCAN_LIMIT` (default 5) per device per UTC day, stored in KV.
-  Invalid requests do not spend a scan. A failed model call is refunded.
-- The daily limit is a product question and may change after beta.
+  Scans and chat share this budget, so it is 5 AI calls in total. Invalid requests
+  spend nothing; a failed model call is refunded. The limit is a product question.
 
 ## Files
 
-- `src/index.js` — Worker entry, reads `env` bindings.
+- `src/index.js` — Worker entry, reads `env` bindings, chooses mock or live model.
 - `src/handlers.js` — routes, quota, model calls (`createHandler`).
+- `src/prompt.js` — system instruction, scan/chat prompt, JSON response schemas.
+- `src/mock_gemini.js` — deterministic stub model for local runs and tests.
 - `src/validate.js` — limits, body/image validation, model output validation.
 - `src/errors.js` — `AppError` and the JSON error shape.
-- `test/` — 18 tests: validation branches, quota, refund, model failure, chat.
+- `test/` — 29 tests: validation branches, quota, refund, model failure, prompt,
+  stub model and chat.

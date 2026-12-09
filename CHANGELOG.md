@@ -29,6 +29,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     opens the matching bundled recipe for each suggested dish.
   - The AI is now a `AiService` interface with a deterministic `FakeAiService`, so
     the whole loop works offline and is ready for the Phase 5 Worker.
+  - Chef chat answers now mention the ingredients from your last scan.
 - **Phase 3 catalogue and persistence:**
   - Bundled recipe catalogue (`assets/recipes/recipes.json`, 6 project-owned
     recipes) with generated food images; every image is now a bundled asset.

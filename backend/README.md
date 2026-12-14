@@ -16,6 +16,20 @@ npx wrangler dev --local --port 8787
 `wrangler dev --local` uses a local KV store under `.wrangler/` (gitignored). The
 placeholder KV id in `wrangler.toml` is enough for local runs; Phase 8 replaces it.
 
+## Smoke test
+
+With the local server running in another terminal:
+
+```bash
+npm run smoke
+# or against another port
+SMOKE_BASE_URL=http://127.0.0.1:8788 npm run smoke
+```
+
+It checks health, scan, chat, validation errors (401, 415, 400, 405, 404) and the
+quota 429 with `Retry-After` — 26 checks in total. Each run uses fresh device ids, so
+you can run it many times. Exit code 1 means a check failed or the server is down.
+
 `wrangler.toml` sets `AI_MODE = "mock"`, which uses a deterministic stub model
 (`src/mock_gemini.js`). The full loop therefore works locally with no key. Remove
 that variable (or set `AI_MODE = "live"`) in Phase 8, when the `GEMINI` binding is
@@ -73,3 +87,4 @@ Every request needs `x-device-id` (8–64 letters, digits or dashes) and
 - `src/errors.js` — `AppError` and the JSON error shape.
 - `test/` — 36 tests: validation branches, quota rollover and isolation, refunds,
   model failure, prompt, stub model and chat.
+- `scripts/smoke.js` — end-to-end HTTP checks against a running local Worker.

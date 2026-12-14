@@ -44,7 +44,9 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
     itself, returns `resetsAt`, and answers 429 with `Retry-After`.
   - A deterministic stub model (`AI_MODE=mock`) plus the Gemini prompt and JSON
     response schema, so the whole scan and chat loop runs locally without a key.
-  - 36 backend tests and a local `wrangler dev` run. No deploy and no key yet.
+  - 36 backend tests, a local `wrangler dev` run, and `npm run smoke` — 26 live
+    HTTP checks over health, scan, chat, validation and the 429 quota answer. No
+    deploy and no key yet.
 - **Phase 3 catalogue and persistence:**
   - Bundled recipe catalogue (`assets/recipes/recipes.json`, 6 project-owned
     recipes) with generated food images; every image is now a bundled asset.

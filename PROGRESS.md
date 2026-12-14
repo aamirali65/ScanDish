@@ -5,10 +5,10 @@
 > marked `done`.
 
 Last updated: **2026-12-14**
-Current phase: **Phase 7 — Testing, CI & release engineering**
-Phase status: **in-progress**
-Tasks completed in this run: **38 / 40**
-Next task: **P7-01 — CI workflow, release signing config, AAB dry run**
+Current phase: **Phase 8 — Live services, store & release (BLOCKED on credentials)**
+Phase status: **blocked**
+Tasks completed in this run: **40 / 40**
+Next task: **Phase 8 — stop and request O1–O4 credentials/accounts (task cap reached)**
 
 ---
 
@@ -100,7 +100,7 @@ failure was recorded and scheduled as P1-01. No application source was modified.
 
 ---
 
-## 4. Phase 1 — Foundation & Tooling — in-progress
+## 4. Phase 1 — Foundation & Tooling — done
 
 Goal: make the project buildable, testable, correctly branded, correctly identified,
 and ready for feature work — without production credentials.
@@ -137,7 +137,7 @@ builds; app opens as ScanDish with no login; docs updated; `develop` pushed.
 
 ---
 
-## 4b. Phase 2 — UI System & Dark Mode — in progress
+## 4b. Phase 2 — UI System & Dark Mode — done
 
 Goal: extract the design system, add dark mode, complete async and
 accessibility states, without changing the approved visual identity.
@@ -214,7 +214,7 @@ all against the fake AI. No credentials.
 | P4-03 | Offline and retry polish for the scan loop | done | Scan result: honest sample-scan banner with a "Take photo" action, retry on error, empty state for no detected ingredients; scanner: retry action on a failed capture, "Use gallery" fallback when no camera, stale "analyzing" label cleared; 4 new widget tests (`test/scan_result_states_test.dart`) |
 | P4-04 | Phase gate: analyze/test/APK, docs, merge, push | done | See "P4 gate evidence" below |
 
-## 4e. Phase 5 — AI Worker (local) — in progress
+## 4e. Phase 5 — AI Worker (local) — done
 
 Goal: the real AI proxy, validated and quota-limited, running only on this machine.
 No deploy, no account and no key until Phase 8.
@@ -333,6 +333,33 @@ telemetry boundary. No RevenueCat, AdMob or Firebase account.
 - The font bundle adds ~1.3 MB to the app; no network font request remains for the
   weights the app uses.
 
+## 4g. Phase 7 — Testing, CI & release engineering — done
+
+Goal: a CI pipeline that gates every merge, a signing setup that keeps secrets out of
+Git, and a validated bundle. No store upload.
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P7-01 | GitHub Actions CI, release signing config, AAB dry run | done | `.github/workflows/ci.yml` with two jobs (app: format/analyze/test/debug APK; worker: tests/dry-run); `android/app/build.gradle.kts` reads `key.properties` when present and falls back to debug signing; `docs/RELEASE.md` documents keystore creation, secrets and the checklist; no secret committed |
+| P7-02 | Phase gate: format, analyze, test, builds, docs, merge, push | done | See "P7 gate evidence" below |
+
+### P7 gate evidence (2026-12-14, Flutter 3.47.9)
+
+| Command | Result |
+| --- | --- |
+| `dart format --set-exit-if-changed lib test` | **clean** (48 files formatted first, then no diff) |
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **69 tests, all pass** |
+| `flutter build apk --debug` | **built `app-debug.apk`** (Phase 6 gate) |
+| `flutter build appbundle --debug` | **built `app-debug.aab`** |
+| `flutter build appbundle --release` | **built `app-release.aab` (52.7 MB)**, debug-signed fallback (no `key.properties`) |
+
+- CI is not yet observed on GitHub: the workflow is committed but no push has run it.
+  The exact same commands pass locally on Flutter 3.47.9.
+- Signing stays opt-in: without `android/key.properties` the release build uses the
+  debug key, which is fine for local checks and rejected by Play. Phase 8 supplies the
+  keystore; the documented CI secrets add signed builds without committing anything.
+
 ### P4 gate evidence (2026-12-09, Flutter 3.47.9)
 
 | Command | Result |
@@ -397,8 +424,8 @@ with interfaces, fakes, and local tooling.
 | 4 | done | Core product with mocks | Capture, permission states, scan → match → recipe, chat with scan context, retry and empty states |
 | 5 | done | AI Worker (local) | Skeleton, validation, prompt/schema, stub model, hardened quota, green smoke matrix and the gate |
 | 6 | done | Monetization & telemetry (interfaces) | Entitlement/paywall via persisted mock; free-tier scan cap; labelled ad slot; telemetry boundary; no live accounts |
-| 7 | in-progress | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
-| 8 | todo | Credentialed integration & launch | Deploy Worker, activate RevenueCat/AdMob/Firebase, store listing, privacy, staged rollout |
+| 7 | done | Testing, CI & release engineering | 69 tests; GitHub Actions CI; signing config (no secret committed); debug and release AAB built |
+| 8 | blocked | Credentialed integration & launch | Needs O1–O4: keystore/Play access, Cloudflare + Gemini key, RevenueCat/AdMob/Firebase, final prices and limits |
 
 ### Phase 2 preview
 
@@ -503,10 +530,12 @@ Next: Phase N+1, task <ID>
 
 ## 9. Resume notes
 
-- Phase 6 is complete. Start at P7-01 in the Phase 7 table.
+- Phase 7 is complete. The run stopped at the 40-task cap before Phase 8.
+- Phase 8 is blocked on credentials, not on code. Supply O1–O4 (see §1) and resume
+  with the Phase 8 checklist in `docs/RELEASE.md`.
 - Premium, quota and ads are local mocks behind interfaces; wiring them to live
   services is Phase 8 work and needs credentials.
 - Brand is ScanDish; package id is `com.aamirdev.scandish`; no auth in v1.
-- Build against interfaces/mocks. Do not request credentials before Phase 8.
+- Build against interfaces/mocks. Phase 8 is the only place credentials are needed.
 - The approved frontend design is preserved; dark mode is Phase 2.
 - P1-09 gate evidence is recorded in §4: analyze clean, 9 tests green, APK builds.

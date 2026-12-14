@@ -7,6 +7,20 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- **Phase 6 monetization and telemetry (local adapters):**
+  - A working paywall: monthly/annual plan selection, a mock purchase that persists
+    the Pro flag on the device, restore, and a subscription-details sheet. No payment
+    is taken and no RevenueCat key is needed yet.
+  - Free plan limited to 3 AI scans per UTC day, enforced before the AI call; Pro is
+    unlimited. A clear "limit reached" screen offers the upgrade or a restore.
+  - A labelled ad slot for free users on home and scan results; it makes no ad
+    request, and Pro users and the scanner never show it.
+  - Coarse telemetry events (scan, chat, paywall, purchase) behind a `Telemetry`
+    interface that logs in debug and is silent in release.
+  - Profile stats now show real saved/uploaded/scan counts instead of fixed numbers.
+- **Bundled brand fonts:** Nunito and Playfair Display now ship in `assets/fonts/`
+  under the OFL, so text renders offline and from the first frame instead of being
+  downloaded from Google Fonts.
 - Phase 0 project documentation: `AGENTS.md`, `PROGRESS.md`, `ARCHITECTURE.md`,
   `DECISIONS.md`, `PRODUCT.md`, and `DESIGN.md`.
 - Documented as-built architecture, design system, technical debt register, and

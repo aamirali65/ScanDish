@@ -371,3 +371,52 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
   HTTP layer. Phase 8 adds the real KV id and Gemini binding; no key is needed now.
   The quota is per device, so a reinstalled app gets a new allowance until accounts
   exist (ADR-015).
+
+---
+
+## ADR-023 — Provisional free-tier limits and local monetization adapters
+
+- **Date:** 2026-12-14
+- **Status:** accepted (provisional)
+- **Context:** PRODUCT.md leaves the free-tier limits open (FR-S7 "TBD", open item O4)
+  and Phase 6 must make the paywall demoable without RevenueCat, AdMob or Firebase.
+- **Decision:**
+  - Free plan: **3 AI scans per UTC day**. The client counts them locally and blocks
+    the AI call when the allowance is gone; the Worker's 5-call daily quota (ADR-022)
+    stays the authoritative backstop. Pro removes the client cap.
+  - `EntitlementService` is a mock that persists a `premiumActive` flag in Hive and
+    flips the same session premium flag a real purchase would. No money moves, no
+    network call, no RevenueCat key. Restore reads the persisted flag.
+  - Free users get a clearly labelled ad placeholder (`AdBannerSlot`). It sends no ad
+    request and never covers the scanner or a cooking step. `AdService` exposes the
+    Google test unit ids from `AppConfig` for Phase 8.
+  - `Telemetry` logs coarse events through `AppLogger`; release builds are silent.
+    Properties are limited to counts, plan ids and outcomes, never device ids, user
+    text or image data.
+  - Prices stay UI placeholders until the Play Console price points exist (FR-P6).
+- **Consequences:** Phase 8 must replace `MockEntitlementService` with RevenueCat,
+  `TestAdService` with a real AdMob banner, and `LoggingTelemetry` with Firebase.
+  The final free limit (3 vs 5 vs another number) is still a product decision (O4);
+  changing it is a one-line change in `ScanQuotaService.freeDailyLimit`.
+
+
+---
+
+## ADR-024 — Bundle the OFL brand fonts instead of fetching at runtime
+
+- **Date:** 2026-12-14
+- **Status:** accepted
+- **Context:** `google_fonts` downloads Nunito and Playfair Display from
+  `fonts.gstatic.com` on first use. That made the first paint depend on a third-party
+  request, broke text rendering offline, and made widget goldens impossible (the test
+  binding blocks HTTP and `allowRuntimeFetching = false` throws when no asset exists).
+- **Decision:** Bundle static instances of the required weights under `assets/fonts/`:
+  Nunito 400/500/600/700/800 and Playfair Display 400/600/700/800. The files are
+  generated from the upstream variable fonts with `fonttools varLib.instancer` and
+  keep their OFL licences (`Nunito-OFL.txt`, `PlayfairDisplay-OFL.txt`). `google_fonts`
+  finds assets by filename before any network request, so call sites stay unchanged.
+- **Consequences:** The app renders brand type offline and from the first frame. The
+  binary grows by about 1.3 MB. A new weight needs its TTF added; otherwise
+  `google_fonts` falls back to the network in debug and to the default family in
+  tests. No font may be added without its licence file.
+

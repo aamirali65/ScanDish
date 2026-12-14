@@ -274,12 +274,12 @@ commit (owner decision B1(4)).
 | --- | --- | --- | --- |
 | G1 | Failing widget test (pending timers) | CI cannot gate merges | 1 |
 | G2 | ~~No persistence~~ | Closed in P3-02: Hive stores favourites, custom recipes, settings, chat, theme, onboarding flag, device id | 3 |
-| G3 | Services are mocks behind interfaces | `AiService` + `FakeAiService` done (P4-01/02); the Worker exists locally with a stub model (P5-01/02); the app still uses the fake | 6 (client), 8 (live) |
+| G3 | Services are mocks behind interfaces | `AiService` + `FakeAiService` done (P4-01/02); the Worker exists locally with a stub model (P5-01/02); the app still uses the fake. A `WorkerAiService` client is the Phase 8 wiring task | 8 (live) |
 | G4 | ~~No camera / image picker~~ | Closed in P4-01: `CaptureService` with permission states | 4 |
 | G5 | ~~No Cloudflare Worker / Gemini proxy~~ | Worker built and tested locally in P5-01–03 (no deploy, no key); real Gemini and deployment in Phase 8 | 8 (deploy) |
 | G6 | No account system | Intentional: v1 is anonymous-only (ADR-015) | resolved by design |
-| G7 | No billing / RevenueCat | No revenue; premium is a local boolean | 6 (adapter), 8 (live) |
-| G8 | No AdMob, Analytics, Crashlytics | No monetization or observability | 6 (adapters), 8 (live) |
+| G7 | No billing / RevenueCat | Phase 6 adapter built: `MockEntitlementService` persists the Pro flag and the paywall/restore/gating work. Live revenue needs RevenueCat | 8 (live) |
+| G8 | No AdMob, Analytics, Crashlytics | Phase 6 adapters built: labelled ad slot (`AdService`), logged telemetry (`Telemetry`), no network SDKs. Live AdMob/Firebase deferred | 8 (live) |
 | G9 | Android release manifest lacks INTERNET | Release build cannot reach network | 1 |
 | G10 | Placeholder applicationId/label; debug signing | Cannot publish | 1 (id/label), 7–8 (signing) |
 | G11 | Light theme only | Dark-mode requirement unmet | 2 |

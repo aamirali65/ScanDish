@@ -10,6 +10,10 @@ import 'recipe_service.dart';
 import 'community_service.dart';
 import 'storage_service.dart';
 import 'capture_service.dart';
+import 'entitlement_service.dart';
+import 'scan_quota_service.dart';
+import 'ad_service.dart';
+import '../telemetry/telemetry.dart';
 import '../storage/hive_store.dart';
 import '../storage/hive_keys.dart';
 
@@ -21,11 +25,39 @@ final deviceIdSourceProvider = Provider<DeviceIdSource>((ref) {
   return StoredDeviceIdSource(ref.watch(hiveStoreProvider));
 });
 
+final entitlementSourceProvider = Provider<EntitlementSource>((ref) {
+  return StoredEntitlementSource(ref.watch(hiveStoreProvider));
+});
+
 final sessionServiceProvider = Provider<SessionService>((ref) {
-  final service = SessionService(deviceIds: ref.watch(deviceIdSourceProvider));
+  final service = SessionService(
+    deviceIds: ref.watch(deviceIdSourceProvider),
+    entitlement: ref.watch(entitlementSourceProvider),
+  );
   ref.onDispose(() => service.dispose());
   return service;
 });
+
+/// Real RevenueCat + Play Billing replaces this mock in Phase 8 (ADR-016).
+final entitlementServiceProvider = Provider<EntitlementService>((ref) {
+  return MockEntitlementService(
+    session: ref.watch(sessionServiceProvider),
+    source: ref.watch(entitlementSourceProvider),
+  );
+});
+
+final isPremiumProvider = Provider<bool>((ref) {
+  return ref.watch(currentUserProvider)?.isPremium ?? false;
+});
+
+final scanQuotaServiceProvider = Provider<ScanQuotaService>((ref) {
+  return ScanQuotaService(ref.watch(hiveStoreProvider));
+});
+
+/// Firebase Analytics replaces the logging sink in Phase 8.
+final telemetryProvider = Provider<Telemetry>((ref) => const LoggingTelemetry());
+
+final adServiceProvider = Provider<AdService>((ref) => const TestAdService());
 
 /// Reactive anonymous profile. Replaces the removed mock `AuthService` reads.
 class SessionNotifier extends Notifier<UserProfile?> {
@@ -208,6 +240,7 @@ class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
     state = AsyncValue.data(updatedMessages);
 
     try {
+      ref.read(telemetryProvider).track(TelemetryEvent.chatMessageSent);
       final ingredients = ref.read(detectedIngredientsProvider);
       final responseText = await _aiService.getChefResponse(text, ingredients: ingredients);
       final aiMsg = ChatMessage(

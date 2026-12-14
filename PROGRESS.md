@@ -5,10 +5,10 @@
 > marked `done`.
 
 Last updated: **2026-12-14**
-Current phase: **Phase 6 — Monetization & telemetry (interfaces)**
+Current phase: **Phase 7 — Testing, CI & release engineering**
 Phase status: **in-progress**
-Tasks completed in this run: **36 / 40**
-Next task: **P6-01 — Entitlement/paywall, ads and telemetry interfaces with mocks**
+Tasks completed in this run: **38 / 40**
+Next task: **P7-01 — CI workflow, release signing config, AAB dry run**
 
 ---
 
@@ -294,6 +294,45 @@ No deploy, no account and no key until Phase 8.
   the `esbuild`/`workerd` postinstall scripts, but wrangler still bundles and serves.
 - Nothing was deployed and no key was created.
 
+## 4f. Phase 6 — Monetization & telemetry (interfaces) — done
+
+Goal: a working paywall, free-tier limit and ad slot against local mocks, plus a
+telemetry boundary. No RevenueCat, AdMob or Firebase account.
+
+| ID | Task | Status | Notes |
+| --- | --- | --- | --- |
+| P6-01 | Entitlement + paywall + scan quota + ad slot + telemetry | done | `EntitlementService`/`MockEntitlementService` persists Pro in Hive; paywall rewritten (real plan ids, restore, subscription sheet, no fake delay text, no emoji); free tier 3 scans/UTC day enforced before the AI call in `scan_result_screen`; `ScanLimitView` instead of results at the cap; `AdBannerSlot` on home/results; `Telemetry` + `LoggingTelemetry` events for scan/chat/paywall; profile stats now real; ADR-023 |
+| P6-02 | Phase gate: analyze/test/build, docs, merge, push | done | See "P6 gate evidence" below |
+
+### P6 gate evidence (2026-12-14, Flutter 3.47.9)
+
+| Command | Result |
+| --- | --- |
+| `flutter analyze` | **No issues found** |
+| `flutter test` | **69 tests, all pass** (27 new: 8 entitlement, 8 quota, 3 telemetry, 2 limit view, 3 scan gate, 3 large-text) |
+| `flutter build web --release` | **built `build/web`** (used for the rendered check) |
+| `flutter build apk --debug` | **built `app-debug.apk`** (assets: 10 font files) |
+
+- Paywall flow: free → purchase (mock, ~0.9 s) → Pro persisted in Hive → unlimited
+  scans, ad slot hidden, profile badge; restore reads the stored flag; a returning
+  install starts Pro.
+- Gating is before the AI call: a capped free user never spends a Worker call, and a
+  failed scan is not counted. Premium bypasses the check entirely.
+- The free limit is **3/UTC day**, advisory; the Worker's 5/day quota remains the
+  backstop (ADR-023). Changing the number is one constant.
+- Ads are a labelled placeholder only: no AdMob dependency, no network request, and
+  the slot is absent for Pro and never on the scanner or a cooking step.
+- Rendered inspection (goldens at 412×915, kept in the workspace docs, not the repo):
+  paywall in free and Pro states, and the scan-limit view. The check found and fixed
+  a 31 px overflow in the annual plan card (price moved under the title, badge
+  scales down); a 2× text-scale pass uses the same flex constraints.
+- Fonts were fetched from Google Fonts at runtime, which broke offline first paint
+  and blocked golden tests. They are now bundled (ADR-024), weights 400–800, with
+  their OFL licence files. `test/premium_large_text_test.dart` pumps the paywall,
+  limit view and ad slot at 2× text and asserts no layout exception.
+- The font bundle adds ~1.3 MB to the app; no network font request remains for the
+  weights the app uses.
+
 ### P4 gate evidence (2026-12-09, Flutter 3.47.9)
 
 | Command | Result |
@@ -357,8 +396,8 @@ with interfaces, fakes, and local tooling.
 | 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | done | Core product with mocks | Capture, permission states, scan → match → recipe, chat with scan context, retry and empty states |
 | 5 | done | AI Worker (local) | Skeleton, validation, prompt/schema, stub model, hardened quota, green smoke matrix and the gate |
-| 6 | in-progress | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
-| 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
+| 6 | done | Monetization & telemetry (interfaces) | Entitlement/paywall via persisted mock; free-tier scan cap; labelled ad slot; telemetry boundary; no live accounts |
+| 7 | in-progress | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
 | 8 | todo | Credentialed integration & launch | Deploy Worker, activate RevenueCat/AdMob/Firebase, store listing, privacy, staged rollout |
 
 ### Phase 2 preview
@@ -418,8 +457,9 @@ Phase 2 closes: G11 (dark mode), G18 (states). G19 (responsive) is **partly clos
 image fallbacks, cards and lists adapt, but the scanner still uses absolute positions.
 Phase 3 closes: **G2 (persistence), G13 (images)**. Phase 4 closes **G4 (capture)**.
 Phase 5 closes the Worker half of G3/G5–G7 locally and leaves G21 open. Phase 6
-closes G8 indoors. Phase 7 closes G14 and the rest of G19. Phase 8 closes G15 and
-activates the live services.
+closes G7/G8 at the adapter level (mock billing, labelled ad slot, logged telemetry)
+and leaves the live SDKs to Phase 8. Phase 7 closes G14, the signing half of G10 and
+the rest of G19. Phase 8 closes G15 and activates the live services.
 
 ---
 
@@ -463,7 +503,9 @@ Next: Phase N+1, task <ID>
 
 ## 9. Resume notes
 
-- Phase 1 is complete. Start at the first task not marked `done` in the Phase 2 table.
+- Phase 6 is complete. Start at P7-01 in the Phase 7 table.
+- Premium, quota and ads are local mocks behind interfaces; wiring them to live
+  services is Phase 8 work and needs credentials.
 - Brand is ScanDish; package id is `com.aamirdev.scandish`; no auth in v1.
 - Build against interfaces/mocks. Do not request credentials before Phase 8.
 - The approved frontend design is preserved; dark mode is Phase 2.

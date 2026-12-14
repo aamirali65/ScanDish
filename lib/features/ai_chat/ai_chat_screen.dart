@@ -15,7 +15,7 @@ class AIChatScreen extends ConsumerStatefulWidget {
 class _AIChatScreenState extends ConsumerState<AIChatScreen> {
   final TextEditingController _msgController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  
+
   bool _isTyping = false;
 
   @override
@@ -54,7 +54,7 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
 
     _msgController.clear();
     _scrollToBottom();
-    
+
     setState(() {
       _isTyping = true;
     });
@@ -89,11 +89,18 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
               children: [
                 Text(
                   'Chef AI',
-                  style: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.bold, color: context.appColors.primaryTeal),
+                  style: GoogleFonts.nunito(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: context.appColors.primaryTeal,
+                  ),
                 ),
                 Text(
                   'Culinary Expert',
-                  style: GoogleFonts.nunito(fontSize: 12, color: context.appColors.textSecondary),
+                  style: GoogleFonts.nunito(
+                    fontSize: 12,
+                    color: context.appColors.textSecondary,
+                  ),
                 ),
               ],
             ),
@@ -116,61 +123,86 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
           Expanded(
             child: messagesAsync.hasError
                 ? ErrorState(
-                    message: 'The chef could not answer right now. Check your connection and try again.',
+                    message:
+                        'The chef could not answer right now. Check your connection and try again.',
                     onRetry: () => ref.invalidate(chatProvider),
                   )
                 : messages.isEmpty
-                    ? const EmptyState(
-                        icon: Icons.chat_bubble_outline,
-                        title: 'Ask the chef anything',
-                        message: 'Try a question about substitutions, timing or technique.',
-                      )
-                    : ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-              itemCount: messages.length,
-              itemBuilder: (context, index) {
-                final msg = messages[index];
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 16.0),
-                  child: Row(
-                    mainAxisAlignment: msg.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (!msg.isUser) ...[
-                        _chefAvatar(radius: 16),
-                        const SizedBox(width: 10),
-                      ],
-                      Flexible(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: msg.isUser ? context.appColors.primaryTeal : context.appColors.surfaceContainerLowest,
-                            borderRadius: BorderRadius.only(
-                              topLeft: const Radius.circular(16),
-                              topRight: const Radius.circular(16),
-                              bottomLeft: msg.isUser ? const Radius.circular(16) : Radius.zero,
-                              bottomRight: msg.isUser ? Radius.zero : const Radius.circular(16),
-                            ),
-                            boxShadow: [
-                              BoxShadow(color: Colors.black.withValues(alpha: 0.01), blurRadius: 10)
+                ? const EmptyState(
+                    icon: Icons.chat_bubble_outline,
+                    title: 'Ask the chef anything',
+                    message:
+                        'Try a question about substitutions, timing or technique.',
+                  )
+                : ListView.builder(
+                    controller: _scrollController,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20.0,
+                      vertical: 16.0,
+                    ),
+                    itemCount: messages.length,
+                    itemBuilder: (context, index) {
+                      final msg = messages[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 16.0),
+                        child: Row(
+                          mainAxisAlignment: msg.isUser
+                              ? MainAxisAlignment.end
+                              : MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (!msg.isUser) ...[
+                              _chefAvatar(radius: 16),
+                              const SizedBox(width: 10),
                             ],
-                          ),
-                          child: Text(
-                            msg.text,
-                            style: GoogleFonts.nunito(
-                              fontSize: 14,
-                              color: msg.isUser ? Colors.white : context.appColors.textPrimary,
-                              height: 1.45,
+                            Flexible(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: msg.isUser
+                                      ? context.appColors.primaryTeal
+                                      : context
+                                            .appColors
+                                            .surfaceContainerLowest,
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: const Radius.circular(16),
+                                    topRight: const Radius.circular(16),
+                                    bottomLeft: msg.isUser
+                                        ? const Radius.circular(16)
+                                        : Radius.zero,
+                                    bottomRight: msg.isUser
+                                        ? Radius.zero
+                                        : const Radius.circular(16),
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(
+                                        alpha: 0.01,
+                                      ),
+                                      blurRadius: 10,
+                                    ),
+                                  ],
+                                ),
+                                child: Text(
+                                  msg.text,
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    color: msg.isUser
+                                        ? Colors.white
+                                        : context.appColors.textPrimary,
+                                    height: 1.45,
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
-                      ),
-                    ],
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
 
           // 2. Mock typing indicator bubble
@@ -182,7 +214,10 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                   _chefAvatar(radius: 12),
                   const SizedBox(width: 8),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: context.appColors.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(12),
@@ -217,13 +252,19 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                       label: Text(chipText),
                       onPressed: () => _sendMessage(chipText),
                       backgroundColor: context.appColors.surfaceContainerLowest,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
                       labelStyle: GoogleFonts.nunito(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: context.appColors.primaryTeal,
                       ),
-                      side: BorderSide(color: context.appColors.primaryTeal.withValues(alpha: 0.2)),
+                      side: BorderSide(
+                        color: context.appColors.primaryTeal.withValues(
+                          alpha: 0.2,
+                        ),
+                      ),
                     ),
                   );
                 },
@@ -243,11 +284,20 @@ class _AIChatScreenState extends ConsumerState<AIChatScreen> {
                     onSubmitted: _sendMessage,
                     decoration: InputDecoration(
                       hintText: 'Type culinary questions...',
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
                       fillColor: context.appColors.surfaceContainerLow,
                       filled: true,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(24),
+                        borderSide: BorderSide.none,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(24),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                   ),
                 ),

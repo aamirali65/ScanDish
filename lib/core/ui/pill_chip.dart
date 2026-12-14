@@ -32,7 +32,11 @@ class PillChip extends StatelessWidget {
     final Color fill;
     final Color textColor;
     if (isSelected) {
-      fill = selectedFill ?? (selectedColor ?? context.appColors.primaryTeal).withValues(alpha: 0.1);
+      fill =
+          selectedFill ??
+          (selectedColor ?? context.appColors.primaryTeal).withValues(
+            alpha: 0.1,
+          );
       textColor = selectedColor ?? context.appColors.primaryTeal;
     } else {
       fill = unselectedColor ?? context.appColors.surfaceContainerLow;
@@ -46,17 +50,15 @@ class PillChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         border: isSelected
             ? Border.all(
-                color: (selectedColor ?? context.appColors.primaryTeal).withValues(alpha: 0.2),
+                color: (selectedColor ?? context.appColors.primaryTeal)
+                    .withValues(alpha: 0.2),
               )
             : null,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (leading != null) ...[
-            leading!,
-            const SizedBox(width: 6),
-          ],
+          if (leading != null) ...[leading!, const SizedBox(width: 6)],
           Text(
             label,
             style: TextStyle(

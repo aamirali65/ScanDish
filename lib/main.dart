@@ -17,14 +17,24 @@ Future<void> main() async {
   try {
     store = await HiveStore.open();
   } catch (error, stack) {
-    AppLogger.e('storage', 'Hive failed to open; using memory store', error, stack);
+    AppLogger.e(
+      'storage',
+      'Hive failed to open; using memory store',
+      error,
+      stack,
+    );
     store = HiveStore.memory();
   }
 
   // Global error widget: any unhandled build error renders a neutral fallback
   // instead of the red-and-yellow debug box.
   ErrorWidget.builder = (errorDetails) {
-    AppLogger.e('render', 'Widget build failed', errorDetails.exception, errorDetails.stack);
+    AppLogger.e(
+      'render',
+      'Widget build failed',
+      errorDetails.exception,
+      errorDetails.stack,
+    );
     return const Center(
       child: Text(
         'Something went wrong on this screen. Please try again.',

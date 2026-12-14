@@ -81,7 +81,10 @@ class EmptyState extends StatelessWidget {
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: context.appColors.textSecondary,
+                ),
               ),
               if (actionLabel != null && onAction != null) ...[
                 const SizedBox(height: 16),
@@ -126,7 +129,11 @@ class ErrorState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.wifi_off_outlined, size: 40, color: context.appColors.softRed),
+              Icon(
+                Icons.wifi_off_outlined,
+                size: 40,
+                color: context.appColors.softRed,
+              ),
               const SizedBox(height: 12),
               const Text(
                 'Something went wrong',
@@ -137,7 +144,10 @@ class ErrorState extends StatelessWidget {
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: context.appColors.textSecondary,
+                ),
               ),
               if (onRetry != null) ...[
                 const SizedBox(height: 16),

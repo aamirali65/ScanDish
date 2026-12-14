@@ -59,7 +59,10 @@ void main() {
     test('a second purchase reports alreadyActive', () async {
       await entitlement.purchase(ProPlan.monthly);
 
-      expect(await entitlement.purchase(ProPlan.monthly), PurchaseResult.alreadyActive);
+      expect(
+        await entitlement.purchase(ProPlan.monthly),
+        PurchaseResult.alreadyActive,
+      );
     });
 
     test('restore with no stored purchase reports nothingToRestore', () async {

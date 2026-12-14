@@ -13,7 +13,11 @@ void main() {
       expect(recipe.id, isNotEmpty);
       expect(recipe.title, isNotEmpty);
       expect(recipe.description, isNotEmpty);
-      expect(recipe.ingredients, isNotEmpty, reason: '${recipe.id} has no ingredients');
+      expect(
+        recipe.ingredients,
+        isNotEmpty,
+        reason: '${recipe.id} has no ingredients',
+      );
       expect(recipe.steps, isNotEmpty, reason: '${recipe.id} has no steps');
       expect(recipe.chefInsight, isNotEmpty);
       expect(recipe.imageUrl.startsWith('assets/'), isTrue);
@@ -24,7 +28,11 @@ void main() {
     final recipes = await RecipeRepository().loadCatalogue();
     for (final recipe in recipes) {
       final data = await rootBundle.load(recipe.imageUrl);
-      expect(data.lengthInBytes, greaterThan(1000), reason: '${recipe.imageUrl} is empty');
+      expect(
+        data.lengthInBytes,
+        greaterThan(1000),
+        reason: '${recipe.imageUrl} is empty',
+      );
     }
   });
 
@@ -44,7 +52,10 @@ void main() {
     expect(byIngredient.map((r) => r.id), contains('tuscan-creamy-chicken'));
 
     expect(await service.getRecipeById('not-a-recipe'), isNull);
-    expect((await service.getRecipeById('shoyu-ramen'))?.title, 'Classic Shoyu Ramen');
+    expect(
+      (await service.getRecipeById('shoyu-ramen'))?.title,
+      'Classic Shoyu Ramen',
+    );
   });
 
   test('favourites start from stored ids and toggle', () async {
@@ -63,7 +74,9 @@ void main() {
 
     await service.toggleFavorite('avocado-power-bowl');
     expect(persisted, {'avocado-power-bowl'});
-    expect((await service.getFavorites()).map((r) => r.id), ['avocado-power-bowl']);
+    expect((await service.getFavorites()).map((r) => r.id), [
+      'avocado-power-bowl',
+    ]);
   });
 
   test('custom recipes are added once and serialise back to JSON', () async {
@@ -79,7 +92,9 @@ void main() {
       calories: 120,
       chefInsight: 'Add salt at the end.',
       ingredients: const ['Tomato'],
-      steps: [InstructionStep(number: 1, title: 'Cook', description: 'Simmer.')],
+      steps: [
+        InstructionStep(number: 1, title: 'Cook', description: 'Simmer.'),
+      ],
       isCustom: true,
     );
 

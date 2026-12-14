@@ -26,7 +26,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   void initState() {
     super.initState();
     final store = ref.read(hiveStoreProvider);
-    _pushNotifications = store.getBool(HiveKeys.pushNotifications, fallback: true);
+    _pushNotifications = store.getBool(
+      HiveKeys.pushNotifications,
+      fallback: true,
+    );
     _emailAlerts = store.getBool(HiveKeys.emailAlerts);
     _dietPreference = store.getString(HiveKeys.dietPreference) ?? 'None';
     _selectedAllergies = store.getStringList(HiveKeys.allergies);
@@ -54,7 +57,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             // Account info card
             Text(
               'Profile details',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 10),
             Container(
@@ -68,7 +74,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   // v1 has no accounts, so there is no profile photo. Use a local
                   // avatar instead of a remote placeholder image.
                   CircleAvatar(
-                    backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.12),
+                    backgroundColor: context.appColors.primaryTeal.withValues(
+                      alpha: 0.12,
+                    ),
                     radius: 24,
                     child: Icon(
                       Icons.person_outline,
@@ -81,8 +89,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(user?.displayName ?? 'Chef', style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(user?.anonymousLabel ?? 'Anonymous device', style: TextStyle(color: context.appColors.textSecondary, fontSize: 12)),
+                        Text(
+                          user?.displayName ?? 'Chef',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          user?.anonymousLabel ?? 'Anonymous device',
+                          style: TextStyle(
+                            color: context.appColors.textSecondary,
+                            fontSize: 12,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -94,7 +111,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             // Diet preferences
             Text(
               'Dietary Preferences',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 10),
             Container(
@@ -107,12 +127,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 child: DropdownButton<String>(
                   isExpanded: true,
                   value: _dietPreference,
-                  items: ['None', 'Vegan', 'Vegetarian', 'Keto', 'Halal', 'Paleo'].map((diet) {
-                    return DropdownMenuItem(
-                      value: diet,
-                      child: Text(diet),
-                    );
-                  }).toList(),
+                  items:
+                      [
+                        'None',
+                        'Vegan',
+                        'Vegetarian',
+                        'Keto',
+                        'Halal',
+                        'Paleo',
+                      ].map((diet) {
+                        return DropdownMenuItem(value: diet, child: Text(diet));
+                      }).toList(),
                   onChanged: (val) {
                     if (val != null) {
                       setState(() {
@@ -128,7 +153,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             // Allergies
             Text(
               'Allergies / Exclusions',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -139,7 +167,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   label: allergy,
                   isSelected: isSelected,
                   unselectedColor: context.appColors.surfaceContainerLowest,
-                  selectedFill: context.appColors.primaryTeal.withValues(alpha: 0.15),
+                  selectedFill: context.appColors.primaryTeal.withValues(
+                    alpha: 0.15,
+                  ),
                   onTap: () {
                     setState(() {
                       if (isSelected) {
@@ -157,7 +187,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             // Notifications
             Text(
               'Notifications',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 10),
             Container(
@@ -168,8 +201,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               child: Column(
                 children: [
                   SwitchListTile(
-                    title: const Text('Push Notifications', style: TextStyle(fontSize: 14)),
-                    subtitle: const Text('Updates about trending recipes', style: TextStyle(fontSize: 12)),
+                    title: const Text(
+                      'Push Notifications',
+                      style: TextStyle(fontSize: 14),
+                    ),
+                    subtitle: const Text(
+                      'Updates about trending recipes',
+                      style: TextStyle(fontSize: 12),
+                    ),
                     value: _pushNotifications,
                     activeThumbColor: context.appColors.primaryTeal,
                     onChanged: (val) {
@@ -180,8 +219,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   const Divider(height: 1, indent: 16),
                   SwitchListTile(
-                    title: const Text('Email Alerts', style: TextStyle(fontSize: 14)),
-                    subtitle: const Text('Weekly meal planning insights', style: TextStyle(fontSize: 12)),
+                    title: const Text(
+                      'Email Alerts',
+                      style: TextStyle(fontSize: 14),
+                    ),
+                    subtitle: const Text(
+                      'Weekly meal planning insights',
+                      style: TextStyle(fontSize: 12),
+                    ),
                     value: _emailAlerts,
                     activeThumbColor: context.appColors.primaryTeal,
                     onChanged: (val) {
@@ -198,7 +243,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             // Appearance
             Text(
               'Appearance',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 10),
             Container(
@@ -242,8 +290,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onPressed: () async {
                 final store = ref.read(hiveStoreProvider);
                 await store.setString(HiveKeys.dietPreference, _dietPreference);
-                await store.setStringList(HiveKeys.allergies, _selectedAllergies);
-                await store.setBool(HiveKeys.pushNotifications, _pushNotifications);
+                await store.setStringList(
+                  HiveKeys.allergies,
+                  _selectedAllergies,
+                );
+                await store.setBool(
+                  HiveKeys.pushNotifications,
+                  _pushNotifications,
+                );
                 await store.setBool(HiveKeys.emailAlerts, _emailAlerts);
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(

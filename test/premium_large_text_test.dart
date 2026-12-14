@@ -31,22 +31,32 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_wrap(const PremiumScreen()));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 400)),
+    );
     await tester.pumpAndSettle();
-    
   });
 
   testWidgets('scan limit survives 2x text', (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(_wrap(ScanLimitView(
-      quota: ScanQuota(used: 3, limit: 3, resetsAt: DateTime.utc(2026, 12, 15)),
-      onUpgrade: () {},
-    )));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+    await tester.pumpWidget(
+      _wrap(
+        ScanLimitView(
+          quota: ScanQuota(
+            used: 3,
+            limit: 3,
+            resetsAt: DateTime.utc(2026, 12, 15),
+          ),
+          onUpgrade: () {},
+        ),
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 400)),
+    );
     await tester.pumpAndSettle();
-    
   });
 
   testWidgets('ad slot survives 2x text', (tester) async {
@@ -54,8 +64,9 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(_wrap(const AdBannerSlot()));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 400)),
+    );
     await tester.pumpAndSettle();
-    
   });
 }

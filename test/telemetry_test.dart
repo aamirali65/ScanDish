@@ -6,8 +6,13 @@ class _RecordingSink implements LogSink {
   final List<String> lines = [];
 
   @override
-  void write(LogLevel level, String tag, String message,
-      [Object? error, StackTrace? stack]) {
+  void write(
+    LogLevel level,
+    String tag,
+    String message, [
+    Object? error,
+    StackTrace? stack,
+  ]) {
     lines.add('${level.name}|$tag|$message');
   }
 }

@@ -58,7 +58,8 @@ class Recipe {
       rating: (json['rating'] as num?)?.toDouble() ?? 0,
       chefInsight: json['chefInsight'] as String? ?? '',
       tools: (json['tools'] as List<dynamic>? ?? const []).cast<String>(),
-      ingredients: (json['ingredients'] as List<dynamic>? ?? const []).cast<String>(),
+      ingredients: (json['ingredients'] as List<dynamic>? ?? const [])
+          .cast<String>(),
       steps: (json['steps'] as List<dynamic>? ?? const [])
           .map((step) => InstructionStep.fromJson(step as Map<String, dynamic>))
           .toList(),
@@ -162,8 +163,8 @@ class RecipeService {
     List<Recipe> customRecipes = const [],
     this.onFavoritesChanged,
     this.onCustomRecipesChanged,
-  })  : _repository = repository ?? RecipeRepository(),
-        _favoriteIds = {...favoriteIds} {
+  }) : _repository = repository ?? RecipeRepository(),
+       _favoriteIds = {...favoriteIds} {
     _custom.addAll(customRecipes);
   }
 

@@ -46,7 +46,9 @@ class ChatMessage {
     return ChatMessage(
       text: json['text'] as String? ?? '',
       isUser: json['isUser'] as bool? ?? false,
-      timestamp: DateTime.tryParse(json['timestamp'] as String? ?? '') ?? DateTime.now(),
+      timestamp:
+          DateTime.tryParse(json['timestamp'] as String? ?? '') ??
+          DateTime.now(),
     );
   }
 
@@ -68,7 +70,10 @@ abstract class AiService {
 
   /// [ingredients] is the current scan context. The answer must mention them
   /// when they are present, so the chef reply fits the user's kitchen.
-  Future<String> getChefResponse(String userMessage, {List<String> ingredients = const []});
+  Future<String> getChefResponse(
+    String userMessage, {
+    List<String> ingredients = const [],
+  });
 }
 
 /// Deterministic local implementation, so the whole loop works without network.
@@ -109,13 +114,16 @@ class FakeAiService implements AiService {
       'What can I cook with tomatoes and basil?',
       'Suggest a 15-minute healthy dinner.',
       'How do I make my marinara sauce thicker?',
-      'Give me a low-calorie high-protein idea.'
+      'Give me a low-calorie high-protein idea.',
     ];
   }
 
   // Chef chatbot response logic
   @override
-  Future<String> getChefResponse(String userMessage, {List<String> ingredients = const []}) async {
+  Future<String> getChefResponse(
+    String userMessage, {
+    List<String> ingredients = const [],
+  }) async {
     await Future.delayed(const Duration(seconds: 2)); // Mock thinking latency
 
     final msg = userMessage.toLowerCase();
@@ -123,7 +131,9 @@ class FakeAiService implements AiService {
 
     if (msg.contains('tomato') || msg.contains('basil')) {
       return "$context Tomato and basil is a classic pair. With them you can make Tuscan Creamy Chicken, a tomato basil soup, or a fresh bruschetta. If you have chicken, start with Tuscan Creamy Chicken. Shall I walk you through the steps?";
-    } else if (msg.contains('15-minute') || msg.contains('quick') || msg.contains('fast')) {
+    } else if (msg.contains('15-minute') ||
+        msg.contains('quick') ||
+        msg.contains('fast')) {
       return "$context For a fast dinner, try Creamy Basil Pasta. Boil any pasta you have and toss it with olive oil, garlic and chopped tomato. Fold in spinach and basil at the end, then finish with parmesan. It is ready in about 12 minutes.";
     } else if (msg.contains('calorie') || msg.contains('healthy')) {
       return "$context An Avocado Power Bowl is a good choice. Add sliced avocado, baby spinach, quinoa and cherry tomatoes, then top it with a poached egg. It has protein and healthy fats. Nutrition values are estimates.";

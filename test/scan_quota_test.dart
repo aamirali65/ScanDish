@@ -33,30 +33,36 @@ void main() {
       expect(service().read().used, 1);
     });
 
-    test('three scans exhaust the day and later scans stay at zero remaining', () async {
-      final quotaService = service();
-      await quotaService.consume();
-      await quotaService.consume();
-      await quotaService.consume();
+    test(
+      'three scans exhaust the day and later scans stay at zero remaining',
+      () async {
+        final quotaService = service();
+        await quotaService.consume();
+        await quotaService.consume();
+        await quotaService.consume();
 
-      final exhausted = quotaService.read();
-      expect(exhausted.isExhausted, isTrue);
-      expect(exhausted.remaining, 0);
+        final exhausted = quotaService.read();
+        expect(exhausted.isExhausted, isTrue);
+        expect(exhausted.remaining, 0);
 
-      final over = await quotaService.consume();
-      expect(over.remaining, 0);
-    });
+        final over = await quotaService.consume();
+        expect(over.remaining, 0);
+      },
+    );
 
-    test('the allowance resets at UTC midnight without a cleanup task', () async {
-      final quotaService = service();
-      await quotaService.consume();
-      await quotaService.consume();
-      expect(quotaService.read().used, 2);
+    test(
+      'the allowance resets at UTC midnight without a cleanup task',
+      () async {
+        final quotaService = service();
+        await quotaService.consume();
+        await quotaService.consume();
+        expect(quotaService.read().used, 2);
 
-      now = DateTime.utc(2026, 12, 15, 0, 0, 1);
-      expect(quotaService.read().used, 0);
-      expect(quotaService.read().remaining, 3);
-    });
+        now = DateTime.utc(2026, 12, 15, 0, 0, 1);
+        expect(quotaService.read().used, 0);
+        expect(quotaService.read().remaining, 3);
+      },
+    );
 
     test('the day key is UTC, not local time', () async {
       now = DateTime.utc(2026, 12, 14, 23, 59);

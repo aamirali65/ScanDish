@@ -89,9 +89,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
                   widthFactor: page.progress,
-                  child: Container(
-                    color: context.appColors.accentOrange,
-                  ),
+                  child: Container(color: context.appColors.accentOrange),
                 ),
               ),
             ),
@@ -138,27 +136,31 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         constraints: const BoxConstraints(maxWidth: 400),
                         decoration: BoxDecoration(
                           color: context.appColors.surfaceContainerLowest,
-                          borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.cardRadius,
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withValues(alpha: 0.04),
                               blurRadius: 40,
                               offset: const Offset(0, 20),
-                            )
+                            ),
                           ],
                         ),
                         clipBehavior: BoxHiddenRect.overflow,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                        child: AppImage(
-                          url: pageData.imageUrl,
-                          fit: BoxFit.cover,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.cardRadius,
+                          ),
+                          child: AppImage(
+                            url: pageData.imageUrl,
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              );
+                );
               },
             ),
           ),
@@ -172,13 +174,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(20, 48, 20, 40),
               decoration: BoxDecoration(
                 color: context.appColors.surfaceContainerLowest,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(32),
+                ),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.04),
                     blurRadius: 40,
                     offset: const Offset(0, -20),
-                  )
+                  ),
                 ],
               ),
               child: SafeArea(
@@ -197,14 +201,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           width: isActive ? 32 : 8,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: isActive ? context.appColors.primaryTeal : context.appColors.surfaceContainerHigh,
+                            color: isActive
+                                ? context.appColors.primaryTeal
+                                : context.appColors.surfaceContainerHigh,
                             borderRadius: BorderRadius.circular(999),
                           ),
                         );
                       }),
                     ),
                     const SizedBox(height: 24),
-                    
+
                     // Headline Text
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 300),
@@ -213,19 +219,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         children: [
                           Text(
                             page.title,
-                            style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                              fontSize: 28,
-                              letterSpacing: -0.01,
-                            ),
+                            style: Theme.of(context).textTheme.headlineLarge
+                                ?.copyWith(fontSize: 28, letterSpacing: -0.01),
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: 12),
                           Text(
                             page.subtitle,
-                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: context.appColors.textSecondary,
-                              fontSize: 18,
-                            ),
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(
+                                  color: context.appColors.textSecondary,
+                                  fontSize: 18,
+                                ),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -238,16 +243,22 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       onPressed: _onNext,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: context.appColors.primaryTeal,
-                        shadowColor: context.appColors.primaryTeal.withValues(alpha: 0.25),
+                        shadowColor: context.appColors.primaryTeal.withValues(
+                          alpha: 0.25,
+                        ),
                         elevation: 10,
                       ),
-                      child: Text(_currentIndex == _pages.length - 1 ? 'Get Started' : 'Next'),
+                      child: Text(
+                        _currentIndex == _pages.length - 1
+                            ? 'Get Started'
+                            : 'Next',
+                      ),
                     ),
                   ],
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

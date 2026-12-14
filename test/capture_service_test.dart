@@ -18,7 +18,9 @@ void main() {
     });
 
     test('can simulate a denied permission', () async {
-      final service = FakeCaptureService(nextResult: const CaptureResult.permissionDenied());
+      final service = FakeCaptureService(
+        nextResult: const CaptureResult.permissionDenied(),
+      );
 
       final result = await service.capture(CaptureSource.camera);
 
@@ -29,8 +31,14 @@ void main() {
 
   group('platform error mapping', () {
     test('access denied and restricted codes become permissionDenied', () {
-      for (final code in ['camera_access_denied', 'photo_access_denied', 'restricted']) {
-        final result = ImagePickerCaptureService.mapPlatformError(PlatformException(code: code));
+      for (final code in [
+        'camera_access_denied',
+        'photo_access_denied',
+        'restricted',
+      ]) {
+        final result = ImagePickerCaptureService.mapPlatformError(
+          PlatformException(code: code),
+        );
         expect(result.status, CaptureStatus.permissionDenied, reason: code);
       }
     });
@@ -61,7 +69,8 @@ void main() {
 
     test('a platform exception is mapped, not thrown', () async {
       final service = ImagePickerCaptureService(
-        pickImage: (_) async => throw PlatformException(code: 'camera_access_denied'),
+        pickImage: (_) async =>
+            throw PlatformException(code: 'camera_access_denied'),
       );
 
       final result = await service.capture(CaptureSource.camera);

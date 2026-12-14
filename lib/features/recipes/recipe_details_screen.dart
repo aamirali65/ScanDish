@@ -14,7 +14,8 @@ class RecipeDetailsScreen extends ConsumerStatefulWidget {
   const RecipeDetailsScreen({super.key, required this.recipeId});
 
   @override
-  ConsumerState<RecipeDetailsScreen> createState() => _RecipeDetailsScreenState();
+  ConsumerState<RecipeDetailsScreen> createState() =>
+      _RecipeDetailsScreenState();
 }
 
 class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
@@ -87,14 +88,18 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTheme.dialogRadius),
+        ),
         title: const Text('Cooking Step Done!'),
-        content: const Text('The timer has completed. Ready to move to the next chef step! 🍳🏆'),
+        content: const Text(
+          'The timer has completed. Ready to move to the next chef step! 🍳🏆',
+        ),
         actions: [
           ElevatedButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Awesome'),
-          )
+          ),
         ],
       ),
     );
@@ -110,7 +115,11 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-        body: Center(child: CircularProgressIndicator(color: context.appColors.primaryTeal)),
+        body: Center(
+          child: CircularProgressIndicator(
+            color: context.appColors.primaryTeal,
+          ),
+        ),
       );
     }
 
@@ -135,17 +144,18 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                 SizedBox(
                   height: 320,
                   width: double.infinity,
-                  child: AppImage(
-                    url: recipe.imageUrl,
-                    fit: BoxFit.cover,
-                  ),
+                  child: AppImage(url: recipe.imageUrl, fit: BoxFit.cover),
                 ),
                 // Custom Overlay shadow
                 Positioned.fill(
                   child: Container(
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [Colors.black45, Colors.transparent, Colors.black45],
+                        colors: [
+                          Colors.black45,
+                          Colors.transparent,
+                          Colors.black45,
+                        ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                       ),
@@ -164,20 +174,31 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                         backgroundColor: Colors.black26,
                         child: IconButton(
                           tooltip: 'Go back',
-                          icon: const Icon(Icons.arrow_back, color: Colors.white),
+                          icon: const Icon(
+                            Icons.arrow_back,
+                            color: Colors.white,
+                          ),
                           onPressed: () => context.pop(),
                         ),
                       ),
                       CircleAvatar(
                         backgroundColor: Colors.black26,
                         child: IconButton(
-                          tooltip: recipe.isFavorited ? 'Remove from favourites' : 'Save recipe',
+                          tooltip: recipe.isFavorited
+                              ? 'Remove from favourites'
+                              : 'Save recipe',
                           icon: Icon(
-                            recipe.isFavorited ? Icons.favorite : Icons.favorite_border,
-                            color: recipe.isFavorited ? context.appColors.softRed : Colors.white,
+                            recipe.isFavorited
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: recipe.isFavorited
+                                ? context.appColors.softRed
+                                : Colors.white,
                           ),
                           onPressed: () async {
-                            await ref.read(recipeServiceProvider).toggleFavorite(recipe.id);
+                            await ref
+                                .read(recipeServiceProvider)
+                                .toggleFavorite(recipe.id);
                             setState(() {
                               recipe.isFavorited = !recipe.isFavorited;
                             });
@@ -199,9 +220,14 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                         children: recipe.tags.map((tag) {
                           return Container(
                             margin: const EdgeInsets.only(right: 8),
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
-                              color: context.appColors.primaryTeal.withValues(alpha: 0.85),
+                              color: context.appColors.primaryTeal.withValues(
+                                alpha: 0.85,
+                              ),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -218,11 +244,12 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                       const SizedBox(height: 8),
                       Text(
                         recipe.title,
-                        style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                          color: Colors.white,
-                          fontSize: 28,
-                          letterSpacing: -0.01,
-                        ),
+                        style: Theme.of(context).textTheme.headlineLarge
+                            ?.copyWith(
+                              color: Colors.white,
+                              fontSize: 28,
+                              letterSpacing: -0.01,
+                            ),
                       ),
                     ],
                   ),
@@ -239,9 +266,21 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildStatTile(Icons.schedule, recipe.time, 'Cooking Time'),
-                      _buildStatTile(Icons.emoji_events_outlined, recipe.difficulty, 'Difficulty'),
-                      _buildStatTile(Icons.local_fire_department_outlined, '${recipe.calories} kcal', 'Calories'),
+                      _buildStatTile(
+                        Icons.schedule,
+                        recipe.time,
+                        'Cooking Time',
+                      ),
+                      _buildStatTile(
+                        Icons.emoji_events_outlined,
+                        recipe.difficulty,
+                        'Difficulty',
+                      ),
+                      _buildStatTile(
+                        Icons.local_fire_department_outlined,
+                        '${recipe.calories} kcal',
+                        'Calories',
+                      ),
                     ],
                   ),
                   const SizedBox(height: 28),
@@ -250,16 +289,27 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: context.appColors.accentOrange.withValues(alpha: 0.08),
+                      color: context.appColors.accentOrange.withValues(
+                        alpha: 0.08,
+                      ),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: context.appColors.accentOrange.withValues(alpha: 0.3), width: 1.5),
+                      border: Border.all(
+                        color: context.appColors.accentOrange.withValues(
+                          alpha: 0.3,
+                        ),
+                        width: 1.5,
+                      ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.lightbulb, color: context.appColors.accentOrange, size: 22),
+                            Icon(
+                              Icons.lightbulb,
+                              color: context.appColors.accentOrange,
+                              size: 22,
+                            ),
                             const SizedBox(width: 8),
                             Text(
                               "Chef's Professional Insight",
@@ -290,10 +340,8 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                   if (recipe.tools.isNotEmpty) ...[
                     Text(
                       'Required Tools',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                      ),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(fontSize: 18, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 10),
                     Wrap(
@@ -302,9 +350,15 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                       children: recipe.tools.map((tool) {
                         return Chip(
                           label: Text(tool),
-                          backgroundColor: context.appColors.surfaceContainerLow,
-                          labelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          backgroundColor:
+                              context.appColors.surfaceContainerLow,
+                          labelStyle: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                           side: BorderSide.none,
                         );
                       }).toList(),
@@ -336,7 +390,11 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                             children: [
                               Padding(
                                 padding: EdgeInsets.only(top: 4.0),
-                                child: Icon(Icons.radio_button_checked, color: context.appColors.primaryTealContainer, size: 14),
+                                child: Icon(
+                                  Icons.radio_button_checked,
+                                  color: context.appColors.primaryTealContainer,
+                                  size: 14,
+                                ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -388,10 +446,15 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                               children: [
                                 CircleAvatar(
                                   radius: 14,
-                                  backgroundColor: context.appColors.primaryTeal,
+                                  backgroundColor:
+                                      context.appColors.primaryTeal,
                                   child: Text(
                                     step.number.toString(),
-                                    style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(width: 12),
@@ -427,7 +490,10 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    Icon(Icons.timer_outlined, color: context.appColors.primaryTeal),
+                                    Icon(
+                                      Icons.timer_outlined,
+                                      color: context.appColors.primaryTeal,
+                                    ),
                                     const SizedBox(width: 12),
                                     Text(
                                       _formatTime(_secondsLeft),
@@ -439,19 +505,31 @@ class _RecipeDetailsScreenState extends ConsumerState<RecipeDetailsScreen> {
                                     ),
                                     const Spacer(),
                                     IconButton(
-                                      tooltip: _isTimerRunning ? 'Pause timer' : 'Start timer',
-                                      icon: Icon(_isTimerRunning ? Icons.pause_circle : Icons.play_circle, color: context.appColors.primaryTeal, size: 28),
+                                      tooltip: _isTimerRunning
+                                          ? 'Pause timer'
+                                          : 'Start timer',
+                                      icon: Icon(
+                                        _isTimerRunning
+                                            ? Icons.pause_circle
+                                            : Icons.play_circle,
+                                        color: context.appColors.primaryTeal,
+                                        size: 28,
+                                      ),
                                       onPressed: _toggleTimer,
                                     ),
                                     IconButton(
                                       tooltip: 'Reset timer',
-                                      icon: Icon(Icons.replay, color: context.appColors.textSecondary, size: 24),
+                                      icon: Icon(
+                                        Icons.replay,
+                                        color: context.appColors.textSecondary,
+                                        size: 24,
+                                      ),
                                       onPressed: _resetTimer,
                                     ),
                                   ],
                                 ),
                               ),
-                            ]
+                            ],
                           ],
                         ),
                       );

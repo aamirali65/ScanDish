@@ -34,7 +34,11 @@ class AdBannerSlot extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.campaign_outlined, size: 18, color: context.appColors.textSecondary),
+            Icon(
+              Icons.campaign_outlined,
+              size: 18,
+              color: context.appColors.textSecondary,
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -51,7 +55,10 @@ class AdBannerSlot extends ConsumerWidget {
                   ),
                   Text(
                     'Free plan · banners keep scans free',
-                    style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: context.appColors.textSecondary,
+                    ),
                   ),
                 ],
               ),

@@ -20,10 +20,9 @@ void main() {
 
   testWidgets('explains the cap and offers the upgrade', (tester) async {
     var upgraded = false;
-    await tester.pumpWidget(_wrap(ScanLimitView(
-      quota: quota,
-      onUpgrade: () => upgraded = true,
-    )));
+    await tester.pumpWidget(
+      _wrap(ScanLimitView(quota: quota, onUpgrade: () => upgraded = true)),
+    );
 
     expect(find.text('You used all 3 free scans today'), findsOneWidget);
     expect(find.textContaining('midnight UTC'), findsOneWidget);
@@ -33,17 +32,16 @@ void main() {
   });
 
   testWidgets('shows restore only when a callback is provided', (tester) async {
-    await tester.pumpWidget(_wrap(ScanLimitView(
-      quota: quota,
-      onUpgrade: () {},
-    )));
+    await tester.pumpWidget(
+      _wrap(ScanLimitView(quota: quota, onUpgrade: () {})),
+    );
     expect(find.text('Restore purchases'), findsNothing);
 
-    await tester.pumpWidget(_wrap(ScanLimitView(
-      quota: quota,
-      onUpgrade: () {},
-      onRestore: () async {},
-    )));
+    await tester.pumpWidget(
+      _wrap(
+        ScanLimitView(quota: quota, onUpgrade: () {}, onRestore: () async {}),
+      ),
+    );
     expect(find.text('Restore purchases'), findsOneWidget);
   });
 }

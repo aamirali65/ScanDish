@@ -33,32 +33,20 @@ class AppRouter {
     initialLocation: splash,
     debugLogDiagnostics: true,
     routes: [
-      GoRoute(
-        path: splash,
-        builder: (context, state) => const SplashScreen(),
-      ),
+      GoRoute(path: splash, builder: (context, state) => const SplashScreen()),
       GoRoute(
         path: onboarding,
         builder: (context, state) => const OnboardingScreen(),
       ),
       // Auth routes removed in v1 (ADR-015: anonymous-only).
       // Keeping placeholders for backwards compatibility if deep-linked.
-      GoRoute(
-        path: login,
-        builder: (context, state) => const HomeScreen(),
-      ),
-      GoRoute(
-        path: register,
-        builder: (context, state) => const HomeScreen(),
-      ),
+      GoRoute(path: login, builder: (context, state) => const HomeScreen()),
+      GoRoute(path: register, builder: (context, state) => const HomeScreen()),
       GoRoute(
         path: forgotPassword,
         builder: (context, state) => const HomeScreen(),
       ),
-      GoRoute(
-        path: home,
-        builder: (context, state) => const HomeScreen(),
-      ),
+      GoRoute(path: home, builder: (context, state) => const HomeScreen()),
       GoRoute(
         path: scanner,
         builder: (context, state) => const ScannerScreen(),
@@ -78,10 +66,7 @@ class AppRouter {
         path: uploadRecipe,
         builder: (context, state) => const UploadRecipeScreen(),
       ),
-      GoRoute(
-        path: aiChat,
-        builder: (context, state) => const AIChatScreen(),
-      ),
+      GoRoute(path: aiChat, builder: (context, state) => const AIChatScreen()),
       GoRoute(
         path: premium,
         builder: (context, state) => const PremiumScreen(),

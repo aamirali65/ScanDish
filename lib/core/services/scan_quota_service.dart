@@ -46,7 +46,11 @@ class ScanQuotaService {
 
   DateTime get _nextResetUtc {
     final now = _clock().toUtc();
-    return DateTime.utc(now.year, now.month, now.day).add(const Duration(days: 1));
+    return DateTime.utc(
+      now.year,
+      now.month,
+      now.day,
+    ).add(const Duration(days: 1));
   }
 
   int get totalScans => _store.getInt(HiveKeys.totalScans) ?? 0;
@@ -73,6 +77,10 @@ class ScanQuotaService {
     await _store.setString(HiveKeys.scanQuotaDay, _todayKey);
     await _store.setInt(HiveKeys.scanQuotaCount, used);
     await _store.setInt(HiveKeys.totalScans, totalScans + 1);
-    return ScanQuota(used: used, limit: freeDailyLimit, resetsAt: _nextResetUtc);
+    return ScanQuota(
+      used: used,
+      limit: freeDailyLimit,
+      resetsAt: _nextResetUtc,
+    );
   }
 }

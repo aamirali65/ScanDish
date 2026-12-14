@@ -30,28 +30,32 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   final List<NotificationItem> _notifications = [
     NotificationItem(
       title: 'New Sourdough Tip from Aria!',
-      description: 'Aria Henderson updated her Bulk Fermentation step guide. Check it out!',
+      description:
+          'Aria Henderson updated her Bulk Fermentation step guide. Check it out!',
       time: '2 hrs ago',
       icon: Icons.chat_bubble_outline,
       isRead: false,
     ),
     NotificationItem(
       title: 'Avocado Bowl is trending!',
-      description: 'Your saved Avocado Power Bowl recipe has reached 500+ likes today.',
+      description:
+          'Your saved Avocado Power Bowl recipe has reached 500+ likes today.',
       time: '5 hrs ago',
       icon: Icons.trending_up,
       isRead: false,
     ),
     NotificationItem(
       title: 'Chef AI Premium Discount!',
-      description: 'Get 40% OFF the annual ScanDish Pro plan using code SCAN40.',
+      description:
+          'Get 40% OFF the annual ScanDish Pro plan using code SCAN40.',
       time: '1 day ago',
       icon: Icons.workspace_premium,
       isRead: true,
     ),
     NotificationItem(
       title: 'Welcome to ScanDish!',
-      description: 'Ready to scan? Point your camera at any ingredients on your kitchen counter.',
+      description:
+          'Ready to scan? Point your camera at any ingredients on your kitchen counter.',
       time: '3 days ago',
       icon: Icons.restaurant,
       isRead: true,
@@ -84,7 +88,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 }
               });
             },
-            child: Text('Mark all read', style: TextStyle(color: context.appColors.primaryTeal, fontSize: 12)),
+            child: Text(
+              'Mark all read',
+              style: TextStyle(
+                color: context.appColors.primaryTeal,
+                fontSize: 12,
+              ),
+            ),
           ),
           const SizedBox(width: 8),
         ],
@@ -94,7 +104,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.notifications_none, size: 64, color: context.appColors.outlineVariant),
+                  Icon(
+                    Icons.notifications_none,
+                    size: 64,
+                    color: context.appColors.outlineVariant,
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     'No notifications yet',
@@ -107,7 +121,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
             )
           : ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 12.0,
+              ),
               itemCount: _notifications.length,
               itemBuilder: (context, index) {
                 final item = _notifications[index];
@@ -115,10 +132,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   margin: const EdgeInsets.only(bottom: 12.0),
                   padding: const EdgeInsets.all(16.0),
                   decoration: BoxDecoration(
-                    color: item.isRead ? context.appColors.surfaceContainerLowest : context.appColors.primaryTeal.withValues(alpha: 0.04),
+                    color: item.isRead
+                        ? context.appColors.surfaceContainerLowest
+                        : context.appColors.primaryTeal.withValues(alpha: 0.04),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: item.isRead ? Colors.transparent : context.appColors.primaryTeal.withValues(alpha: 0.1),
+                      color: item.isRead
+                          ? Colors.transparent
+                          : context.appColors.primaryTeal.withValues(
+                              alpha: 0.1,
+                            ),
                     ),
                   ),
                   child: Row(
@@ -127,12 +150,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: item.isRead ? context.appColors.surfaceContainerLow : context.appColors.primaryTeal.withValues(alpha: 0.1),
+                          color: item.isRead
+                              ? context.appColors.surfaceContainerLow
+                              : context.appColors.primaryTeal.withValues(
+                                  alpha: 0.1,
+                                ),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           item.icon,
-                          color: item.isRead ? context.appColors.textSecondary : context.appColors.primaryTeal,
+                          color: item.isRead
+                              ? context.appColors.textSecondary
+                              : context.appColors.primaryTeal,
                           size: 20,
                         ),
                       ),
@@ -148,7 +177,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                   child: Text(
                                     item.title,
                                     style: GoogleFonts.nunito(
-                                      fontWeight: item.isRead ? FontWeight.w600 : FontWeight.w800,
+                                      fontWeight: item.isRead
+                                          ? FontWeight.w600
+                                          : FontWeight.w800,
                                       fontSize: 14,
                                       color: context.appColors.textPrimary,
                                     ),
@@ -156,7 +187,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                 ),
                                 Text(
                                   item.time,
-                                  style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: context.appColors.textSecondary,
+                                  ),
                                 ),
                               ],
                             ),

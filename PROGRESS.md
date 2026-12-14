@@ -7,8 +7,8 @@
 Last updated: **2026-12-09**
 Current phase: **Phase 5 — AI Worker (local)**
 Phase status: **in-progress**
-Tasks completed in this run: **34 / 40**
-Next task: **P5-04 — `wrangler dev --local` smoke matrix**
+Tasks completed in this run: **35 / 40**
+Next task: **P5-05 — Phase 5 gate: tests, dry-run, docs, merge, push**
 
 ---
 
@@ -224,8 +224,20 @@ No deploy, no account and no key until Phase 8.
 | P5-01 | Worker skeleton with request validation | done | `backend/` Worker, `/health` + `/v1/scan` + `/v1/chat`, device header, body/image/type checks, model-output validation, error shape, 18 tests, ADR-022 |
 | P5-02 | Mocked Gemini binding, prompt and exact output schema | done | `src/prompt.js` (system instruction, scan/chat prompt, JSON response schemas), `src/mock_gemini.js` (deterministic stub, same text as the app fake), `AI_MODE=mock` default in `wrangler.toml`, health reports `aiMode`; 11 new tests; live local scan/chat return 200 and spend quota |
 | P5-03 | Quota hardening | done | UTC-day rollover by key (no cleanup job), per-device isolation, 48 h KV TTL on writes and refunds, fail-closed on a corrupt count, `resetsAt` in every quota response, `Retry-After` on 429, chat refund test; 7 new tests (`test/quota.test.js`); live 5-then-429 run |
-| P5-04 | `wrangler dev --local` end-to-end smoke with the stub model | todo | Real HTTP calls through the Worker, no key |
+| P5-04 | `wrangler dev --local` end-to-end smoke with the stub model | done | `backend/scripts/smoke.js` (`npm run smoke`): 26 HTTP checks covering health, scan, chat, 401/415/400/405/404 and the 429 with `Retry-After`; fresh device ids per run; exit 1 on failure; ran twice green, and exit 1 against a dead port |
 | P5-05 | Phase gate: tests, dry-run, docs, merge, push | todo | |
+
+### P5-04 evidence (2026-12-09, Node 24.19.0, wrangler 4.172.1)
+
+| Command | Result |
+| --- | --- |
+| `npm run dev` + `npm run smoke` | **26/26 checks passed** |
+| `npm run smoke` again | **26/26 checks passed** — repeatable with fresh device ids |
+| `SMOKE_BASE_URL=http://127.0.0.1:8799 npm run smoke` | **exit 1**, "Smoke test could not finish: fetch failed" |
+
+- Check groups: health (4), scan (8), chat (4), validation (6), quota (4).
+- Leftover `workerd.exe` processes from the local runs were stopped afterwards; port
+  8787 now refuses connections.
 
 ### P5-03 evidence (2026-12-09, Node 24.19.0, wrangler 4.172.1)
 
@@ -330,7 +342,7 @@ with interfaces, fakes, and local tooling.
 | 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
 | 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | done | Core product with mocks | Capture, permission states, scan → match → recipe, chat with scan context, retry and empty states |
-| 5 | in-progress | AI Worker (local) | Skeleton, validation, prompt/schema, stub model and hardened quota done; next: the local smoke matrix, then the gate |
+| 5 | in-progress | AI Worker (local) | Skeleton, validation, prompt/schema, stub model, hardened quota and a green smoke matrix are done; the phase gate is next |
 | 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
 | 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
 | 8 | todo | Credentialed integration & launch | Deploy Worker, activate RevenueCat/AdMob/Firebase, store listing, privacy, staged rollout |

@@ -25,7 +25,11 @@ class UserProfile {
     return 'Anonymous • device $short';
   }
 
-  UserProfile copyWith({String? displayName, String? photoUrl, bool? isPremium}) {
+  UserProfile copyWith({
+    String? displayName,
+    String? photoUrl,
+    bool? isPremium,
+  }) {
     return UserProfile(
       id: id,
       displayName: displayName ?? this.displayName,
@@ -63,8 +67,8 @@ class SessionService {
   SessionService({
     required DeviceIdSource deviceIds,
     EntitlementSource entitlement = const _NoEntitlement(),
-  })  : _deviceIds = deviceIds,
-        _entitlement = entitlement;
+  }) : _deviceIds = deviceIds,
+       _entitlement = entitlement;
 
   final DeviceIdSource _deviceIds;
   final EntitlementSource _entitlement;
@@ -74,7 +78,8 @@ class SessionService {
   bool get isAuthenticated => _current != null;
   bool get isPremium => _current?.isPremium ?? false;
 
-  final StreamController<UserProfile?> _controller = StreamController<UserProfile?>.broadcast();
+  final StreamController<UserProfile?> _controller =
+      StreamController<UserProfile?>.broadcast();
   Stream<UserProfile?> get sessionChanges => _controller.stream;
 
   /// Creates (or returns) the anonymous session for this install.

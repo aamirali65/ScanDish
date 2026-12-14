@@ -7,6 +7,14 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- **Phase 7 CI and release engineering:**
+  - GitHub Actions workflow with two jobs: app (format, analyze, test, debug APK
+    artifact) and Worker (tests, `wrangler deploy --dry-run`). No secrets required.
+  - Release signing reads `android/key.properties` when it exists and falls back to
+    the debug key for local checks; the keystore and properties stay gitignored.
+  - `docs/RELEASE.md` covers versioning, keystore creation, CI signing secrets,
+    build outputs and the pre-release checklist.
+  - `README.md` rewritten to match the shipped app, its structure and its docs.
 - **Phase 6 monetization and telemetry (local adapters):**
   - A working paywall: monthly/annual plan selection, a mock purchase that persists
     the Pro flag on the device, restore, and a subscription-details sheet. No payment

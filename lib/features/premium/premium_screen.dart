@@ -28,20 +28,25 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     if (_isProcessing) return;
     setState(() => _isProcessing = true);
 
-    final result = await ref.read(entitlementServiceProvider).purchase(_selectedPlan);
+    final result = await ref
+        .read(entitlementServiceProvider)
+        .purchase(_selectedPlan);
 
     if (!mounted) return;
     setState(() => _isProcessing = false);
 
     switch (result) {
       case PurchaseResult.success:
-        ref.read(telemetryProvider).track(
-          TelemetryEvent.purchaseCompleted,
-          properties: {'plan': _selectedPlan.id},
-        );
+        ref
+            .read(telemetryProvider)
+            .track(
+              TelemetryEvent.purchaseCompleted,
+              properties: {'plan': _selectedPlan.id},
+            );
         await _showResultDialog(
           title: 'You are now Pro',
-          message: 'Unlimited scans, chef chat and no ads are active on this device.',
+          message:
+              'Unlimited scans, chef chat and no ads are active on this device.',
           confirmLabel: 'Start cooking',
           popScreen: true,
         );
@@ -87,7 +92,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
   }
 
   void _showSnack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _showResultDialog({
@@ -99,7 +106,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
     return showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTheme.dialogRadius),
+        ),
         title: Text(title),
         content: Text(message),
         actions: [
@@ -128,20 +137,28 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             children: [
               Text(
                 'Subscription details',
-                style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                style: Theme.of(
+                  sheetContext,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 12),
               Text(
                 'ScanDish Pro is a recurring subscription billed through Google Play. '
                 'The plan renews until you cancel in Google Play → Subscriptions. '
                 'Prices and cancellation terms are shown by the store at checkout.',
-                style: TextStyle(fontSize: 13, color: context.appColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: context.appColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
                 'In this build the paywall runs in local demo mode: no payment is '
                 'taken and the Pro flag is stored on this device only.',
-                style: TextStyle(fontSize: 13, color: context.appColors.textSecondary),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: context.appColors.textSecondary,
+                ),
               ),
             ],
           ),
@@ -164,7 +181,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             right: -100,
             child: CircleAvatar(
               radius: 180,
-              backgroundColor: context.appColors.primaryTeal.withValues(alpha: 0.08),
+              backgroundColor: context.appColors.primaryTeal.withValues(
+                alpha: 0.08,
+              ),
             ),
           ),
           Positioned(
@@ -172,12 +191,17 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             left: -100,
             child: CircleAvatar(
               radius: 200,
-              backgroundColor: context.appColors.accentOrange.withValues(alpha: 0.06),
+              backgroundColor: context.appColors.accentOrange.withValues(
+                alpha: 0.06,
+              ),
             ),
           ),
           SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24.0,
+                vertical: 16.0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -185,7 +209,11 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     alignment: Alignment.centerLeft,
                     child: IconButton(
                       tooltip: 'Close',
-                      icon: Icon(Icons.close, color: context.appColors.textPrimary, size: 28),
+                      icon: Icon(
+                        Icons.close,
+                        color: context.appColors.textPrimary,
+                        size: 28,
+                      ),
                       onPressed: () => context.pop(),
                     ),
                   ),
@@ -194,10 +222,16 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: context.appColors.accentOrange.withValues(alpha: 0.2),
+                      color: context.appColors.accentOrange.withValues(
+                        alpha: 0.2,
+                      ),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.workspace_premium, color: context.appColors.accentOrange, size: 40),
+                    child: Icon(
+                      Icons.workspace_premium,
+                      color: context.appColors.accentOrange,
+                      size: 40,
+                    ),
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -228,9 +262,12 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: context.appColors.surfaceContainerLowest.withValues(alpha: 0.7),
+                      color: context.appColors.surfaceContainerLowest
+                          .withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.5),
+                      ),
                     ),
                     child: Column(
                       children: [
@@ -239,19 +276,28 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                           'Unlimited AI Ingredient Scans',
                           'No daily scan caps or matching delays.',
                         ),
-                        Divider(height: 24, color: context.appColors.outlineVariant),
+                        Divider(
+                          height: 24,
+                          color: context.appColors.outlineVariant,
+                        ),
                         _buildFeatureRow(
                           Icons.psychology_outlined,
                           'Deep Culinary Guides',
                           'Unlock full instructions, step timers, and tips.',
                         ),
-                        Divider(height: 24, color: context.appColors.outlineVariant),
+                        Divider(
+                          height: 24,
+                          color: context.appColors.outlineVariant,
+                        ),
                         _buildFeatureRow(
                           Icons.volunteer_activism_outlined,
                           'Premium Chef AI Chatbot',
                           'Detailed chats with zero waiting.',
                         ),
-                        Divider(height: 24, color: context.appColors.outlineVariant),
+                        Divider(
+                          height: 24,
+                          color: context.appColors.outlineVariant,
+                        ),
                         _buildFeatureRow(
                           Icons.block_outlined,
                           'Ad-Free Cooking Platform',
@@ -268,10 +314,14 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     const SizedBox(height: 28),
                   ],
                   ElevatedButton(
-                    onPressed: _isProcessing || isPremium ? null : _handleUpgrade,
+                    onPressed: _isProcessing || isPremium
+                        ? null
+                        : _handleUpgrade,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: context.appColors.primaryTeal,
-                      shadowColor: context.appColors.primaryTeal.withValues(alpha: 0.3),
+                      shadowColor: context.appColors.primaryTeal.withValues(
+                        alpha: 0.3,
+                      ),
                       elevation: 8,
                       minimumSize: const Size(260, 50),
                     ),
@@ -279,9 +329,14 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                         ? const SizedBox(
                             width: 20,
                             height: 20,
-                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
                           )
-                        : Text(isPremium ? 'Pro is active' : 'Upgrade to Pro Now'),
+                        : Text(
+                            isPremium ? 'Pro is active' : 'Upgrade to Pro Now',
+                          ),
                   ),
                   const SizedBox(height: 12),
                   // Wrap, not Row: at 2x text the two links move to two lines
@@ -295,18 +350,27 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                         onPressed: _isProcessing ? null : _handleRestore,
                         child: Text(
                           'Restore Purchases',
-                          style: TextStyle(color: context.appColors.textSecondary, fontSize: 12),
+                          style: TextStyle(
+                            color: context.appColors.textSecondary,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                       Text(
                         '•',
-                        style: TextStyle(color: context.appColors.outlineVariant, fontSize: 12),
+                        style: TextStyle(
+                          color: context.appColors.outlineVariant,
+                          fontSize: 12,
+                        ),
                       ),
                       TextButton(
                         onPressed: _showSubscriptionInfo,
                         child: Text(
                           'Subscription Terms',
-                          style: TextStyle(color: context.appColors.textSecondary, fontSize: 12),
+                          style: TextStyle(
+                            color: context.appColors.textSecondary,
+                            fontSize: 12,
+                          ),
                         ),
                       ),
                     ],
@@ -331,7 +395,11 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         remaining == 0
             ? 'Free scans used up — resets at midnight UTC'
             : '$remaining of $limit free scans left today',
-        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: context.appColors.textPrimary),
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: context.appColors.textPrimary,
+        ),
       ),
     );
   }
@@ -380,23 +448,32 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             children: [
               Text(
                 title,
-                style: GoogleFonts.nunito(fontWeight: FontWeight.w700, fontSize: 14, color: context.appColors.textPrimary),
+                style: GoogleFonts.nunito(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14,
+                  color: context.appColors.textPrimary,
+                ),
               ),
               const SizedBox(height: 2),
               Text(
                 subtitle,
-                style: GoogleFonts.nunito(fontSize: 12, color: context.appColors.textSecondary),
+                style: GoogleFonts.nunito(
+                  fontSize: 12,
+                  color: context.appColors.textSecondary,
+                ),
               ),
             ],
           ),
-        )
+        ),
       ],
     );
   }
 
   Widget _buildPlanCard(ProPlan plan, {required bool isBestValue}) {
     final isSelected = _selectedPlan == plan;
-    final title = plan == ProPlan.annual ? 'Annual Plan (Save 40%)' : 'Monthly Plan';
+    final title = plan == ProPlan.annual
+        ? 'Annual Plan (Save 40%)'
+        : 'Monthly Plan';
     final subtext = plan == ProPlan.annual
         ? r'Equivalent to $2.99/month'
         : 'Cancel at any time';
@@ -413,7 +490,9 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
           decoration: BoxDecoration(
             color: isSelected
                 ? context.appColors.surfaceContainerLowest
-                : context.appColors.surfaceContainerLowest.withValues(alpha: 0.5),
+                : context.appColors.surfaceContainerLowest.withValues(
+                    alpha: 0.5,
+                  ),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: isSelected
@@ -426,8 +505,12 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(
-                isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-                color: isSelected ? context.appColors.primaryTeal : context.appColors.textSecondary,
+                isSelected
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
+                color: isSelected
+                    ? context.appColors.primaryTeal
+                    : context.appColors.textSecondary,
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -441,16 +524,23 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                             title,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.nunito(fontWeight: FontWeight.bold, fontSize: 14),
+                            style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
                           ),
                         ),
                         if (isBestValue) ...[
                           const SizedBox(width: 8),
                           Flexible(
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
-                                color: context.appColors.accentOrange.withValues(alpha: 0.15),
+                                color: context.appColors.accentOrange
+                                    .withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(99),
                               ),
                               child: const FittedBox(
@@ -470,7 +560,13 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text(subtext, style: TextStyle(fontSize: 12, color: context.appColors.textSecondary)),
+                    Text(
+                      subtext,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.appColors.textSecondary,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       plan.priceLabel,

@@ -17,10 +17,11 @@ class ScannerScreen extends ConsumerStatefulWidget {
   ConsumerState<ScannerScreen> createState() => _ScannerScreenState();
 }
 
-class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTickerProviderStateMixin {
+class _ScannerScreenState extends ConsumerState<ScannerScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scanLineAnimation;
-  
+
   bool _isAnalyzing = true;
   bool _flashOn = false;
   bool _isCapturing = false;
@@ -59,7 +60,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTheme.dialogRadius),
+          ),
           title: const Text('Add Ingredient'),
           content: TextField(
             controller: textController,
@@ -71,19 +74,26 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text('Cancel', style: TextStyle(color: context.appColors.textSecondary)),
+              child: Text(
+                'Cancel',
+                style: TextStyle(color: context.appColors.textSecondary),
+              ),
             ),
             ElevatedButton(
               onPressed: () {
                 final name = textController.text.trim();
                 if (name.isNotEmpty) {
-                  ref.read(detectedIngredientsProvider.notifier).addIngredient(name);
+                  ref
+                      .read(detectedIngredientsProvider.notifier)
+                      .addIngredient(name);
                 }
                 Navigator.pop(context);
               },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(80, 44),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: const Text('Add'),
             ),
@@ -105,7 +115,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
 
     switch (result.status) {
       case CaptureStatus.success:
-        ref.read(capturedScanProvider.notifier).set(
+        ref
+            .read(capturedScanProvider.notifier)
+            .set(
               CapturedScan(
                 bytes: result.bytes!,
                 label: result.label ?? 'captured.jpg',
@@ -118,14 +130,19 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
       case CaptureStatus.permissionDenied:
         await _showCaptureProblem(
           title: 'Camera or photo access is off',
-          message: 'Turn on camera and photo access for ScanDish in your device settings, then try again.',
+          message:
+              'Turn on camera and photo access for ScanDish in your device settings, then try again.',
           retry: () => _capture(source),
         );
       case CaptureStatus.unavailable:
         await _showCaptureProblem(
           title: 'Capture is not available',
-          message: result.message ?? 'This device cannot open the camera or gallery.',
-          retryLabel: source == CaptureSource.camera ? 'Use gallery' : 'Try again',
+          message:
+              result.message ??
+              'This device cannot open the camera or gallery.',
+          retryLabel: source == CaptureSource.camera
+              ? 'Use gallery'
+              : 'Try again',
           retry: () => _capture(
             source == CaptureSource.camera ? CaptureSource.gallery : source,
           ),
@@ -142,7 +159,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        action: onRetry == null ? null : SnackBarAction(label: 'Retry', onPressed: onRetry),
+        action: onRetry == null
+            ? null
+            : SnackBarAction(label: 'Retry', onPressed: onRetry),
       ),
     );
   }
@@ -157,7 +176,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.dialogRadius)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTheme.dialogRadius),
+          ),
           title: Text(title),
           content: Text(message),
           actions: [
@@ -171,7 +192,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                   Navigator.pop(dialogContext);
                   retry();
                 },
-                style: ElevatedButton.styleFrom(minimumSize: const Size(96, 48)),
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(96, 48),
+                ),
                 child: Text(retryLabel),
               ),
           ],
@@ -248,9 +271,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.transparent),
               ),
-              child: CustomPaint(
-                painter: ScannerFocusBracketPainter(),
-              ),
+              child: CustomPaint(painter: ScannerFocusBracketPainter()),
             ),
           ),
 
@@ -259,7 +280,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
             animation: _scanLineAnimation,
             builder: (context, child) {
               return Positioned(
-                top: MediaQuery.of(context).size.height * _scanLineAnimation.value,
+                top:
+                    MediaQuery.of(context).size.height *
+                    _scanLineAnimation.value,
                 left: MediaQuery.of(context).size.width * 0.15,
                 right: MediaQuery.of(context).size.width * 0.15,
                 child: Container(
@@ -270,7 +293,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                         color: context.appColors.primaryTealContainer,
                         blurRadius: 10,
                         spreadRadius: 2,
-                      )
+                      ),
                     ],
                     gradient: LinearGradient(
                       colors: [
@@ -334,16 +357,25 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
               right: 0,
               child: Center(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.2),
+                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.radar, color: context.appColors.primaryTealContainer, size: 18),
+                      Icon(
+                        Icons.radar,
+                        color: context.appColors.primaryTealContainer,
+                        size: 18,
+                      ),
                       const SizedBox(width: 8),
                       Text(
                         'ANALYZING INGREDIENTS...',
@@ -373,20 +405,31 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     color: context.appColors.primaryTealContainer,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: context.appColors.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
+                      BoxShadow(
+                        color: context.appColors.primaryTealContainer,
+                        blurRadius: 10,
+                        spreadRadius: 2,
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     'Roma Tomato',
-                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: context.appColors.textPrimary),
+                    style: GoogleFonts.nunito(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: context.appColors.textPrimary,
+                    ),
                   ),
                 ),
               ],
@@ -405,20 +448,31 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     color: context.appColors.primaryTealContainer,
                     shape: BoxShape.circle,
                     boxShadow: [
-                      BoxShadow(color: context.appColors.primaryTealContainer, blurRadius: 10, spreadRadius: 2)
+                      BoxShadow(
+                        color: context.appColors.primaryTealContainer,
+                        blurRadius: 10,
+                        spreadRadius: 2,
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.9),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     'Fresh Basil',
-                    style: GoogleFonts.nunito(fontSize: 12, fontWeight: FontWeight.w600, color: context.appColors.textPrimary),
+                    style: GoogleFonts.nunito(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: context.appColors.textPrimary,
+                    ),
                   ),
                 ),
               ],
@@ -451,7 +505,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                         decoration: BoxDecoration(
                           color: Colors.black.withValues(alpha: 0.4),
                           shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.2),
+                          ),
                         ),
                         child: Icon(
                           _flashOn ? Icons.flash_on : Icons.flash_off,
@@ -496,7 +552,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                         decoration: BoxDecoration(
                           color: Colors.black.withValues(alpha: 0.4),
                           shape: BoxShape.circle,
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.2),
+                          ),
                         ),
                         child: const Icon(
                           Icons.photo_library,
@@ -521,7 +579,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                 color: context.appColors.surface,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                 boxShadow: [
-                  BoxShadow(color: Colors.black12, blurRadius: 20, offset: Offset(0, -4))
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 20,
+                    offset: Offset(0, -4),
+                  ),
                 ],
               ),
               child: Column(
@@ -546,16 +608,25 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     children: [
                       Text(
                         'Detected (${detected.length})',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
                       ),
                       TextButton(
                         onPressed: () {
-                          ref.read(detectedIngredientsProvider.notifier).clear();
+                          ref
+                              .read(detectedIngredientsProvider.notifier)
+                              .clear();
                         },
-                        child: Text('Clear All', style: TextStyle(color: context.appColors.primaryTeal, fontSize: 13)),
+                        child: Text(
+                          'Clear All',
+                          style: TextStyle(
+                            color: context.appColors.primaryTeal,
+                            fontSize: 13,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -586,17 +657,33 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                         GestureDetector(
                           onTap: _addManualItem,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
                             decoration: BoxDecoration(
                               color: context.appColors.surfaceContainerLow,
                               borderRadius: BorderRadius.circular(999),
-                              border: Border.all(color: context.appColors.outlineVariant, style: BorderStyle.solid),
+                              border: Border.all(
+                                color: context.appColors.outlineVariant,
+                                style: BorderStyle.solid,
+                              ),
                             ),
                             child: Row(
                               children: [
-                                Icon(Icons.add, color: context.appColors.textPrimary, size: 16),
+                                Icon(
+                                  Icons.add,
+                                  color: context.appColors.textPrimary,
+                                  size: 16,
+                                ),
                                 SizedBox(width: 6),
-                                Text('Add Item', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                                Text(
+                                  'Add Item',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -611,7 +698,10 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> with SingleTicker
                     onPressed: () {
                       context.push(AppRouter.scanResult);
                     },
-                    icon: const Icon(Icons.restaurant_menu, color: Colors.white),
+                    icon: const Icon(
+                      Icons.restaurant_menu,
+                      color: Colors.white,
+                    ),
                     label: const Text('Find Recipes'),
                   ),
                 ],
@@ -664,11 +754,23 @@ class ScannerFocusBracketPainter extends CustomPainter {
 
     // Bottom-Left corner
     canvas.drawLine(Offset(0, size.height), Offset(len, size.height), paint);
-    canvas.drawLine(Offset(0, size.height), Offset(0, size.height - len), paint);
+    canvas.drawLine(
+      Offset(0, size.height),
+      Offset(0, size.height - len),
+      paint,
+    );
 
     // Bottom-Right corner
-    canvas.drawLine(Offset(size.width, size.height), Offset(size.width - len, size.height), paint);
-    canvas.drawLine(Offset(size.width, size.height), Offset(size.width, size.height - len), paint);
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width - len, size.height),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width, size.height - len),
+      paint,
+    );
   }
 
   @override

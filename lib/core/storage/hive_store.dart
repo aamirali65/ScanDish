@@ -58,7 +58,8 @@ class _MemoryBox implements Box<dynamic> {
   final Map<dynamic, dynamic> _values = {};
 
   @override
-  dynamic get(dynamic key, {dynamic defaultValue}) => _values[key] ?? defaultValue;
+  dynamic get(dynamic key, {dynamic defaultValue}) =>
+      _values[key] ?? defaultValue;
 
   @override
   Future<void> put(dynamic key, dynamic value) async {

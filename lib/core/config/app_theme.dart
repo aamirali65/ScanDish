@@ -103,7 +103,8 @@ class AppColors extends ThemeExtension<AppColors> {
       background: background ?? this.background,
       surface: surface ?? this.surface,
       surfaceContainerLow: surfaceContainerLow ?? this.surfaceContainerLow,
-      surfaceContainerLowest: surfaceContainerLowest ?? this.surfaceContainerLowest,
+      surfaceContainerLowest:
+          surfaceContainerLowest ?? this.surfaceContainerLowest,
       surfaceContainerHigh: surfaceContainerHigh ?? this.surfaceContainerHigh,
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
@@ -119,13 +120,29 @@ class AppColors extends ThemeExtension<AppColors> {
     if (other is! AppColors) return this;
     return AppColors(
       primaryTeal: Color.lerp(primaryTeal, other.primaryTeal, t)!,
-      primaryTealContainer: Color.lerp(primaryTealContainer, other.primaryTealContainer, t)!,
+      primaryTealContainer: Color.lerp(
+        primaryTealContainer,
+        other.primaryTealContainer,
+        t,
+      )!,
       onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
       background: Color.lerp(background, other.background, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
-      surfaceContainerLow: Color.lerp(surfaceContainerLow, other.surfaceContainerLow, t)!,
-      surfaceContainerLowest: Color.lerp(surfaceContainerLowest, other.surfaceContainerLowest, t)!,
-      surfaceContainerHigh: Color.lerp(surfaceContainerHigh, other.surfaceContainerHigh, t)!,
+      surfaceContainerLow: Color.lerp(
+        surfaceContainerLow,
+        other.surfaceContainerLow,
+        t,
+      )!,
+      surfaceContainerLowest: Color.lerp(
+        surfaceContainerLowest,
+        other.surfaceContainerLowest,
+        t,
+      )!,
+      surfaceContainerHigh: Color.lerp(
+        surfaceContainerHigh,
+        other.surfaceContainerHigh,
+        t,
+      )!,
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       outline: Color.lerp(outline, other.outline, t)!,
@@ -159,7 +176,9 @@ class AppTheme {
   static const Color outline = Color(0xFF6D797B);
   static const Color outlineVariant = Color(0xFFBCC9CB);
 
-  static const Color accentOrange = Color(0xFFFFB84D); // Warm Orange for active timers, insight borders
+  static const Color accentOrange = Color(
+    0xFFFFB84D,
+  ); // Warm Orange for active timers, insight borders
   static const Color softRed = Color(0xFFFF6B6B); // Alert, favorite interaction
 
   // Custom Shapes & Radius
@@ -175,7 +194,10 @@ class AppTheme {
     return _build(brightness: Brightness.dark, colors: AppColors.dark);
   }
 
-  static ThemeData _build({required Brightness brightness, required AppColors colors}) {
+  static ThemeData _build({
+    required Brightness brightness,
+    required AppColors colors,
+  }) {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
@@ -250,7 +272,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: colors.surfaceContainerLow,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 18,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(buttonRadius),
           borderSide: BorderSide.none,
@@ -275,7 +300,10 @@ class AppTheme {
           borderRadius: BorderRadius.circular(cardRadius),
         ),
       ),
-      dividerTheme: DividerThemeData(color: colors.outlineVariant, thickness: 1),
+      dividerTheme: DividerThemeData(
+        color: colors.outlineVariant,
+        thickness: 1,
+      ),
     );
   }
 

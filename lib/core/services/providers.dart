@@ -55,7 +55,9 @@ final scanQuotaServiceProvider = Provider<ScanQuotaService>((ref) {
 });
 
 /// Firebase Analytics replaces the logging sink in Phase 8.
-final telemetryProvider = Provider<Telemetry>((ref) => const LoggingTelemetry());
+final telemetryProvider = Provider<Telemetry>(
+  (ref) => const LoggingTelemetry(),
+);
 
 final adServiceProvider = Provider<AdService>((ref) => const TestAdService());
 
@@ -87,12 +89,18 @@ final recipeServiceProvider = Provider<RecipeService>((ref) {
   final store = ref.watch(hiveStoreProvider);
   final customRecipes = store
       .getStringList(HiveKeys.customRecipes)
-      .map((raw) => Recipe.fromJson(jsonDecode(raw) as Map<String, dynamic>, isCustom: true))
+      .map(
+        (raw) => Recipe.fromJson(
+          jsonDecode(raw) as Map<String, dynamic>,
+          isCustom: true,
+        ),
+      )
       .toList();
   return RecipeService(
     favoriteIds: store.getStringList(HiveKeys.favorites).toSet(),
     customRecipes: customRecipes,
-    onFavoritesChanged: (ids) => store.setStringList(HiveKeys.favorites, ids.toList()),
+    onFavoritesChanged: (ids) =>
+        store.setStringList(HiveKeys.favorites, ids.toList()),
     onCustomRecipesChanged: (recipes) => store.setStringList(
       HiveKeys.customRecipes,
       recipes.map((recipe) => jsonEncode(recipe.toJson())).toList(),
@@ -122,9 +130,10 @@ class DetectedIngredientsNotifier extends Notifier<List<String>> {
   }
 }
 
-final detectedIngredientsProvider = NotifierProvider<DetectedIngredientsNotifier, List<String>>(() {
-  return DetectedIngredientsNotifier();
-});
+final detectedIngredientsProvider =
+    NotifierProvider<DetectedIngredientsNotifier, List<String>>(() {
+      return DetectedIngredientsNotifier();
+    });
 
 /// The photo waiting for analysis. Scanner writes it; the result screen reads it
 /// and passes the label to the AI service.
@@ -141,9 +150,10 @@ class CapturedScanNotifier extends Notifier<CapturedScan?> {
   }
 }
 
-final capturedScanProvider = NotifierProvider<CapturedScanNotifier, CapturedScan?>(
-  CapturedScanNotifier.new,
-);
+final capturedScanProvider =
+    NotifierProvider<CapturedScanNotifier, CapturedScan?>(
+      CapturedScanNotifier.new,
+    );
 
 class CurrentTabNotifier extends Notifier<int> {
   @override
@@ -182,17 +192,22 @@ final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(() {
 /// First-run flag. Splash uses it to skip onboarding for returning users.
 class OnboardingNotifier extends Notifier<bool> {
   @override
-  bool build() => ref.watch(hiveStoreProvider).getBool(HiveKeys.onboardingComplete);
+  bool build() =>
+      ref.watch(hiveStoreProvider).getBool(HiveKeys.onboardingComplete);
 
   Future<void> complete() async {
-    await ref.read(hiveStoreProvider).setBool(HiveKeys.onboardingComplete, true);
+    await ref
+        .read(hiveStoreProvider)
+        .setBool(HiveKeys.onboardingComplete, true);
     state = true;
   }
 }
 
-final onboardingCompleteProvider = NotifierProvider<OnboardingNotifier, bool>(() {
-  return OnboardingNotifier();
-});
+final onboardingCompleteProvider = NotifierProvider<OnboardingNotifier, bool>(
+  () {
+    return OnboardingNotifier();
+  },
+);
 
 // Chat State Provider using AsyncNotifier
 class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
@@ -200,10 +215,11 @@ class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
   late final HiveStore _store;
 
   ChatMessage get _greeting => ChatMessage(
-        text: "Hello Chef! I'm your AI Cooking Assistant. Scan ingredients or ask me any culinary questions, and I'll whip up an idea for you!",
-        isUser: false,
-        timestamp: DateTime.now(),
-      );
+    text:
+        "Hello Chef! I'm your AI Cooking Assistant. Scan ingredients or ask me any culinary questions, and I'll whip up an idea for you!",
+    isUser: false,
+    timestamp: DateTime.now(),
+  );
 
   @override
   Future<List<ChatMessage>> build() async {
@@ -218,7 +234,9 @@ class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
     final messages = <ChatMessage>[];
     for (final entry in raw) {
       try {
-        messages.add(ChatMessage.fromJson(jsonDecode(entry) as Map<String, dynamic>));
+        messages.add(
+          ChatMessage.fromJson(jsonDecode(entry) as Map<String, dynamic>),
+        );
       } on FormatException {
         // Skip a corrupt entry rather than lose the whole history.
       }
@@ -234,7 +252,11 @@ class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
   }
 
   Future<void> sendMessage(String text) async {
-    final userMsg = ChatMessage(text: text, isUser: true, timestamp: DateTime.now());
+    final userMsg = ChatMessage(
+      text: text,
+      isUser: true,
+      timestamp: DateTime.now(),
+    );
     final currentMessages = await future;
     final updatedMessages = [...currentMessages, userMsg];
     state = AsyncValue.data(updatedMessages);
@@ -242,7 +264,10 @@ class ChatNotifier extends AsyncNotifier<List<ChatMessage>> {
     try {
       ref.read(telemetryProvider).track(TelemetryEvent.chatMessageSent);
       final ingredients = ref.read(detectedIngredientsProvider);
-      final responseText = await _aiService.getChefResponse(text, ingredients: ingredients);
+      final responseText = await _aiService.getChefResponse(
+        text,
+        ingredients: ingredients,
+      );
       final aiMsg = ChatMessage(
         text: responseText.trim(),
         isUser: false,

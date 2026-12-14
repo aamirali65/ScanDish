@@ -10,15 +10,18 @@ import 'app_logger.dart';
 abstract class CrashReporter {
   const CrashReporter();
 
-  void reportError(dynamic error, StackTrace? stackTrace,
-      {Object? context});
+  void reportError(dynamic error, StackTrace? stackTrace, {Object? context});
 
   void reportNonFatal(dynamic error, StackTrace? stackTrace, {Object? context});
 
   /// Wires Flutter's global error handlers. Call once at app start.
   void installGlobalHandlers() {
     FlutterError.onError = (details) {
-      reportNonFatal(details.exception, details.stack, context: details.library);
+      reportNonFatal(
+        details.exception,
+        details.stack,
+        context: details.library,
+      );
       FlutterError.presentError(details);
     };
     PlatformDispatcher.instance.onError = (error, stack) {
@@ -37,12 +40,26 @@ class LoggingCrashReporter extends CrashReporter {
 
   @override
   void reportError(dynamic error, StackTrace? stackTrace, {Object? context}) {
-    AppLogger.e(_tag, 'Uncaught error: ${error.runtimeType}: $error', error, stackTrace);
+    AppLogger.e(
+      _tag,
+      'Uncaught error: ${error.runtimeType}: $error',
+      error,
+      stackTrace,
+    );
   }
 
   @override
-  void reportNonFatal(dynamic error, StackTrace? stackTrace, {Object? context}) {
-    AppLogger.e(_tag, 'Uncaught exception: ${error.runtimeType}: $error', error, stackTrace);
+  void reportNonFatal(
+    dynamic error,
+    StackTrace? stackTrace, {
+    Object? context,
+  }) {
+    AppLogger.e(
+      _tag,
+      'Uncaught exception: ${error.runtimeType}: $error',
+      error,
+      stackTrace,
+    );
   }
 }
 
@@ -54,13 +71,18 @@ class NoOpCrashReporter extends CrashReporter {
   void reportError(dynamic error, StackTrace? stackTrace, {Object? context}) {}
 
   @override
-  void reportNonFatal(dynamic error, StackTrace? stackTrace, {Object? context}) {}
+  void reportNonFatal(
+    dynamic error,
+    StackTrace? stackTrace, {
+    Object? context,
+  }) {}
 }
 
 /// The active reporter. Release builds default to no-op; tests can swap it.
 class CrashReporting {
   CrashReporting._();
 
-  static CrashReporter instance =
-      kDebugMode ? const LoggingCrashReporter() : const NoOpCrashReporter();
+  static CrashReporter instance = kDebugMode
+      ? const LoggingCrashReporter()
+      : const NoOpCrashReporter();
 }

@@ -27,13 +27,17 @@ Widget _screen(HiveStore store, {bool premium = false}) {
       hiveStoreProvider.overrideWithValue(store),
       if (premium) isPremiumProvider.overrideWithValue(true),
     ],
-    child: MaterialApp(theme: AppTheme.lightTheme, home: const ScanResultScreen()),
+    child: MaterialApp(
+      theme: AppTheme.lightTheme,
+      home: const ScanResultScreen(),
+    ),
   );
 }
 
 void main() {
-  testWidgets('a free user at the cap sees the limit view instead of results',
-      (tester) async {
+  testWidgets('a free user at the cap sees the limit view instead of results', (
+    tester,
+  ) async {
     final store = await _storeWithScans(3);
 
     await tester.pumpWidget(_screen(store));

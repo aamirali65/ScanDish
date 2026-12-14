@@ -19,11 +19,11 @@
 | SDK constraint | `^3.11.5` |
 | Platforms configured | Android, iOS, Web, Windows, macOS |
 | Primary target | Android (per product brief) |
-| Dart files | 23 |
-| Dart lines | ~5,950 |
-| Tests | 1 widget test (currently failing — see §8) |
-| CI | none (`.github/` absent) |
-| Backend | none in repo |
+| Dart files | 37 |
+| Dart lines | ~8,220 |
+| Tests | 69 unit/widget tests across 16 files |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) |
+| Backend | `backend/` Cloudflare Worker (local; deploy in Phase 8) |
 
 ---
 
@@ -281,11 +281,11 @@ commit (owner decision B1(4)).
 | G7 | No billing / RevenueCat | Phase 6 adapter built: `MockEntitlementService` persists the Pro flag and the paywall/restore/gating work. Live revenue needs RevenueCat | 8 (live) |
 | G8 | No AdMob, Analytics, Crashlytics | Phase 6 adapters built: labelled ad slot (`AdService`), logged telemetry (`Telemetry`), no network SDKs. Live AdMob/Firebase deferred | 8 (live) |
 | G9 | Android release manifest lacks INTERNET | Release build cannot reach network | 1 |
-| G10 | Placeholder applicationId/label; debug signing | Cannot publish | 1 (id/label), 7–8 (signing) |
+| G10 | Signing | applicationId/label fixed in P1; `build.gradle.kts` reads `key.properties` and `docs/RELEASE.md` documents the keystore. A production keystore is still needed | 8 (keystore) |
 | G11 | Light theme only | Dark-mode requirement unmet | 2 |
 | G12 | 68 analyzer infos / deprecated APIs | Debt, future breakage | 1 (isolated commit) |
 | G13 | ~~Remote unlicensed image URLs~~ | Closed in P3-03: bundled project-owned images only | 3 |
-| G14 | No CI/CD or release pipeline | Manual, unverifiable releases | 7 |
+| G14 | ~~No CI/CD or release pipeline~~ | Closed in P7-01: `.github/workflows/ci.yml` gates format/analyze/test/debug APK and Worker tests/dry-run; release builds documented | 7 |
 | G15 | No privacy policy / store assets / data deletion | Store rejection risk | 8 |
 | G16 | Brand mismatch: ScanDish vs CookLens vs package `recipe` | Confusing identity | **closed in P1-02** |
 | G17 | Unused dependencies (`cached_network_image`, `shimmer`, `flutter_svg`, `cupertino_icons`) | Bloat | 1 |

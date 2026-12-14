@@ -69,7 +69,9 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
 
     try {
       final aiService = ref.read(aiServiceProvider);
-      final res = await aiService.scanIngredients(capture?.label ?? 'demo-scan');
+      final res = await aiService.scanIngredients(
+        capture?.label ?? 'demo-scan',
+      );
 
       // Only a successful scan spends a free call.
       if (!isPremium) {
@@ -98,12 +100,15 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
   Future<void> _restorePurchase() async {
     final result = await ref.read(entitlementServiceProvider).restore();
     if (!mounted) return;
-    if (result == PurchaseResult.success || result == PurchaseResult.alreadyActive) {
+    if (result == PurchaseResult.success ||
+        result == PurchaseResult.alreadyActive) {
       await _loadResults();
       return;
     }
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('No previous purchase was found on this install.')),
+      const SnackBar(
+        content: Text('No previous purchase was found on this install.'),
+      ),
     );
   }
 
@@ -113,7 +118,9 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
 
   Future<void> _openDish(String dish) async {
     final recipeId = _result?.dishRecipeIds[dish] ?? 'tuscan-creamy-chicken';
-    final recipe = await ref.read(recipeServiceProvider).getRecipeById(recipeId);
+    final recipe = await ref
+        .read(recipeServiceProvider)
+        .getRecipeById(recipeId);
     if (!mounted) return;
     final id = recipe?.id ?? 'tuscan-creamy-chicken';
     context.push('/recipe/$id');
@@ -135,26 +142,30 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
       body: _isLoading
           ? const LoadingState(message: 'Generating culinary matches...')
           : _limitReached != null
-              ? ScanLimitView(
-                  quota: _limitReached!,
-                  onUpgrade: () => context.push(AppRouter.premium),
-                  onRestore: _restorePurchase,
-                )
-              : _hasError || _result == null
-              ? ErrorState(
-                  message: 'We could not read this scan. Please try again.',
-                  onRetry: _loadResults,
-                )
-              : _result!.ingredients.isEmpty
-                  ? EmptyState(
-                      icon: Icons.no_food_outlined,
-                      title: 'No ingredients found',
-                      message: 'Take a photo with more light, and keep the ingredients in view.',
-                      actionLabel: 'Take a new photo',
-                      onAction: _retake,
-                    )
-                  : SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
+          ? ScanLimitView(
+              quota: _limitReached!,
+              onUpgrade: () => context.push(AppRouter.premium),
+              onRestore: _restorePurchase,
+            )
+          : _hasError || _result == null
+          ? ErrorState(
+              message: 'We could not read this scan. Please try again.',
+              onRetry: _loadResults,
+            )
+          : _result!.ingredients.isEmpty
+          ? EmptyState(
+              icon: Icons.no_food_outlined,
+              title: 'No ingredients found',
+              message:
+                  'Take a photo with more light, and keep the ingredients in view.',
+              actionLabel: 'Take a new photo',
+              onAction: _retake,
+            )
+          : SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20.0,
+                vertical: 16.0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -168,17 +179,26 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: context.appColors.accentOrange.withValues(alpha: 0.12),
+                        color: context.appColors.accentOrange.withValues(
+                          alpha: 0.12,
+                        ),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         children: [
-                          Icon(Icons.info_outline, size: 20, color: context.appColors.textPrimary),
+                          Icon(
+                            Icons.info_outline,
+                            size: 20,
+                            color: context.appColors.textPrimary,
+                          ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               'Sample scan. Take a photo to analyse your own ingredients.',
-                              style: TextStyle(fontSize: 12, color: context.appColors.textPrimary),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: context.appColors.textPrimary,
+                              ),
                             ),
                           ),
                           TextButton(
@@ -208,14 +228,21 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                             left: 12,
                             bottom: 12,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: Colors.black.withValues(alpha: 0.55),
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
                                 'Your photo',
-                                style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
@@ -246,7 +273,11 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 8.0),
                           child: Row(
                             children: [
-                              Icon(Icons.check_circle, color: context.appColors.primaryTealContainer, size: 20),
+                              Icon(
+                                Icons.check_circle,
+                                color: context.appColors.primaryTealContainer,
+                                size: 20,
+                              ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
@@ -258,9 +289,13 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                                 ),
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: context.appColors.primaryTeal.withValues(alpha: 0.08),
+                                  color: context.appColors.primaryTeal
+                                      .withValues(alpha: 0.08),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
@@ -292,7 +327,11 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                       decoration: BoxDecoration(
                         color: context.appColors.surfaceContainerLowest,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: context.appColors.primaryTeal.withValues(alpha: 0.1)),
+                        border: Border.all(
+                          color: context.appColors.primaryTeal.withValues(
+                            alpha: 0.1,
+                          ),
+                        ),
                       ),
                       child: InkWell(
                         onTap: () => _openDish(dish),
@@ -305,10 +344,14 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                                 width: 48,
                                 height: 48,
                                 decoration: BoxDecoration(
-                                  color: context.appColors.primaryTeal.withValues(alpha: 0.1),
+                                  color: context.appColors.primaryTeal
+                                      .withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Icon(Icons.restaurant, color: context.appColors.primaryTeal),
+                                child: Icon(
+                                  Icons.restaurant,
+                                  color: context.appColors.primaryTeal,
+                                ),
                               ),
                               const SizedBox(width: 16),
                               Expanded(
@@ -325,12 +368,18 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                                     const SizedBox(height: 2),
                                     Text(
                                       'Click to view steps & start timer',
-                                      style: TextStyle(color: context.appColors.textSecondary, fontSize: 12),
-                                    )
+                                      style: TextStyle(
+                                        color: context.appColors.textSecondary,
+                                        fontSize: 12,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
-                              Icon(Icons.chevron_right, color: context.appColors.outlineVariant),
+                              Icon(
+                                Icons.chevron_right,
+                                color: context.appColors.outlineVariant,
+                              ),
                             ],
                           ),
                         ),
@@ -340,9 +389,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                   const SizedBox(height: 28),
 
                   // 3. Recommended Sauces & Dressing
-                  SectionHeader(
-                    title: 'Suggested Dressing & Sauces',
-                  ),
+                  SectionHeader(title: 'Suggested Dressing & Sauces'),
                   const SizedBox(height: 12),
                   SizedBox(
                     height: 48,
@@ -351,17 +398,27 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                       children: _result!.sauces.map((sauce) {
                         return Container(
                           margin: const EdgeInsets.only(right: 12),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
                           decoration: BoxDecoration(
                             color: context.appColors.surfaceContainerLowest,
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
-                              BoxShadow(color: Colors.black.withValues(alpha: 0.02), blurRadius: 10)
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.02),
+                                blurRadius: 10,
+                              ),
                             ],
                           ),
                           child: Row(
                             children: [
-                              Icon(Icons.gesture, color: context.appColors.accentOrange, size: 16),
+                              Icon(
+                                Icons.gesture,
+                                color: context.appColors.accentOrange,
+                                size: 16,
+                              ),
                               const SizedBox(width: 8),
                               Text(
                                 sauce,
@@ -397,7 +454,11 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                     decoration: BoxDecoration(
                       color: context.appColors.surfaceContainerLowest,
                       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                      border: Border.all(color: context.appColors.outlineVariant.withValues(alpha: 0.5)),
+                      border: Border.all(
+                        color: context.appColors.outlineVariant.withValues(
+                          alpha: 0.5,
+                        ),
+                      ),
                     ),
                     child: Column(
                       children: _result!.missingIngredients.map((missing) {
@@ -405,7 +466,11 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                           padding: const EdgeInsets.symmetric(vertical: 6.0),
                           child: Row(
                             children: [
-                              Icon(Icons.info_outline, color: context.appColors.softRed, size: 18),
+                              Icon(
+                                Icons.info_outline,
+                                color: context.appColors.softRed,
+                                size: 18,
+                              ),
                               const SizedBox(width: 12),
                               Text(
                                 missing,
@@ -435,12 +500,19 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
     final quota = ref.watch(scanQuotaServiceProvider).read();
     return Row(
       children: [
-        Icon(Icons.bolt_outlined, size: 16, color: context.appColors.textSecondary),
+        Icon(
+          Icons.bolt_outlined,
+          size: 16,
+          color: context.appColors.textSecondary,
+        ),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
             '${quota.remaining} of ${quota.limit} free scans left today',
-            style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
+            style: TextStyle(
+              fontSize: 12,
+              color: context.appColors.textSecondary,
+            ),
           ),
         ),
         TextButton(

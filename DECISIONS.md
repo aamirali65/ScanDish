@@ -420,3 +420,27 @@ Status values: `accepted`, `proposed`, `superseded`, `rejected`.
   `google_fonts` falls back to the network in debug and to the default family in
   tests. No font may be added without its licence file.
 
+
+---
+
+## ADR-025 — CI gates merges; release signing stays local until Phase 8
+
+- **Date:** 2026-12-14
+- **Status:** accepted
+- **Context:** Phase 7 needs merge protection and a repeatable release build, but no
+  Play Console account or keystore exists yet. Committing a keystore or its passwords
+  is forbidden (AGENTS.md §5).
+- **Decision:**
+  - `.github/workflows/ci.yml` has two jobs: the app (format with
+    `--set-exit-if-changed`, analyze, test, debug APK + artifact) and the Worker
+    (`npm ci`, tests, `wrangler deploy --dry-run`). Both run with `permissions:
+    contents: read` and no secrets.
+  - `android/app/build.gradle.kts` loads `android/key.properties` only when the file
+    exists. A missing file selects the debug signing config so `--release` builds run
+    locally; Play rejects those uploads, which is intentional.
+  - `docs/RELEASE.md` is the single source for keystore creation, the properties
+    template, CI secret names and the release checklist.
+- **Consequences:** Merges are verified by CI once the workflow runs on GitHub. The
+  first signed build, and any upload, waits for the Phase 8 keystore and Play access.
+  CI signing will need the base64 keystore secrets listed in `docs/RELEASE.md`.
+

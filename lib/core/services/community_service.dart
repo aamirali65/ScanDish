@@ -42,7 +42,8 @@ class CommunityService {
         creatorName: 'Aria Henderson',
         creatorAvatar: '',
         creatorTitle: 'Pastry Chef & Foodie',
-        content: 'Just perfected my sourdough bread recipe! The crust is beautifully crispy and the crumb is so airy. It took weeks of tweaking, but active temperature monitoring during bulk fermentation was the game-changer! Feel free to ask about sourdough starters!',
+        content:
+            'Just perfected my sourdough bread recipe! The crust is beautifully crispy and the crumb is so airy. It took weeks of tweaking, but active temperature monitoring during bulk fermentation was the game-changer! Feel free to ask about sourdough starters!',
         postImage: 'assets/images/recipes/avocado-power-bowl.jpg',
         likes: 142,
         comments: 28,
@@ -55,7 +56,8 @@ class CommunityService {
         creatorName: 'Chef Haroon',
         creatorAvatar: '',
         creatorTitle: 'Traditional Spices Expert',
-        content: 'My recipe for Dum Chicken Biryani has finally gone live on ScanDish! Slow-steamed on hot coals for that incredible smoky essence. Tip: Always soak your long grain basmati rice for exactly 30 minutes before boiling to keep them extra fluffy.',
+        content:
+            'My recipe for Dum Chicken Biryani has finally gone live on ScanDish! Slow-steamed on hot coals for that incredible smoky essence. Tip: Always soak your long grain basmati rice for exactly 30 minutes before boiling to keep them extra fluffy.',
         postImage: 'assets/images/recipes/chicken-biryani.jpg',
         likes: 310,
         comments: 45,
@@ -68,14 +70,15 @@ class CommunityService {
         creatorName: 'Liam Chen',
         creatorAvatar: '',
         creatorTitle: 'Modern Healthy Dietitian',
-        content: 'Tried the ScanDish AI Scanner on a few leftover vegetables. It suggested a Creamy Basil Salad and it was fantastic! Saved me a trip to the supermarket and reduced food waste. Clean cooking is sustainable cooking! ',
+        content:
+            'Tried the ScanDish AI Scanner on a few leftover vegetables. It suggested a Creamy Basil Salad and it was fantastic! Saved me a trip to the supermarket and reduced food waste. Clean cooking is sustainable cooking! ',
         postImage: null,
         likes: 78,
         comments: 12,
         isLiked: false,
         isFollowingCreator: false,
         timeAgo: '1 day ago',
-      )
+      ),
     ]);
   }
 

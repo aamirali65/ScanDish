@@ -17,7 +17,9 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0.0), // Remove padding here, handle it in parent if needed, or default to 0
+      padding: const EdgeInsets.symmetric(
+        horizontal: 0.0,
+      ), // Remove padding here, handle it in parent if needed, or default to 0
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -34,16 +36,19 @@ class SectionHeader extends StatelessWidget {
               if (onSeeAll != null)
                 TextButton(
                   onPressed: onSeeAll,
-                  child: Text('See all', style: TextStyle(color: context.appColors.primaryTeal, fontSize: 14)),
+                  child: Text(
+                    'See all',
+                    style: TextStyle(
+                      color: context.appColors.primaryTeal,
+                      fontSize: 14,
+                    ),
+                  ),
                 ),
             ],
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 4),
-            Text(
-              subtitle!,
-              style: Theme.of(context).textTheme.labelSmall,
-            ),
+            Text(subtitle!, style: Theme.of(context).textTheme.labelSmall),
           ],
         ],
       ),

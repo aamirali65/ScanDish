@@ -5,18 +5,21 @@ import 'package:scandish/core/services/recipe_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('fake scan returns ingredients, dishes and a nutrition estimate', () async {
-    final service = FakeAiService();
+  test(
+    'fake scan returns ingredients, dishes and a nutrition estimate',
+    () async {
+      final service = FakeAiService();
 
-    final result = await service.scanIngredients('fridge.jpg');
+      final result = await service.scanIngredients('fridge.jpg');
 
-    expect(result.ingredients, isNotEmpty);
-    expect(result.ingredients.first.confidence, inInclusiveRange(0, 1));
-    expect(result.suggestedDishes, isNotEmpty);
-    expect(result.sauces, isNotEmpty);
-    expect(result.missingIngredients, isNotEmpty);
-    expect(result.calories, greaterThan(0));
-  });
+      expect(result.ingredients, isNotEmpty);
+      expect(result.ingredients.first.confidence, inInclusiveRange(0, 1));
+      expect(result.suggestedDishes, isNotEmpty);
+      expect(result.sauces, isNotEmpty);
+      expect(result.missingIngredients, isNotEmpty);
+      expect(result.calories, greaterThan(0));
+    },
+  );
 
   test('every suggested dish resolves to a bundled recipe', () async {
     final result = await FakeAiService().scanIngredients('fridge.jpg');
@@ -33,11 +36,18 @@ void main() {
   test('chef answers are deterministic and contain no emoji', () async {
     final service = FakeAiService();
 
-    final first = await service.getChefResponse('What can I cook with tomatoes?');
-    final second = await service.getChefResponse('What can I cook with tomatoes?');
+    final first = await service.getChefResponse(
+      'What can I cook with tomatoes?',
+    );
+    final second = await service.getChefResponse(
+      'What can I cook with tomatoes?',
+    );
     expect(first, second);
 
-    final emoji = RegExp(r'[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]', unicode: true);
+    final emoji = RegExp(
+      r'[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]',
+      unicode: true,
+    );
     expect(emoji.hasMatch(first), isFalse);
     expect(service.getSuggestionChips(), isNotEmpty);
   });

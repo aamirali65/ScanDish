@@ -5,8 +5,13 @@ class RecordingLogSink implements LogSink {
   final entries = <List<Object?>>[];
 
   @override
-  void write(LogLevel level, String tag, String message,
-      [Object? error, StackTrace? stack]) {
+  void write(
+    LogLevel level,
+    String tag,
+    String message, [
+    Object? error,
+    StackTrace? stack,
+  ]) {
     entries.add([level, tag, message, error]);
   }
 }
@@ -23,8 +28,10 @@ void main() {
     AppLogger.e('t', 'error msg', StateError('bad'), StackTrace.current);
 
     expect(recorder.entries, hasLength(4));
-    expect(recorder.entries[0],
-        equals([LogLevel.debug, 't', 'debug msg', null]));
+    expect(
+      recorder.entries[0],
+      equals([LogLevel.debug, 't', 'debug msg', null]),
+    );
     expect(recorder.entries[2][3], isA<StateError>());
   });
 

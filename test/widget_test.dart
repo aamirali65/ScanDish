@@ -8,11 +8,7 @@ import 'package:scandish/main.dart';
 
 void main() {
   testWidgets('app boots into the splash screen', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: ScanDishApp(),
-      ),
-    );
+    await tester.pumpWidget(const ProviderScope(child: ScanDishApp()));
 
     expect(find.byType(ScanDishApp), findsOneWidget);
     expect(find.byType(SplashScreen), findsOneWidget);
@@ -24,13 +20,10 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('splash navigation timer is cancelled on dispose',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: ScanDishApp(),
-      ),
-    );
+  testWidgets('splash navigation timer is cancelled on dispose', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ProviderScope(child: ScanDishApp()));
     expect(find.byType(SplashScreen), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());

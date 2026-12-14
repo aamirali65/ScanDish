@@ -19,7 +19,13 @@ enum ProPlan {
 }
 
 /// Outcome of a purchase or restore attempt.
-enum PurchaseResult { success, alreadyActive, nothingToRestore, cancelled, failed }
+enum PurchaseResult {
+  success,
+  alreadyActive,
+  nothingToRestore,
+  cancelled,
+  failed,
+}
 
 /// Entitlement contract.
 ///
@@ -48,7 +54,8 @@ class StoredEntitlementSource implements EntitlementSource {
   bool get isPremium => _store.getBool(HiveKeys.premiumActive);
 
   @override
-  Future<void> setPremium(bool value) => _store.setBool(HiveKeys.premiumActive, value);
+  Future<void> setPremium(bool value) =>
+      _store.setBool(HiveKeys.premiumActive, value);
 }
 
 /// Local stand-in for RevenueCat + Google Play Billing.
@@ -61,9 +68,9 @@ class MockEntitlementService implements EntitlementService {
     required SessionService session,
     required EntitlementSource source,
     Duration latency = const Duration(milliseconds: 900),
-  })  : _session = session,
-        _source = source,
-        _latency = latency;
+  }) : _session = session,
+       _source = source,
+       _latency = latency;
 
   final SessionService _session;
   final EntitlementSource _source;
@@ -73,8 +80,9 @@ class MockEntitlementService implements EntitlementService {
   bool get isPremium => _session.isPremium;
 
   @override
-  Stream<bool> get changes =>
-      _session.sessionChanges.map((user) => user?.isPremium ?? false).distinct();
+  Stream<bool> get changes => _session.sessionChanges
+      .map((user) => user?.isPremium ?? false)
+      .distinct();
 
   @override
   Future<PurchaseResult> purchase(ProPlan plan) async {

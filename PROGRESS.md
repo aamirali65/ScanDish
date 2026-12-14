@@ -4,11 +4,11 @@
 > after every completed task. Never restart from the beginning; never repeat a task
 > marked `done`.
 
-Last updated: **2026-12-09**
-Current phase: **Phase 5 — AI Worker (local)**
+Last updated: **2026-12-14**
+Current phase: **Phase 6 — Monetization & telemetry (interfaces)**
 Phase status: **in-progress**
-Tasks completed in this run: **35 / 40**
-Next task: **P5-05 — Phase 5 gate: tests, dry-run, docs, merge, push**
+Tasks completed in this run: **36 / 40**
+Next task: **P6-01 — Entitlement/paywall, ads and telemetry interfaces with mocks**
 
 ---
 
@@ -225,7 +225,21 @@ No deploy, no account and no key until Phase 8.
 | P5-02 | Mocked Gemini binding, prompt and exact output schema | done | `src/prompt.js` (system instruction, scan/chat prompt, JSON response schemas), `src/mock_gemini.js` (deterministic stub, same text as the app fake), `AI_MODE=mock` default in `wrangler.toml`, health reports `aiMode`; 11 new tests; live local scan/chat return 200 and spend quota |
 | P5-03 | Quota hardening | done | UTC-day rollover by key (no cleanup job), per-device isolation, 48 h KV TTL on writes and refunds, fail-closed on a corrupt count, `resetsAt` in every quota response, `Retry-After` on 429, chat refund test; 7 new tests (`test/quota.test.js`); live 5-then-429 run |
 | P5-04 | `wrangler dev --local` end-to-end smoke with the stub model | done | `backend/scripts/smoke.js` (`npm run smoke`): 26 HTTP checks covering health, scan, chat, 401/415/400/405/404 and the 429 with `Retry-After`; fresh device ids per run; exit 1 on failure; ran twice green, and exit 1 against a dead port |
-| P5-05 | Phase gate: tests, dry-run, docs, merge, push | todo | |
+| P5-05 | Phase gate: tests, dry-run, docs, merge, push | done | See "P5 gate evidence" below; zero app-code change, backend 36/36 and 26/26 smoke, dry-run 15.70 KiB |
+
+### P5 gate evidence (2026-12-14, Flutter 3.47.9, Node 24.19.0, wrangler 4.172.1)
+
+| Command | Result |
+| --- | --- |
+| `cd backend && npm test` | **36 tests, all pass** |
+| `cd backend && npx wrangler deploy --dry-run` | bundle **15.70 KiB** (gzip 4.49 KiB); bindings `SCAN_QUOTA`, `DAILY_SCAN_LIMIT`, `AI_MODE="mock"`; no deploy |
+| `flutter analyze` | **No issues found** (42 s) |
+| `flutter test` | **42 tests, all pass** |
+| `git merge feature/5-smoke` | fast-forward-free merge into `develop` |
+
+- Phase 5 changed only `backend/`; the Flutter app is untouched and still green.
+- The Worker remains local: no account, no deploy, no key. G21 (non-atomic KV quota)
+  stays open and is accepted until abuse appears; it is the only Phase 5 debt item.
 
 ### P5-04 evidence (2026-12-09, Node 24.19.0, wrangler 4.172.1)
 
@@ -342,8 +356,8 @@ with interfaces, fakes, and local tooling.
 | 2 | done | UI system & dark mode | Tokens/components; dark theme; loading/empty/error/offline; accessibility; design audit |
 | 3 | done | Catalogue & persistence | Bundled project-owned recipe JSON; Hive; favorites/settings/custom recipes; persisted device id; bundled images |
 | 4 | done | Core product with mocks | Capture, permission states, scan → match → recipe, chat with scan context, retry and empty states |
-| 5 | in-progress | AI Worker (local) | Skeleton, validation, prompt/schema, stub model, hardened quota and a green smoke matrix are done; the phase gate is next |
-| 6 | todo | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
+| 5 | done | AI Worker (local) | Skeleton, validation, prompt/schema, stub model, hardened quota, green smoke matrix and the gate |
+| 6 | in-progress | Monetization & telemetry (interfaces) | Entitlement/paywall via mock; AdMob test ids; telemetry interface; no live accounts |
 | 7 | todo | Testing, CI & release engineering | Test pyramid; GitHub Actions; signing config (no secret committed); AAB dry run |
 | 8 | todo | Credentialed integration & launch | Deploy Worker, activate RevenueCat/AdMob/Firebase, store listing, privacy, staged rollout |
 
@@ -403,7 +417,9 @@ G10 (application id/label), G12 (deprecations), G16 (brand), G17 (unused deps).
 Phase 2 closes: G11 (dark mode), G18 (states). G19 (responsive) is **partly closed**:
 image fallbacks, cards and lists adapt, but the scanner still uses absolute positions.
 Phase 3 closes: **G2 (persistence), G13 (images)**. Phase 4 closes **G4 (capture)**.
-Phase 5–6 close: G3, G5–G8, G14 and the rest of G19. Phase 8 closes: G15.
+Phase 5 closes the Worker half of G3/G5–G7 locally and leaves G21 open. Phase 6
+closes G8 indoors. Phase 7 closes G14 and the rest of G19. Phase 8 closes G15 and
+activates the live services.
 
 ---
 

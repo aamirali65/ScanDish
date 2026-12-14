@@ -8,6 +8,11 @@ import '../../core/ui/section_header.dart';
 import '../../core/ui/state_views.dart';
 import '../../core/services/providers.dart';
 import '../../core/services/ai_service.dart';
+import '../../core/services/entitlement_service.dart';
+import '../../core/services/scan_quota_service.dart';
+import '../../core/telemetry/telemetry.dart';
+import '../../core/ui/ad_banner_slot.dart';
+import '../premium/scan_limit_view.dart';
 
 class ScanResultScreen extends ConsumerStatefulWidget {
   const ScanResultScreen({super.key});
@@ -20,6 +25,7 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
   bool _isLoading = true;
   ScanResult? _result;
   bool _hasError = false;
+  ScanQuota? _limitReached;
 
   @override
   void initState() {
@@ -31,12 +37,48 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
     setState(() {
       _isLoading = true;
       _hasError = false;
+      _limitReached = null;
     });
+
+    final isPremium = ref.read(isPremiumProvider);
+    final quotaService = ref.read(scanQuotaServiceProvider);
+    final telemetry = ref.read(telemetryProvider);
+    final capture = ref.read(capturedScanProvider);
+
+    // Free plan: stop before the AI call when the daily allowance is gone.
+    if (!isPremium) {
+      final quota = quotaService.read();
+      if (quota.isExhausted) {
+        telemetry.track(
+          TelemetryEvent.scanLimitReached,
+          properties: {'limit': quota.limit},
+        );
+        if (!mounted) return;
+        setState(() {
+          _limitReached = quota;
+          _isLoading = false;
+        });
+        return;
+      }
+    }
+
+    telemetry.track(
+      TelemetryEvent.scanStarted,
+      properties: {'source': capture == null ? 'sample' : 'photo'},
+    );
+
     try {
       final aiService = ref.read(aiServiceProvider);
-      final capture = ref.read(capturedScanProvider);
-
       final res = await aiService.scanIngredients(capture?.label ?? 'demo-scan');
+
+      // Only a successful scan spends a free call.
+      if (!isPremium) {
+        await quotaService.consume();
+      }
+      telemetry.track(
+        TelemetryEvent.scanCompleted,
+        properties: {'dishes': res.suggestedDishes.length},
+      );
 
       if (!mounted) return;
       setState(() {
@@ -44,12 +86,25 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
         _isLoading = false;
       });
     } catch (_) {
+      telemetry.track(TelemetryEvent.scanFailed);
       if (!mounted) return;
       setState(() {
         _hasError = true;
         _isLoading = false;
       });
     }
+  }
+
+  Future<void> _restorePurchase() async {
+    final result = await ref.read(entitlementServiceProvider).restore();
+    if (!mounted) return;
+    if (result == PurchaseResult.success || result == PurchaseResult.alreadyActive) {
+      await _loadResults();
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('No previous purchase was found on this install.')),
+    );
   }
 
   void _retake() {
@@ -79,7 +134,13 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
       ),
       body: _isLoading
           ? const LoadingState(message: 'Generating culinary matches...')
-          : _hasError || _result == null
+          : _limitReached != null
+              ? ScanLimitView(
+                  quota: _limitReached!,
+                  onUpgrade: () => context.push(AppRouter.premium),
+                  onRestore: _restorePurchase,
+                )
+              : _hasError || _result == null
               ? ErrorState(
                   message: 'We could not read this scan. Please try again.',
                   onRetry: _loadResults,
@@ -97,6 +158,11 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (!ref.watch(isPremiumProvider)) ...[
+                    _buildQuotaNotice(context),
+                    const SizedBox(height: 16),
+                  ],
+
                   // 0a. No capture: say clearly that this is sample content.
                   if (ref.watch(capturedScanProvider) == null) ...[
                     Container(
@@ -355,10 +421,33 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
                       }).toList(),
                     ),
                   ),
+                  const SizedBox(height: 20),
+                  const AdBannerSlot(),
                   const SizedBox(height: 32),
                 ],
               ),
             ),
+    );
+  }
+
+  /// Free-plan usage line. It stays visible so the cap is never a surprise.
+  Widget _buildQuotaNotice(BuildContext context) {
+    final quota = ref.watch(scanQuotaServiceProvider).read();
+    return Row(
+      children: [
+        Icon(Icons.bolt_outlined, size: 16, color: context.appColors.textSecondary),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            '${quota.remaining} of ${quota.limit} free scans left today',
+            style: TextStyle(fontSize: 12, color: context.appColors.textSecondary),
+          ),
+        ),
+        TextButton(
+          onPressed: () => context.push(AppRouter.premium),
+          child: const Text('Go Pro'),
+        ),
+      ],
     );
   }
 }

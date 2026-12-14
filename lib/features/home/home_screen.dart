@@ -7,6 +7,7 @@ import '../../core/config/app_router.dart';
 import '../../core/services/providers.dart';
 import '../../core/services/recipe_service.dart';
 import '../../core/services/community_service.dart';
+import '../../core/ui/ad_banner_slot.dart';
 import '../../core/ui/section_header.dart';
 import '../../core/ui/pill_chip.dart';
 import '../../core/ui/state_views.dart';
@@ -605,6 +606,8 @@ class _HomeDashboardViewState extends ConsumerState<HomeDashboardView> {
               },
             ),
             const SizedBox(height: 24),
+            const AdBannerSlot(),
+            const SizedBox(height: 24),
           ],
         ),
       ),
@@ -1104,6 +1107,9 @@ class ProfileView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(currentUserProvider);
+    final isPremium = ref.watch(isPremiumProvider);
+    final recipeService = ref.watch(recipeServiceProvider);
+    final scans = ref.watch(scanQuotaServiceProvider).totalScans;
 
     return Scaffold(
       backgroundColor: context.appColors.background,
@@ -1191,14 +1197,14 @@ class ProfileView extends ConsumerWidget {
             ),
             const SizedBox(height: 24),
 
-            // User Stats Row
+            // User Stats Row — real local values, not fixed numbers.
             Row(
               children: [
-                _buildStatItem('Saved', '14', context),
+                _buildStatItem('Saved', '${recipeService.favoriteIds.length}', context),
                 const SizedBox(width: 12),
-                _buildStatItem('Uploaded', '3', context),
+                _buildStatItem('Uploaded', '${recipeService.customRecipes.length}', context),
                 const SizedBox(width: 12),
-                _buildStatItem('Scans', '42', context),
+                _buildStatItem('Scans', '$scans', context),
               ],
             ),
             const SizedBox(height: 24),
@@ -1219,8 +1225,14 @@ class ProfileView extends ConsumerWidget {
                   ),
                   const Divider(height: 1, indent: 56),
                   ListTile(
-                    leading: Icon(Icons.star_outline, color: context.appColors.accentOrange),
-                    title: const Text('Upgrade to Premium'),
+                    leading: Icon(
+                      isPremium ? Icons.verified : Icons.star_outline,
+                      color: context.appColors.accentOrange,
+                    ),
+                    title: Text(isPremium ? 'ScanDish Pro' : 'Upgrade to Premium'),
+                    subtitle: isPremium
+                        ? const Text('Active on this device', style: TextStyle(fontSize: 12))
+                        : null,
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push(AppRouter.premium),
                   ),
